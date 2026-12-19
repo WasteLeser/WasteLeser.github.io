@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'zh-CN' }}">
+{% include head.html %}
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  {% include header.html %}
+  <main id="main-content" class="site-main">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+
+  <div class="search-overlay" id="search-overlay" hidden data-search-url="{{ '/search.json' | relative_url }}">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="search-head">
+        <h2 class="visually-hidden" id="search-title">搜索文章</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input type="search" id="search-input" class="search-input" placeholder="搜索标题、标签或正文…" autocomplete="off" spellcheck="false">
+        <kbd class="search-kbd">Esc</kbd>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="回到顶部" title="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

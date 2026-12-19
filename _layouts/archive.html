@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<div class="container">
+  <header class="page-header">
+    <p class="page-eyebrow">Archive</p>
+    <h1 class="page-title">{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="page-desc">{{ page.description | escape }}</p>{% endif %}
+  </header>
+  <div class="archive">
+    {% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+    {% for year in posts_by_year %}
+      <section class="archive-year">
+        <h2>{{ year.name }}</h2>
+        <ul class="archive-list">
+          {% for post in year.items %}
+          {% assign cat = post.categories | first %}
+          <li>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m-%d' }}</time>
+            <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+            {% if cat == 'logs' %}<span class="archive-cat">日志</span>{% elsif cat == 'essays' %}<span class="archive-cat">随笔</span>{% elsif cat %}<span class="archive-cat">{{ cat | escape }}</span>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+    {% if site.posts.size == 0 %}<p class="empty-state">还没有文章。</p>{% endif %}
+  </div>
+</div>

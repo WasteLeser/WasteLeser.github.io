@@ -1,0 +1,17 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+[
+{% for post in site.posts %}{% assign cat = post.categories | first %}{% assign search_text = post.content | strip_html | normalize_whitespace | truncate: 400 %}
+  {
+    "title": {{ post.title | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
+    "category": {{ cat | jsonify }},
+    "tags": {{ post.tags | join: ", " | jsonify }},
+    "excerpt": {{ search_text | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{% endfor %}
+]

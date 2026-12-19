@@ -1,0 +1,44 @@
+<header class="site-header">
+  <div class="container site-header-inner">
+    <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="返回首页">
+      <span class="brand-mark" aria-hidden="true">W</span>
+      <span class="brand-text">
+        <span class="brand-title">{{ site.title }}</span>
+        <span class="brand-sub">{{ site.brand_subtitle }}</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" data-site-nav aria-label="主导航">
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="active" aria-current="page"{% endif %}>首页</a>
+      <a href="{{ '/logs/' | relative_url }}"{% if page.url == '/logs/' or page.category == 'logs' %} class="active" aria-current="page"{% endif %}>日志</a>
+      <a href="{{ '/essays/' | relative_url }}"{% if page.url == '/essays/' or page.category == 'essays' %} class="active" aria-current="page"{% endif %}>随笔</a>
+      <a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' %} class="active" aria-current="page"{% endif %}>标签</a>
+      <a href="{{ '/archive/' | relative_url }}"{% if page.url == '/archive/' %} class="active" aria-current="page"{% endif %}>归档</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="active" aria-current="page"{% endif %}>关于</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-toggle aria-label="搜索文章" title="搜索（/）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色模式" title="切换主题">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <button class="nav-toggle" type="button" data-nav-toggle aria-label="打开导航菜单" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+  </div>
+</header>

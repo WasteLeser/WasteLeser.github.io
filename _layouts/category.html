@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% assign cat_posts = site.categories[page.category] %}
+<div class="container">
+  <header class="page-header">
+    <p class="page-eyebrow">Category</p>
+    <h1 class="page-title">{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="page-desc">{{ page.description | escape }}</p>{% endif %}
+  </header>
+  {% if cat_posts and cat_posts.size > 0 %}
+    <div class="post-list">
+      {% for post in cat_posts %}
+        {% include post-card.html post=post %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-state">这个分类下还没有文章。</p>
+  {% endif %}
+</div>

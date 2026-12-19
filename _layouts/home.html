@@ -1,0 +1,53 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="container">
+    <p class="hero-eyebrow">Hello, world</p>
+    <h1 class="hero-title">你好，我是 <span class="accent">WasteLeser</span></h1>
+    <p class="hero-desc">{{ site.description }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ '/logs/' | relative_url }}">读日志</a>
+      <a class="btn" href="{{ '/essays/' | relative_url }}">看随笔</a>
+      <a class="btn" href="{{ '/about/' | relative_url }}">关于我</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">最新文章</h2>
+      <a class="section-more" href="{{ '/archive/' | relative_url }}">全部归档 →</a>
+    </div>
+    {% if paginator %}
+      {% assign posts = paginator.posts %}
+    {% else %}
+      {% assign posts = site.posts %}
+    {% endif %}
+    {% if posts.size > 0 %}
+      <div class="post-list">
+        {% for post in posts %}
+          {% include post-card.html post=post %}
+        {% endfor %}
+      </div>
+      {% if paginator and paginator.total_pages > 1 %}
+      <nav class="pagination" aria-label="分页">
+        {% if paginator.previous_page %}
+          <a class="page-btn" href="{{ paginator.previous_page_path | relative_url }}">← 上一页</a>
+        {% else %}
+          <span class="page-btn disabled">← 上一页</span>
+        {% endif %}
+        <span class="page-info">第 {{ paginator.page }} / {{ paginator.total_pages }} 页</span>
+        {% if paginator.next_page %}
+          <a class="page-btn" href="{{ paginator.next_page_path | relative_url }}">下一页 →</a>
+        {% else %}
+          <span class="page-btn disabled">下一页 →</span>
+        {% endif %}
+      </nav>
+      {% endif %}
+    {% else %}
+      <p class="empty-state">还没有文章，去 <code>_posts/</code> 里写下第一篇吧。</p>
+    {% endif %}
+  </div>
+</section>

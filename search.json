@@ -4,7 +4,7 @@ permalink: /search.json
 sitemap: false
 ---
 [
-{% for post in site.posts %}{% assign cat = post.categories | first %}{% assign search_text = post.content | strip_html | normalize_whitespace | truncate: 400 %}
+{% for post in site.posts %}{% assign cat = post.categories | first %}{% assign search_text = post.description | default: post.content | strip_html | normalize_whitespace | truncate: 400 %}
   {
     "title": {{ post.title | jsonify }},
     "url": {{ post.url | relative_url | jsonify }},

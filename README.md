@@ -29,7 +29,7 @@ title: "这是一篇日志"
 date: 2026-12-20 21:30:00 +0800
 category: logs        # logs = 日志，essays = 随笔
 tags: [学习记录, Docker]
-excerpt: "首页显示的摘要，一句话即可。"
+description: "首页显示的摘要，一句话即可。"
 ---
 
 正文从这里开始……

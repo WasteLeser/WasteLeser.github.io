@@ -1,7 +1,7 @@
 {% assign post = include.post %}
 {% assign cat = post.categories | first %}
 {% assign read_minutes = post.content | strip_html | size | divided_by: 300 | at_least: 1 %}
-{% assign excerpt_text = post.excerpt | strip_html | normalize_whitespace %}
+{% assign excerpt_text = post.description | default: post.excerpt | strip_html | normalize_whitespace %}
 {% if excerpt_text == '' %}
   {% assign excerpt_text = post.content | strip_html | normalize_whitespace | truncate: 140 %}
 {% endif %}

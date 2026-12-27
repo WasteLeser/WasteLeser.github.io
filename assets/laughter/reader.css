@@ -1,4 +1,12 @@
 body:has([data-memory]) { --head:69px; background-color:var(--bg) }
+body:has([data-memory]) #meadow { --edge:min(350px,41vw) }
+body:has([data-memory]) #meadow:not([hidden]) ~ .site-main .margin-note .margin-art {
+  filter:drop-shadow(0 1px 2px #fffae8ae) drop-shadow(0 4px 9px #16251842)
+}
+#meadow:not([hidden]) ~ .site-main .margin-note span {
+  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  border-radius:3px; padding:3px 10px; color:var(--text)
+}
 body:has([data-memory]) .site-main { padding:0 }
 [data-memory] { --book:"Songti SC","STSong","SimSun",serif; --size:18px; isolation:isolate; --art:url(margins.webp) }
 .memory-cover { text-align:center; padding:64px 10px 40px; position:relative; z-index:1 }

@@ -277,7 +277,8 @@ var music = document.querySelector('.music');
       wallpaper.querySelectorAll('[data-mode]').forEach(button => {
         button.setAttribute('aria-pressed',button.dataset.mode === scene);
       });
-      landscape.hidden = !['wind','still'].includes(scene);
+      landscape.hidden = scene === 'plain' || scene === 'image';
+      landscape.textContent = scene === 'wind' || scene === 'still' ? '展开草地 ↗' : '展开背景 ↗';
       wallpaper.querySelector('.materials').hidden = scene === 'plain';
       window.setMeadow?.(scene);
     }

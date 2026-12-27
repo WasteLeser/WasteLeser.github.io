@@ -261,14 +261,22 @@ input {
 .materials input { width:100%; accent-color:#40805f; cursor:pointer }
 .materials output { text-align:right; font-variant-numeric:tabular-nums }
 .meadow-options { display:flex; gap:5px; margin:14px 0 9px }
+.landscapes { display:grid; grid-template-columns:repeat(3,1fr) }
+.landscapes button { font-size:14px; padding:0 2px }
 .meadow-options button { flex:auto; padding:0 7px }
 .wallpaper .meadow-options button[aria-pressed=true] { background:#315d44; color:#fff }
 .wallpaper button[data-landscape] { padding:0; background:none; color:var(--accent-strong); height:30px }
 #meadow {
   position:fixed; inset:0; pointer-events:none; z-index:-1;
-  background:var(--bg) center/cover;
+  background:var(--bg) center/cover; transition-property:none;
 }
-#meadow:has(canvas[hidden]) { background-image:url(../images/meadow.webp) }
+#meadow[data-scene=still], #meadow[data-scene=wind]:has(canvas:first-child[hidden]) { background-image:url(../images/meadow.webp) }
+#meadow[data-scene=snow] { background-color:#ccdeeb }
+#meadow[data-scene=rain] { background-color:#344351 }
+#meadow[data-scene=snow]:has(.terrain[hidden]) { background-image:url(../images/snow.webp) }
+#meadow[data-scene=rain]:has(.terrain[hidden]) { background-image:url(../images/rain.webp) }
+#meadow[data-scene=maple] { background-color:#773519 }
+#meadow .precipitation { position:absolute; inset:0 }
 body.with-wallpaper #meadow { background-image:var(--wallpaper) }
 #meadow canvas { display:block; width:100%; height:100% }
 body:has(#meadow:not([hidden])) { --max-width:min(960px,82vw); --edge:min(480px,41vw) }

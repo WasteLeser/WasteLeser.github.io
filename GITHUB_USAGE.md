@@ -2,6 +2,8 @@
 
 仓库：<https://github.com/WasteLeser/WasteLeser.github.io> · 网站：<https://wasteleser.github.io/>
 
+[新建文章](https://github.com/WasteLeser/WasteLeser.github.io/new/main/_posts) · [上传图片](https://github.com/WasteLeser/WasteLeser.github.io/upload/main/assets/images) · [音乐目录](assets/music/) · [背景和材质](#背景和材质) · [查看部署](https://github.com/WasteLeser/WasteLeser.github.io/actions/workflows/jekyll-gh-pages.yml)
+
 这份文档按「我想做什么」来组织。日常改文章、图片和音乐只需要在 GitHub 网页上操作，不需要先在本地装环境。
 
 ---
@@ -64,7 +66,7 @@ categories: [essays]
 | `date` | 发布时间，带 `+0800` 时区 |
 | `categories` | `[logs]` = 日志，`[essays]` = 随笔 |
 | `tags` | 标签数组，例如 `[日常, 代码]` |
-| `description` | 摘要；首页、列表和搜索会读取 |
+| `description` | 分类页等列表中的摘要，首页选读也会使用 |
 | `featured: true` | 设为首页顶部「选读」的那篇文章，并隐藏正文顶部摘要 |
 
 文章默认使用普通文章布局，不需要自己写 `layout`。
@@ -81,7 +83,7 @@ categories: [essays]
 
 ### 4. 草稿
 
-`_drafts/` 里的文件不会发布到网站。想正式发布时，把它移动到 `_posts/`，并把文件名补成 `YYYY-MM-DD-标题.md`。
+`_drafts/` 里的文件不会发布到网站，但公开仓库里的草稿和历史版本可以被查看。私人原稿、聊天记录请留在本地。想正式发布时，把它移动到 `_posts/`，并把文件名补成 `YYYY-MM-DD-标题.md`。
 
 ### 5. 插入图片
 
@@ -95,11 +97,18 @@ categories: [essays]
 
 ### 6. 特殊页面
 
-- **《降噪》记忆页**：`_posts/2026-12-27-noise-cancellation.html`，使用 `layout: memory` 和 `memory: true`。必须使用 HTML 正文，`h2` 会自动生成「目录」章节；`<p id="line-…">` 让段落可以定位。页面保留边栏插画、贺卡 `#card`、目录、字号、收起插画和磁带播放按钮。
+- **《降噪》记忆页**：`_posts/2026-12-27-noise-cancellation.html`，使用 `layout: memory` 和 `memory: true`。修改章节时请同时更新[正文](_posts/2026-12-27-noise-cancellation.html)的标题和[目录](_layouts/memory.html)里的跳转链接。`<p id="line-…">` 让段落可以定位。页面保留边栏插画、贺卡 `#card`、目录、字号、收起插画和磁带播放按钮。
 - **圣诞贺卡**：`christmas.html`，独立页面，地址是 `/christmas.html`。
 - **关于页**：`about.md`。
 
 ---
+
+| 想修改 | 文件和注意事项 |
+| --- | --- |
+| 正文 | [文章 HTML](_posts/2026-12-27-noise-cancellation.html)。改段落里的文字，保留 `line-…`、章节和贺卡的 `id`，插画切换和跳转会用到。 |
+| 封面、版本号、目录 | [memory.html](_layouts/memory.html)。调整章节名称时也要改正文标题，让目录链接与标题的 `id` 一致。 |
+| 插画 | [margins.webp](assets/laughter/margins.webp) 是三列两行的拼图。[reader.js](assets/laughter/reader.js) 里的 `scenes` 和 `phases` 控制场景与段落位置，[reader.css](assets/laughter/reader.css) 控制大小和位置。 |
+| 贺卡 | 文章加载 [assets/laughter/card.html](assets/laughter/card.html)。根目录的 [christmas.html](christmas.html) 是另一个文件。改其中一个不会同步另一个。只改祝福语时，保留嵌入版的播放联动代码。 |
 
 ## 三、音乐播放列表
 
@@ -133,20 +142,42 @@ titles:
 
 ---
 
-## 四、背景、草地与阅读材质
+## 四、设置阅读环境
 
-右上角图片图标是「全站背景」菜单：
+### 背景和材质
 
-- **风吹草浪 / 静止**：使用草地背景，可选动态草浪或静态草地。
-- **素色**：关闭草地，回到纯色背景。
-- **展开草地 ↗**：临时放大草地查看。
-- **选择图片**：上传自己的背景图，仅保存在当前浏览器。
-- **恢复默认**：恢复 `assets/background.webp` 并重置材质。
-- **阅读区材质**：纸张 / 云母 / 磨砂玻璃，以及透明度和模糊度滑块。
+在任意页面点右上角的**图片图标**。首页、普通文章和《降噪》共用这套设置。
 
-这些设置保存在当前浏览器的 IndexedDB / localStorage 中，不会写进仓库；换浏览器、换设备或清理站点数据后需要重新设置。
+| 背景 | 画面和操作 |
+| --- | --- |
+| 风吹草浪 | 草叶随风起伏，滚动时视角也会变化。点「展开草地」看全景。 |
+| 雪地 | 俯视有风纹的积雪，远近的雪花随气流飘动。 |
+| 枫叶 | 地面铺满红枫和金枫，空中的叶片边翻转边落下。 |
+| 石板听雨 | 从正上方看湿石板。雨滴落地后，水圈在石面扩散。 |
+| 静态草地 | 保留高清草地图，停止草叶动画。 |
+| 素色 | 关闭背景并收起材质设置。 |
 
-《降噪》现在也使用全站草地和阅读材质，只保留自己的边栏插画小人；背景菜单在《降噪》里同样可用。默认草地文件是 `assets/images/meadow.webp`。
+雪、枫叶和雨的疏密取决于**读到了页面的什么位置**。翻到结尾最密，往回翻会变稀。页面短到无需滚动时，保持开头的密度。在长文中滚到喜欢的位置，点「展开背景」就能看这个位置的全景。点「返回阅读」或按 `Esc` 退出。
+
+想保留地面、停下飘落时，打开系统的「减少动态效果」。此时草浪也会静止。设备不支持 WebGL 2 时，草地、积雪和石板可使用备用静态地表。
+
+- **选择图片**可用 JPG、PNG、WebP 或 AVIF。图片仅存在当前浏览器。切换到其他背景会替换这项选择，想再用原图时需重新选择。
+- **透明度**越高，背景越明显。**模糊度**越高，正文下方的草叶越柔和。两侧仍能看到细节。每种材质分别记住滑杆位置。
+- **恢复默认**会清除自选图片和材质调整。当前默认是风吹草浪搭配磨砂玻璃。
+
+| 材质 | 初始透明度 | 初始模糊度 | 适合 |
+| --- | ---: | ---: | --- |
+| 纸张 | 5% | 0 px | 长时间读文字 |
+| 云母 | 20% | 36 px | 只想透出背景色 |
+| 磨砂玻璃 | 32% | 14 px | 想看见草浪起伏 |
+
+### 改所有访客的默认背景
+
+上传一张真正的 WebP 图片到 **[assets](assets/)/background.webp**。文件放在 `assets` 这一层，文件名用小写。提交后，新访客会先看到这张图。已有个人背景的读者可以点「恢复默认」查看。移走这个文件并重新发布，就恢复默认草浪。
+
+[动态草地脚本](assets/js/meadow.js) 控制草叶、风和画质。[静态草地图](assets/images/meadow.webp) 用于静止模式和动画回退。只替换静态图不会改变动态草地。材质预设在 [main.js](assets/js/main.js) 的 `presets`，外观在 [style.css](assets/css/style.css) 的 `#meadow`。
+
+想改飘落密度，在 [weather.js](assets/js/weather.js) 搜索 `const climates`。`snow`、`maple`、`rain` 分别控制雪、枫叶和雨。`count` 是文末的基准数量，会按屏幕面积调整。`base` 是开头占文末的比例，设为 `0.2` 表示开头约有五分之一。`speed` 越大，下落越快。只想让开头更清静，调低对应的 `base` 即可。
 
 ---
 
@@ -160,7 +191,7 @@ titles:
 - **接着读**：普通文章会记录读到哪，列表里出现「接着读 · xx%」。
 - **字号**：普通文章右侧的 `A−` / `A+`，会记住选择。
 - **代码复制**：普通文章里的代码块自带「复制代码」按钮。
-- **目录**：普通文章右侧目录高亮当前章节；《降噪》使用书签栏里的「目录」。
+- **目录**：普通文章写至少两个二级或三级标题，宽屏右侧目录会高亮当前章节；《降噪》使用书签栏里的「目录」。
 - **返回顶部、上一篇/下一篇、RSS（`/feed.xml`）**：页面自带。
 - **首页选读**：`featured: true` 的文章会在首页顶部展示，并带河湾镇明信片。
 
@@ -252,9 +283,11 @@ bundle exec jekyll serve
 4. **Liquid / HTML**：检查 Liquid 的 `if`、`for` 标签是否成对；特殊页的 HTML 标签是否闭合。
 5. **音乐**：确认文件在 `assets/music/`，格式受支持；显示名在 `_data/music.yml` 中。
 6. **缓存**：部署成功后按 `Ctrl + F5` 强制刷新；手机端可以清除站点缓存或换无痕窗口。
-7. **背景设置**：背景和材质只存在浏览器里，其他设备看不到是正常的；需要全站默认背景时改代码里的默认图片。
+7. **背景设置**：背景和材质只存在浏览器里，其他设备看不到是正常的；需要全站默认图片时请看[背景和材质](#背景和材质)。
 
 ---
+
+**误改了文件时**，打开文件的 **History**，查看改动前的原文。回到 `main` 只还原误改的部分，重新提交并检查部署结果。
 
 ## 十、常用 Markdown 速查
 
@@ -270,3 +303,5 @@ bundle exec jekyll serve
 | 分割线 | `---` |
 | 图片 | `![说明](/assets/images/图片.png)` |
 | 表格 | `\| 列 1 \| 列 2 \|` + 分隔行 |
+
+如需核对 GitHub 页面上的按钮，可查阅官方说明 [创建文件](https://docs.github.com/zh/repositories/working-with-files/managing-files/creating-new-files)、[上传文件](https://docs.github.com/zh/repositories/working-with-files/managing-files/adding-a-file-to-a-repository) 和 [查看工作流记录](https://docs.github.com/zh/actions/monitoring-and-troubleshooting-workflows/monitoring-workflows/viewing-workflow-run-history)。

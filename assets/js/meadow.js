@@ -171,7 +171,7 @@
   const status = document.querySelector('[data-motion-note]');
   const view = document.getElementById('meadow-view');
   view.onclose = () => document.querySelector('.wallpaper summary').focus({preventScroll:true});
-  let engine, mode, frame, last, resizeTimer;
+  let engine, weather, mode, frame, last, resizeTimer;
   // Reduce refresh rate before dropping extra samples. Recover after a stable stretch.
   const intervals = [32,48,48];
   let load = 0, slow = 0, stable = 0;
@@ -200,7 +200,17 @@
     slow=stable=0;
     canvas.hidden = true;
     status.hidden = true;
-    if (mode !== 'wind' || document.hidden) return;
+    weather?.stop();
+    if (document.hidden) return;
+    if (['snow','maple','rain'].includes(mode)) {
+      if (engine && canvas.width>1) canvas.width=canvas.height=1;
+      weather ??= window.createWeather(scene);
+      weather.show(mode,reduced.matches);
+      status.textContent = reduced.matches ? '已跟随系统设置，减少动态效果。' : '往下读，飘落会渐渐变密。';
+      status.hidden = false;
+      return;
+    }
+    if (mode !== 'wind') return;
     if (!reduced.matches && engine === undefined) {
       try { engine = renderer(canvas); }
       catch (error) { console.warn(error); engine=null; }
@@ -218,6 +228,7 @@
   }
   window.setMeadow = selection => {
     mode = selection;
+    scene.dataset.scene = mode;
     scene.hidden = mode === 'plain';
     update();
   };

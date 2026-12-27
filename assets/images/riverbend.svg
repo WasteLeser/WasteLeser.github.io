@@ -1,5 +1,25 @@
-<svg viewBox="0 0 720 412" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg id="night" viewBox="0 0 720 412" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+ .moonlight { display:none }
+ :target .moonlight { display:inline }
+ :target .sun, :target .birds { display:none }
+ :target { --wall:#586b86; --gable:#304460; --window:#ffce83 }
+ :target #slope stop:first-child { stop-color:#315078 }
+ :target #slope stop:last-child { stop-color:#8097ac }
+ :target #water stop:first-child { stop-color:#507397 }
+ :target #water stop:last-child { stop-color:#102544 }
+ :target #ink stop:last-child { stop-color:#142947 }
+ :target [fill="url(#flow)"] { opacity:.45 }
+ :target [fill="#c5cebf"] { fill:#8598b9 }
+ :target [fill="#799593"], :target [fill="#486965"], :target [fill="#567572"] { fill:#304866 }
+ :target [fill="#faf5e9"], :target [fill="#f7efdc"] { opacity:.3 }
+ :target [fill="#bd432b"] { fill:#ec6545 }
+ :target [fill="#395c5d"], :target [fill="#203b41"], :target [fill="#16343e"] { fill:#0f2035 }
+</style>
 <defs>
+ <radialGradient id="glow">
+  <stop stop-color="#ffe4a4" stop-opacity=".55"/><stop offset="1" stop-color="#ffd789" stop-opacity="0"/>
+ </radialGradient>
  <linearGradient id="water" x2="0.12" y2="1">
   <stop stop-color="#dee3d7"/><stop offset="1" stop-color="#769598"/>
  </linearGradient>
@@ -27,11 +47,11 @@
   <path d="m-1-84-4 9m5 8-7 8m5 6-13 11m15 6-12 8" stroke="#fff4cf" fill="none" stroke-width="1.4" opacity=".34"/>
  </g>
  <g id="house">
-  <path fill="#f5e6c9" d="M3 0v-33h86V0Z"/>
-  <path fill="#b3b49f" d="M2 0v-33l17-19 17 19V0Z"/>
+  <path fill="var(--wall,#f5e6c9)" d="M3 0v-33h86V0Z"/>
+  <path fill="var(--gable,#b3b49f)" d="M2 0v-33l17-19 17 19V0Z"/>
   <path fill="#1d3844" d="M-4-31 17-56h53l26 25H33L18-51 2-31Z"/>
   <path d="m21-54 48-1 23 21H36Z" fill="url(#tile)"/>
-  <path d="M7 0v-24h10V0m7-21h6v9h-6zm17-1h9v12h-9zm18 0h8v12h-8zm16 0h9V0h-9z" fill="#344a4b"/>
+  <path d="M7 0v-24h10V0m7-21h6v9h-6zm17-1h9v12h-9zm18 0h8v12h-8zm16 0h9V0h-9z" fill="var(--window,#344a4b)"/>
   <path d="M45-21v10m18-10v10m-30-18h56" stroke="#cfa46d"/>
   <path d="M0 0h93" stroke="#1a3644" stroke-width="4"/>
  </g>
@@ -42,7 +62,14 @@
  <path id="bird" d="M0 0Q9-2 14 5Q16-1 28-4Q19 1 14 10Q10 4 0 0" fill="#253c49"/>
 </defs>
 <g filter="url(#etch)">
- <circle cx="416" cy="104" r="61" fill="#da5d3c"/>
+ <circle class="sun" cx="416" cy="104" r="61" fill="#da5d3c"/>
+ <g class="moonlight">
+  <circle cx="416" cy="93" r="92" fill="url(#glow)"/>
+  <circle cx="416" cy="93" r="44" fill="#ffedbd"/>
+  <path stroke="#fff6cc" stroke-width="2.5" stroke-linecap="round" d="M85 109h.1M104 70h.1M130 92h.1M149 32h.1M169 109h.1M208 42h.1M225 86h.1M251 54h.1M280 31h.1M291 89h.1M323 71h.1M336 31h.1M369 99h.1M379 30h.1M449 25h.1M492 45h.1M505 95h.1M541 71h.1M559 29h.1M588 61h.1M624 39h.1M655 53h.1"/>
+  <path fill="#ffedbd" d="M192 59l2 9 6 2-6 2-2 9-2-9-6-2 6-2zM313 25l1 6 5 1-5 1-1 6-1-6-5-1 5-1zM517 36l2 10 6 2-6 2-2 10-2-10-6-2 6-2z"/>
+  <path fill="#b0d1ee" d="M206 90l72-43-68 44z"/>
+ </g>
  <path d="M55 138Q143 104 200 119T339 128L437 122 347 137Z M458 74l113-1-74 2-45 5-60 1Z" fill="#faf5e9" opacity=".83"/>
  <path d="M19 203 80 173 122 166 164 142 186 140 218 126 245 133 273 112 313 124 330 121 394 151 427 138 447 140 502 111 545 119 589 103 672 126 711 219Z" fill="#c5cebf"/>
  <path d="M147 223 215 182 249 158 273 165 320 139 347 147 377 167 416 173 492 138 507 139 536 120 550 123 618 79 639 83 667 75 720 86V239Z" fill="url(#slope)"/>
@@ -94,10 +121,12 @@
  </g>
  <path d="M41 405 17 376 98 368 159 333 227 331 263 344 286 370 339 376 396 409Z" fill="#567572"/>
  <path d="M22 403 83 368 173 354 219 365 245 389 277 377 316 399 428 412H0Z" fill="#213f4b"/>
+ <g class="birds">
  <use xlink:href="#bird" transform="translate(202 82) rotate(9) scale(.94)"/>
  <use xlink:href="#bird" transform="translate(243 62) rotate(-7) scale(1.2)"/>
  <use xlink:href="#bird" transform="translate(269 94) rotate(18) scale(.69)"/>
  <use xlink:href="#bird" transform="translate(307 84) rotate(23) scale(.42)"/>
+ </g>
  <g transform="translate(275 255)">
   <path fill="#314952" d="m-10 50 55 1 54-3-14 11-71 1Z"/>
   <path fill="#f6e5be" d="M38 44 41-26 1 45Z"/>

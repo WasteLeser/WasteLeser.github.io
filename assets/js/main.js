@@ -35,8 +35,14 @@
   }
 
   if (themeToggle) {
-    themeToggle.addEventListener('click', function () {
-      var next = themeIsDark() ? 'light' : 'dark';
+    let press, transition;
+    themeToggle.addEventListener('pointerdown', event => {
+      if (event.isPrimary && event.button === 0) press = { x: event.clientX, y: event.clientY };
+    });
+    themeToggle.addEventListener('pointercancel', () => { press = null; });
+
+    function changeTheme() {
+      const next = themeIsDark() ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try {
         localStorage.setItem('theme', next);
@@ -44,6 +50,33 @@
         /* 忽略隐私模式下的存储错误 */
       }
       syncThemeButton();
+    }
+
+    themeToggle.addEventListener('click', event => {
+      const point = press || { x: event.clientX, y: event.clientY };
+      press = null;
+      transition?.skipTransition();
+      if (!event.detail || matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          !document.startViewTransition || !CSS.supports('clip-path', 'circle(1px at 0 0)')) {
+        changeTheme();
+        return;
+      }
+      const {x, y} = point;
+      const radius = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)));
+      root.style.setProperty('--theme-origin', x + 'px ' + y + 'px');
+      root.style.setProperty('--theme-radius', radius + 'px');
+      root.classList.add('theme-reveal');
+      const current = transition = document.startViewTransition(changeTheme);
+      current.ready.catch(error => {
+        if (error.name !== 'AbortError') console.warn(error);
+      });
+      current.finished.then(() => {
+        if (current !== transition) return;
+        transition = null;
+        root.classList.remove('theme-reveal');
+        root.style.removeProperty('--theme-origin');
+        root.style.removeProperty('--theme-radius');
+      });
     });
   }
   syncThemeButton();
@@ -226,6 +259,7 @@ var music = document.querySelector('.music');
     let revision = 0;
     const fallback = wallpaper.dataset.default;
     const landscape = wallpaper.querySelector('[data-landscape]');
+    const modes = [...wallpaper.querySelectorAll('[data-mode]')];
     const pane = document.getElementById('meadow');
     const presets = {
       paper: { transparency: 5, blur: 0 },
@@ -274,11 +308,10 @@ var music = document.querySelector('.music');
       document.body.classList.toggle('with-wallpaper', !!url);
       document.body.style.setProperty('--wallpaper', url ? 'url("' + url + '")' : '');
       const scene = url ? 'image' : mode || 'wind';
-      wallpaper.querySelectorAll('[data-mode]').forEach(button => {
+      modes.forEach(button => {
         button.setAttribute('aria-pressed',button.dataset.mode === scene);
       });
-      landscape.hidden = scene === 'plain' || scene === 'image';
-      landscape.textContent = scene === 'wind' || scene === 'still' ? '展开草地 ↗' : '展开背景 ↗';
+      landscape.hidden = !['wind','still'].includes(scene);
       wallpaper.querySelector('.materials').hidden = scene === 'plain';
       window.setMeadow?.(scene);
     }
@@ -327,8 +360,12 @@ var music = document.querySelector('.music');
         notice.textContent = selection ? '背景已保存在此浏览器，《降噪》也会同步。' : '已恢复默认背景。';
       } catch (e) { notice.textContent = '浏览器无法保存设置，本次更改仅在当前页面生效。'; }
     }
-    backgroundPreference().catch(() => null).then(value => { if (!revision) showImage(value, false); });
-    wallpaper.querySelectorAll('[data-mode]').forEach(button => {
+    backgroundPreference().catch(() => null).then(value => {
+      if (revision) return;
+      const retired = typeof value === 'string' && !modes.some(button => button.dataset.mode === value);
+      showImage(retired ? null : value, retired);
+    });
+    modes.forEach(button => {
       button.onclick = () => showImage(button.dataset.mode,true);
     });
     landscape.onclick = () => {

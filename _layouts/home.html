@@ -13,7 +13,7 @@ layout: default
     <a class="read-on" href="{{ lead.url | relative_url }}">读下去 <span aria-hidden="true">⟶</span></a>
   </div>
   <div class="river-picture">
-    <img class="river-art" src="{{ '/assets/images/riverbend.svg' | relative_url }}" alt="河湾镇的红帆、屋顶和天线" width="720" height="412">
+    {% include river-art.html %}
     <button class="letter-open" aria-label="打开河湾镇的明信片" title="有一封从河湾镇寄来的信" hidden>
       <svg viewBox="0 0 32 24" width="22" height="16" stroke="currentColor" fill="var(--surface)" stroke-width="1.7" aria-hidden="true"><rect x="1" y="2" width="30" height="20" rx="2"/><path d="m2 4 14 10L30 4M2 21l10-10m8 0 10 10"/></svg>
     </button>

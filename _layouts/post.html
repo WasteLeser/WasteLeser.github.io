@@ -7,6 +7,9 @@ layout: default
 <div class="container">
   <div class="post-shell">
     <article class="post" data-entry="{{ page.url | escape }}">
+      {% if page.cover == 'riverbend' %}
+      <div class="river-cover">{% include river-art.html %}</div>
+      {% endif %}
       <header class="post-header">
         <div class="post-header-meta">
           <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y 年 %m 月 %d 日' }}</time>

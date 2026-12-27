@@ -167,11 +167,23 @@
   }
   const scene = document.getElementById('meadow');
   const canvas = scene.querySelector('canvas');
+  const lights = scene.querySelector('.fireflies');
+  // Keep the lights anchored to the same patch of grass across theme switches.
+  for (let i = 0; i < 68; i++) {
+    const light = document.createElement('i');
+    light.style.setProperty('--across', (i * 61.803 + .9) % 100 + '%');
+    light.style.top = (i * 41.421 + 12) % 100 + '%';
+    light.style.setProperty('--size', 1.5 + (i * 17 % 7) * .44 + 'px');
+    light.style.setProperty('--drift', (i * 13 % 47 - 23) + 'px');
+    light.style.setProperty('--cycle', (6 + i % 6) + 's');
+    light.style.setProperty('--phase', -(i * 2.71 % 11) + 's');
+    lights.append(light);
+  }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const status = document.querySelector('[data-motion-note]');
   const view = document.getElementById('meadow-view');
   view.onclose = () => document.querySelector('.wallpaper summary').focus({preventScroll:true});
-  let engine, weather, mode, frame, last, resizeTimer;
+  let engine, mode, frame, last, resizeTimer;
   // Reduce refresh rate before dropping extra samples. Recover after a stable stretch.
   const intervals = [32,48,48];
   let load = 0, slow = 0, stable = 0;
@@ -200,17 +212,7 @@
     slow=stable=0;
     canvas.hidden = true;
     status.hidden = true;
-    weather?.stop();
-    if (document.hidden) return;
-    if (['snow','maple','rain'].includes(mode)) {
-      if (engine && canvas.width>1) canvas.width=canvas.height=1;
-      weather ??= window.createWeather(scene);
-      weather.show(mode,reduced.matches);
-      status.textContent = reduced.matches ? '已跟随系统设置，减少动态效果。' : '往下读，飘落会渐渐变密。';
-      status.hidden = false;
-      return;
-    }
-    if (mode !== 'wind') return;
+    if (mode !== 'wind' || document.hidden) return;
     if (!reduced.matches && engine === undefined) {
       try { engine = renderer(canvas); }
       catch (error) { console.warn(error); engine=null; }

@@ -234,12 +234,73 @@ input {
 .wallpaper p { font-size:13px; color:var(--text-soft); margin:8px 0 16px }
 .wallpaper button { display:inline-block; width:auto; padding:0 13px; border-radius:12px; background:var(--bg-soft) }
 .wallpaper button[data-pick] { background:var(--accent); color:var(--surface) }
-body.with-wallpaper::before {
-  content:""; position:fixed; inset:0; z-index:-1;
-  background:linear-gradient(var(--header-bg),var(--header-bg)) center/ min(100%,1140px) 100% no-repeat,
-    var(--wallpaper) center/cover;
+.wall-heading { display:flex; justify-content:space-between; align-items:center }
+.materials { border-top:1px solid var(--border); padding-top:16px; margin-top:18px }
+.materials label { display:grid; grid-template-columns:auto minmax(0,1fr) 41px; gap:12px; align-items:center; min-height:36px }
+.materials input { width:100%; accent-color:#40805f; cursor:pointer }
+.materials output { text-align:right; font-variant-numeric:tabular-nums }
+.meadow-options { display:flex; gap:5px; margin:14px 0 9px }
+.meadow-options button { flex:auto; padding:0 7px }
+.wallpaper .meadow-options button[aria-pressed=true] { background:#315d44; color:#fff }
+.wallpaper button[data-landscape] { padding:0; background:none; color:var(--accent-strong); height:30px }
+#meadow {
+  position:fixed; inset:0; pointer-events:none; z-index:-1;
+  background:var(--bg) center/cover;
 }
-.with-wallpaper .site-footer { background:var(--header-bg) }
+#meadow:has(canvas[hidden]) { background-image:url(../images/meadow.webp) }
+body.with-wallpaper #meadow { background-image:var(--wallpaper) }
+#meadow canvas { display:block; width:100%; height:100% }
+body:has(#meadow:not([hidden])) { --max-width:min(960px,82vw); --edge:min(480px,41vw) }
+body:has(.post) #meadow { --edge:min(384px,41vw) }
+body:has(#meadow:not([hidden])) .site-footer { background:var(--header-bg) }
+#meadow::before {
+  content:""; position:absolute; inset:0;
+  background:color-mix(in srgb,var(--bg) 16%,transparent);
+}
+html[data-theme=dark] #meadow::before { background:#07172a73 }
+#meadow::after {
+  content:""; position:absolute; inset:0; margin:auto;
+  width:min(calc(100% - 5vw),calc(2 * var(--edge) + 104px));
+  --tint:color-mix(in srgb,var(--bg),transparent var(--pane-transparency));
+  background:var(--tint);
+  -webkit-backdrop-filter:blur(var(--pane-blur)) saturate(var(--saturation,1));
+  backdrop-filter:blur(var(--pane-blur)) saturate(var(--saturation,1));
+}
+#meadow[data-finish=glass]::after {
+  --saturation:.86;
+  box-shadow:inset 1px 0 #ffffff70,inset -1px 0 #ffffff61,0 0 36px #14261321;
+}
+#meadow[data-finish=mica]::after {
+  --saturation:.55;
+  background:radial-gradient(ellipse at 18% 0%,#ffdea129,transparent 62%),
+    radial-gradient(ellipse at 98% 90%,#74c9d41f,transparent 76%),var(--tint);
+  box-shadow:0 0 44px #14261328;
+}
+#meadow[data-finish=paper]::after {
+  width:100%;
+  --fade:min(50%,var(--edge) + 146px);
+  mask-image:linear-gradient(to right,transparent calc(50% - var(--fade)),black calc(50% - var(--edge)),
+    black calc(50% + var(--edge)),transparent calc(50% + var(--fade)));
+}
+#meadow-view { background:none; border:none; padding:0; margin:auto auto 6vh; overflow:visible }
+#meadow-view::backdrop { background:transparent }
+#meadow-view button {
+  background:var(--surface); border:0; color:var(--text); padding:12px 24px; cursor:pointer;
+  font:16px var(--font-serif); border-radius:24px; box-shadow:0 5px 24px #11291755;
+}
+body:has(#meadow-view[open]) { overflow:hidden }
+body:has(#meadow-view[open]) > :not(#meadow,#meadow-view) { visibility:hidden }
+body:has(#meadow-view[open]) #meadow::after,
+body:has(#meadow-view[open]) #meadow::before { display:none }
+@media (max-width:1080px) {
+  body:has(#meadow:not([hidden])) .site-header .container { width:calc(100% - 40px) }
+}
+@media (max-width:800px) {
+  body:has(#meadow:not([hidden])) .site-main .container { width:calc(100% - 56px) }
+  body:has(#meadow:not([hidden])) #meadow { --edge:calc(50vw - 28px) }
+  #meadow::after { width:calc(100% - 24px) }
+}
+@media print { #meadow,#meadow-view { display:none } }
 
 
 .icon-btn,

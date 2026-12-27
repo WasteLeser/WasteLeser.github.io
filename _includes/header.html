@@ -69,11 +69,27 @@
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-4 3 2 5-6 4 5"/></svg>
         </summary>
         <div class="music-panel">
-          <strong>全站背景</strong>
-          <p role="status">图片只保存在当前浏览器，专属日志背景不变。</p>
+          <div class="wall-heading"><strong>全站背景</strong><button type="button" data-landscape>展开草地 ↗</button></div>
+          <div class="meadow-options">
+            <button type="button" data-mode="wind">风吹草浪</button>
+            <button type="button" data-mode="still">静止</button>
+            <button type="button" data-mode="plain">素色</button>
+          </div>
+          <p data-motion-note hidden></p>
           <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
-          <button type="button" data-pick>选择图片</button>
-          <button type="button" data-clear>恢复默认</button>
+          <div class="materials">
+            <strong>阅读区材质</strong>
+            <div class="meadow-options">
+              <button type="button" data-finish="paper">纸张</button>
+              <button type="button" data-finish="mica">云母</button>
+              <button type="button" data-finish="glass">磨砂玻璃</button>
+            </div>
+            <label>透明度<input type="range" min="0" max="100" data-pane="transparency"><output></output></label>
+            <label>模糊度<input type="range" min="0" max="48" data-pane="blur"><output></output></label>
+          </div>
+          <p role="status">仅保存在当前浏览器，专属日志背景不变。</p>
+          <div class="wall-heading"><button type="button" data-pick>选择图片</button>
+            <button type="button" data-clear>恢复默认</button></div>
         </div>
       </details>
       {% endunless %}

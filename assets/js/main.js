@@ -133,35 +133,88 @@ var music = document.querySelector('.music');
 
   const wallpaper = document.querySelector('.wallpaper');
   if (wallpaper && !document.querySelector('[data-memory]')) {
-    const input = wallpaper.querySelector('input');
-    const notice = wallpaper.querySelector('p');
+    const input = wallpaper.querySelector('input[type="file"]');
+    const notice = wallpaper.querySelector('[role=status]');
     let currentURL;
     let revision = 0;
     const fallback = wallpaper.dataset.default;
-    function paint(url) {
+    const landscape = wallpaper.querySelector('[data-landscape]');
+    const pane = document.getElementById('meadow');
+    const presets = {
+      paper: { transparency: 5, blur: 0 },
+      mica: { transparency: 20, blur: 36 },
+      glass: { transparency: 32, blur: 14 }
+    };
+    const finishes = wallpaper.querySelectorAll('[data-finish]');
+    const sliders = wallpaper.querySelectorAll('[data-pane]');
+    const settingsKey = 'reader:material';
+    let material = 'glass';
+    let choices = {};
+    try {
+      const saved = JSON.parse(localStorage.getItem(settingsKey));
+      if (saved && Object.hasOwn(presets,saved.material)) {
+        material = saved.material;
+        choices = saved.choices || {};
+      }
+    } catch {}
+    function applyMaterial(save) {
+      pane.dataset.finish = material;
+      finishes.forEach(b => b.setAttribute('aria-pressed', b.dataset.finish === material));
+      sliders.forEach(slider => {
+        const key = slider.dataset.pane;
+        const unit = key === 'blur' ? 'px' : '%';
+        slider.value = choices[material]?.[key] ?? presets[material][key];
+        slider.nextElementSibling.value = slider.value + unit;
+        slider.setAttribute('aria-valuetext',slider.value + unit);
+        pane.style.setProperty('--pane-'+key, slider.value + unit);
+      });
+      if (save) {
+        try { localStorage.setItem(settingsKey,JSON.stringify({material,choices})); }
+        catch { notice.textContent = '材质设置仅在当前页面生效。'; }
+      }
+    }
+    finishes.forEach(b => b.onclick = () => {
+      material = b.dataset.finish;
+      applyMaterial(true);
+    });
+    sliders.forEach(slider => slider.oninput = () => {
+      choices[material] ??= {};
+      choices[material][slider.dataset.pane] = slider.valueAsNumber;
+      applyMaterial(true);
+    });
+    applyMaterial(false);
+    function paint(url, mode) {
       document.body.classList.toggle('with-wallpaper', !!url);
       document.body.style.setProperty('--wallpaper', url ? 'url("' + url + '")' : '');
+      const scene = url ? 'image' : mode || 'wind';
+      wallpaper.querySelectorAll('[data-mode]').forEach(button => {
+        button.setAttribute('aria-pressed',button.dataset.mode === scene);
+      });
+      landscape.hidden = !['wind','still'].includes(scene);
+      wallpaper.querySelector('.materials').hidden = scene === 'plain';
+      window.setMeadow?.(scene);
     }
-    if (fallback) paint(fallback);
-    function storeImage(file) {
+    // Legacy entries are image blobs. Named backgrounds use the same preference slot.
+    function backgroundPreference(value) {
       return new Promise((resolve,reject) => {
         const open = indexedDB.open('blog-background', 1);
         open.onupgradeneeded = () => open.result.createObjectStore('images');
         open.onerror = () => reject(open.error);
         open.onsuccess = () => {
           const db = open.result;
-          const tx = db.transaction('images', file === undefined ? 'readonly' : 'readwrite');
+          const tx = db.transaction('images', value === undefined ? 'readonly' : 'readwrite');
           const images = tx.objectStore('images');
-          const request = file === undefined ? images.get('site') :
-            file ? images.put(file, 'site') : images.delete('site');
+          const request = value === undefined ? images.get('site') :
+            value ? images.put(value, 'site') : images.delete('site');
           tx.oncomplete = () => resolve(request.result);
           tx.onabort = () => reject(tx.error);
           db.close();
         };
       });
     }
-    async function showImage(file, save) {
+    async function showImage(selection, save) {
       const number = ++revision;
+      const file = selection instanceof Blob ? selection : null;
       const url = file && URL.createObjectURL(file);
       if (url) {
         const img = new Image();
@@ -179,16 +232,28 @@ var music = document.querySelector('.music');
       }
       if (currentURL) URL.revokeObjectURL(currentURL);
       currentURL = url;
-      paint(url || fallback);
+      paint(selection ? url : fallback,selection);
       if (!save) return;
       try {
-        await storeImage(file);
-        notice.textContent = file ? '背景已保存在此浏览器，专属日志不受影响。' : '已恢复默认背景。';
+        await backgroundPreference(selection);
+        notice.textContent = selection ? '背景已保存在此浏览器，专属日志不受影响。' : '已恢复默认背景。';
       } catch (e) { notice.textContent = '浏览器无法保存设置，本次更改仅在当前页面生效。'; }
     }
-    storeImage().then(file => { if (file && !revision) showImage(file, false); }).catch(() => {});
+    backgroundPreference().catch(() => null).then(value => { if (!revision) showImage(value, false); });
+    wallpaper.querySelectorAll('[data-mode]').forEach(button => {
+      button.onclick = () => showImage(button.dataset.mode,true);
+    });
+    landscape.onclick = () => {
+      wallpaper.open = false;
+      document.getElementById('meadow-view').showModal();
+    };
     wallpaper.querySelector('[data-pick]').onclick = () => input.click();
-    wallpaper.querySelector('[data-clear]').onclick = () => showImage(null,true);
+    wallpaper.querySelector('[data-clear]').onclick = () => {
+      material = 'glass';
+      choices = {};
+      applyMaterial(true);
+      showImage(null,true);
+    };
     input.onchange = () => {
       const file = input.files[0];
       input.value = '';

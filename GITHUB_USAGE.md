@@ -88,10 +88,10 @@ categories: [essays]
 先把图片上传到 `assets/images/`，然后在文章里引用：
 
 ```markdown
-![图片说明]({{ '/assets/images/我的图片.png' | relative_url }})
+![图片说明](/assets/images/我的图片.png)
 ```
 
-也可以直接写 `/assets/images/我的图片.png`。文件名尽量使用英文、数字、连字符，避免空格和中文标点，减少链接出错。
+图片路径用站点根路径即可。文件名尽量使用英文、数字、连字符，避免空格和中文标点，减少链接出错。
 
 ### 6. 特殊页面
 
@@ -249,7 +249,7 @@ bundle exec jekyll serve
 1. **Actions 页面**：打开仓库顶部的 Actions → 最近一次 workflow → 查看失败步骤的红色日志。
 2. **front matter**：`---` 必须成对；字段冒号后要有空格；含特殊符号的值用引号；`tags` 用数组写法。
 3. **文件名**：文章必须放在 `_posts/`，并以 `YYYY-MM-DD-` 开头。
-4. **Liquid / HTML**：检查 `{% if %}`、`{% for %}` 等标签是否成对；特殊页的 HTML 标签是否闭合。
+4. **Liquid / HTML**：检查 Liquid 的 `if`、`for` 标签是否成对；特殊页的 HTML 标签是否闭合。
 5. **音乐**：确认文件在 `assets/music/`，格式受支持；显示名在 `_data/music.yml` 中。
 6. **缓存**：部署成功后按 `Ctrl + F5` 强制刷新；手机端可以清除站点缓存或换无痕窗口。
 7. **背景设置**：背景和材质只存在浏览器里，其他设备看不到是正常的；需要全站默认背景时改代码里的默认图片。

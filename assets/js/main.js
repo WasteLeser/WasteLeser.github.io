@@ -206,7 +206,8 @@ var music = document.querySelector('.music');
   var searchInput = document.getElementById('search-input');
   var searchResults = document.getElementById('search-results');
   var searchToggle = document.querySelector('[data-search-toggle]');
-  var searchIndex = null;
+  var offlineIndex = document.getElementById('offline-index');
+  var searchIndex = offlineIndex ? JSON.parse(offlineIndex.textContent) : null;
   var searchLoading = null;
 
   function escapeHtml(value) {
@@ -251,7 +252,7 @@ var music = document.querySelector('.music');
     }
     var keywords = q.split(/\s+/).filter(Boolean);
     var items = (searchIndex || []).filter(function (item) {
-      var haystack = [item.title, item.tags, item.category, item.excerpt].join(' ').toLowerCase();
+      var haystack = [item.title, item.tags, categoryLabel(item.category), item.excerpt].join(' ').toLowerCase();
       return keywords.every(function (word) {
         return haystack.indexOf(word) !== -1;
       });
@@ -260,13 +261,26 @@ var music = document.querySelector('.music');
       searchResults.innerHTML = '<p class="search-empty">没有找到相关文章，换个关键词试试。</p>';
       return;
     }
+    function highlight(value) {
+      const lower = value.toLowerCase();
+      const word = keywords.find(term => lower.includes(term));
+      if (!word) return escapeHtml(value);
+      const at = lower.indexOf(word);
+      return escapeHtml(value.slice(0,at)) + '<mark>' + escapeHtml(value.slice(at,at+word.length)) + '</mark>' + escapeHtml(value.slice(at+word.length));
+    }
+    function excerpt(body) {
+      const lower = body.toLowerCase();
+      const word = keywords.find(term => lower.includes(term));
+      const start = word ? Math.max(0,lower.indexOf(word) - 19) : 0;
+      return (start ? '…' : '') + highlight(body.slice(start,start+84)) + (body.length>start+84 ? '…' : '');
+    }
     var html = '<div class="search-count">找到 ' + items.length + ' 篇文章</div>';
-    items.slice(0, 20).forEach(function (item) {
+    items.forEach(function (item) {
       html +=
         '<a class="search-result" href="' + escapeHtml(item.url) + '">' +
-        '<span class="search-result-title">' + escapeHtml(item.title) + '</span>' +
+        '<span class="search-result-title">' + highlight(item.title) + '</span>' +
         '<span class="search-result-meta">' + escapeHtml(item.date) + ' · ' + escapeHtml(categoryLabel(item.category)) + '</span>' +
-        '<span class="search-result-excerpt">' + escapeHtml(item.excerpt) + '</span>' +
+        '<span class="search-result-excerpt">' + excerpt(item.excerpt) + '</span>' +
         '</a>';
     });
     searchResults.innerHTML = html;
@@ -292,9 +306,32 @@ var music = document.querySelector('.music');
     if (!overlay) return;
     overlay.hidden = true;
     document.body.style.overflow = '';
+    if (searchToggle) searchToggle.focus();
   }
 
   if (overlay) {
+    overlay.querySelector('.search-kbd').onclick = closeSearch;
+    overlay.addEventListener('keydown', function (event) {
+      const results = [...searchResults.querySelectorAll('a')];
+      const index = results.indexOf(document.activeElement);
+      if (event.isComposing) return;
+      if (event.key === 'Enter' && event.target === searchInput && results[0]) results[0].click();
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const next = index + (event.key === 'ArrowDown' ? 1 : -1);
+        (results[next] || searchInput).focus();
+      }
+      if (event.key === 'Tab') {
+        const last = results.at(-1) || overlay.querySelector('.search-kbd');
+        if (event.shiftKey && event.target === searchInput) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && event.target === last) {
+          event.preventDefault();
+          searchInput.focus();
+        }
+      }
+    });
     overlay.addEventListener('click', function (event) {
       if (event.target === overlay) closeSearch();
     });

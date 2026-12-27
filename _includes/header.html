@@ -1,11 +1,9 @@
 <header class="site-header">
   <div class="container site-header-inner">
-    <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="返回首页">
-      <span class="brand-mark" aria-hidden="true">W</span>
-      <span class="brand-text">
-        <span class="brand-title">{{ site.title }}</span>
-        <span class="brand-sub">{{ site.brand_subtitle }}</span>
-      </span>
+    <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="返回首页" title="{{ site.title | escape }}">
+<img src="{{ '/assets/favicon.svg' | relative_url }}" alt="" width="44" height="42">
+      <span class="brand-title">{{ site.author | escape }}</span>
+
     </a>
 
     <nav class="site-nav" id="site-nav" data-site-nav aria-label="主导航">

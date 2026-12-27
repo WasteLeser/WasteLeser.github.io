@@ -1,0 +1,132 @@
+body:has([data-memory]) { --head:69px; --faint:color-mix(in srgb,var(--border) 38%,transparent); background-color:var(--bg);
+ background-image:linear-gradient(var(--faint) 1px,transparent 1px),linear-gradient(90deg,var(--faint) 1px,transparent 1px);
+ background-size:26px 26px; background-repeat:repeat }
+body:has([data-memory]) .site-main { padding:0 }
+[data-memory] { --book:"Songti SC","STSong","SimSun",serif; --size:18px; isolation:isolate; --art:url(margins.webp) }
+.memory-cover { text-align:center; padding:64px 10px 40px; position:relative; z-index:1 }
+.memory-cover>span { font:14px/2 var(--book); letter-spacing:.26em; color:var(--accent-strong) }
+.memory-cover>span::before,.memory-cover>span::after { content:""; display:inline-block; vertical-align:middle; width:38px; margin:0 16px; border-top:1px solid }
+.memory-cover h1 { margin:16px 0; font:700 clamp(30px,3.36vw,52px)/1.5 var(--book); letter-spacing:.075em }
+.memory-cover p { font:15px/1.6 var(--book); letter-spacing:.18em; color:var(--text-soft) }
+.tape { display:flex; margin:30px auto 0; background:none; border:0; cursor:pointer; align-items:center; gap:16px; color:var(--text-soft); font:14px var(--book); text-align:left; line-height:1.9 }
+.tape b { color:var(--accent-strong); font:13px var(--font-sans) }
+.tape svg { transform:rotate(-6deg); transition:transform .3s; width:83px; height:56px }
+.tape:hover svg { transform:rotate(0) }
+body:has(.playing) .reel { transform-box:fill-box; transform-origin:center; animation:spin-record 3s linear infinite }
+.margin-art { display:block; aspect-ratio:1; background:var(--art) no-repeat 0 0 / 300% 200% }
+[data-motif="friend"] { background-position:50% 0 }
+[data-motif="sign"] { background-position:100% 0 }
+[data-motif="boat"] { background-position:0 100% }
+[data-motif="camera"] { background-position:50% 100% }
+[data-motif="card"] { background-position:100% 100% }
+.margin-note { display:grid; place-items:center; position:fixed; top:30vh; width:min(250px,calc(50vw - 408px)); pointer-events:none; z-index:-1; text-align:center; will-change:transform }
+.margin-note.left { left:max(0px,calc(25vw - 324px)); transform:translateY(var(--shift,0px)) rotate(-6deg) }
+.margin-note.right { right:max(0px,calc(25vw - 324px)); top:46vh; transform:translateY(calc(-1 * var(--shift,0px))) rotate(6deg) }
+.margin-note .margin-art { width:95% }
+.margin-note span { font:17px/1.7 "KaiTi","STKaiti",var(--book); color:var(--text-soft); letter-spacing:.06em; margin-top:8px; text-wrap:balance }
+.margin-note span::after { content:""; display:block; margin:3px auto; width:72%; border-top:2px solid var(--accent); opacity:.34; transform:rotate(-3deg); border-radius:50% }
+#left[data-motif=boat] ~ #right { top:33vh }
+.margin-note.right[data-motif=friend] { top:32vh }
+.margin-note.left[data-motif=toast] { top:31vh }
+.margin-note small { font:italic 14px Georgia,serif; color:var(--accent-strong); letter-spacing:.12em }
+.mobile-sketch { display:none }
+@media(max-width:1130px) {
+ .margin-note { display:none }
+ .mobile-sketch { display:block; width:110px; margin:-1.5em auto .45em }
+ .memory-cover { padding:36px 12px 30px }
+ .memory-cover h1 span { display:block }
+ .memory-cover::before,.memory-cover::after { content:""; position:absolute; width:clamp(60px,16vw,160px); aspect-ratio:1; background:var(--art) no-repeat 0 0 / 300% 200%; left:5%; top:24%; transform:rotate(-8deg) }
+ .memory-cover::after { left:auto; right:5%; background-position:50% 0; transform:rotate(8deg) }
+}
+@media(max-width:540px) {
+ .memory-cover::before,.memory-cover::after { top:auto; bottom:20px; left:2%; width:17vw }
+ .memory-cover::after { left:auto; right:2% }
+ .tape { gap:9px }
+ .tape svg { width:60px }
+}
+@media(prefers-reduced-motion:reduce){ .margin-note { transform:none!important } .reel {animation:none!important} }
+.paper {
+  width:min(790px,calc(100% - 44px)); margin:0 auto 13vh; border-radius:14px;
+  background:color-mix(in srgb,var(--surface) 98%,transparent);
+  box-shadow:0 15px 65px #1a0b1544; scroll-margin-top:calc(var(--head) + 6px)
+}
+.bookbar {
+ position:sticky; top:var(--head); display:flex; align-items:center; z-index:5; gap:6px;
+ padding:8px 23px; border-radius:14px 14px 0 0; background:var(--surface); color:var(--text-soft);
+ border-bottom:1px solid var(--border); font:14px/1.5 var(--font-sans)
+}
+.in-book .bookbar { border-radius:0 }
+.bookbar button,.bookbar a,.card-title button,.gallery button {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; font:inherit; color:inherit;
+  background:none; cursor:pointer; padding:8px 10px; border:0; border-radius:8px; white-space:nowrap
+}
+.bookbar svg,.card-title svg { width:17px; height:17px }
+.bookbar button:hover,.bookbar a:hover,.card-title button:hover { background:var(--accent-soft); color:var(--accent-strong) }
+.bookbar output { flex:1; text-overflow:ellipsis; white-space:nowrap; overflow:hidden; border-left:1px solid var(--border); padding-left:17px; font-size:13px }
+.bookbar nav {
+ position:absolute; top:100%; left:0; padding:10px; box-shadow:0 12px 32px #18091633; border-radius:0 0 12px 12px;
+ background:var(--surface); width:min(315px,100%); max-height:calc(100dvh - 145px); overflow:auto
+}
+.bookbar nav a { display:flex; justify-content:flex-start; padding:9px }
+.bookbar nav span { width:3em; text-align:center; font-size:12px; color:var(--accent-strong) }
+.bookbar [aria-current] { background:var(--accent-soft) }
+.memory-text { padding:40px clamp(28px,6vw,78px) 72px; font:var(--size)/2.05 var(--book); letter-spacing:.035em; overflow-wrap:anywhere }
+.memory-text p { margin-bottom:1.2em; text-align:justify }
+.memory-text strong { color:var(--accent-strong) }
+.memory-text h2,.memory-text h3,.paper #card { scroll-margin-top:calc(var(--head) + 76px) }
+.memory-text h2 { text-align:center; font-size:1.48em; margin:3em 0 1.4em; letter-spacing:.075em; line-height:1.6 }
+.memory-text h2 small { display:block; font:normal .62em/2.4 var(--book); color:var(--accent-strong) }
+.memory-text h2 small::before,.memory-text h2 small::after { content:""; display:inline-block; vertical-align:middle; width:34px; margin:0 14px; border-top:1px solid var(--border) }
+.memory-text h3 { font-size:1.14em; margin:2.3em 0 1em }
+.memory-text blockquote { border-left:2px solid var(--accent); margin:1.6em 0; padding:0 0 0 1.15em; color:var(--text-soft) }
+.memory-text hr { width:18%; margin:3em auto; border:0; border-top:1px solid var(--border) }
+.memory-text footer { color:var(--text-soft); font-size:.83em }
+#card { margin:2em -20px; box-shadow:0 10px 24px #200f1925; background:#081e20; color:#f9ebc5; border-radius:13px; overflow:hidden }
+.card-title { display:flex; align-items:center; justify-content:space-between; padding:6px 10px 6px 20px; font:14px/1.5 var(--font-sans); background:#102c2c }
+.card-title span { letter-spacing:.15em; color:#dfc48c }
+#card iframe { display:block; border:0; width:100%; height:clamp(405px,64svh,610px) }
+#card.expanded { position:fixed; z-index:90; inset:0; margin:0; border-radius:0; display:flex; flex-direction:column }
+#card.expanded iframe { flex:1; min-height:0 }
+body:has(.expanded) { overflow:hidden }
+body:has(.expanded) .site-header,body:has(.expanded) .back-to-top,body:has(.expanded) .reading-progress { visibility:hidden }
+@media(max-width:800px) {
+ body:has([data-memory]) { --head:63px }
+ .bookbar { padding:7px 10px; gap:0 }
+ .paper { width:calc(100% - 24px) }
+ .memory-text { padding:28px 6vw 50px }
+ #card { margin-inline:-4vw }
+}
+@media(max-width:560px) {
+ [data-memory] { --size:17px }
+
+
+
+
+
+ .bookbar { justify-content:space-between; font-size:13px; padding:6px }
+ .bookbar button,.bookbar a { padding:10px 6px; gap:4px }
+ .bookbar output { display:none }
+ .memory-text h2 { font-size:1.25em }
+ .card-title { padding-left:12px; font-size:13px }
+ .card-title span { letter-spacing:.02em }
+
+}
+
+.margin-art.ink { background:none; width:65%; max-width:140px }
+.mobile-sketch.ink { width:86px }
+.mobile-sketch.river-pair { width:175px; margin:0 auto 1em }
+.quiet .memory-cover::before,.quiet .memory-cover::after { content:none }
+html[data-theme=dark] .ink { filter:drop-shadow(0 0 2px #ffffff99) }
+.quiet .margin-note,.quiet .mobile-sketch,.quiet .memory-cover::before,.quiet .memory-cover::after { display:none }
+.paper { box-shadow:0 14px 54px #2e261112; border-radius:4px; border:1px solid var(--border) }
+.bookbar { border-radius:4px }
+body:has([data-memory]) .reading-progress { top:calc(var(--head) - 2px); height:2px }
+@media(max-width:800px){body:has([data-memory]) .back-to-top { display:none }}
+@media(max-width:370px){.bookbar button,.bookbar a{padding:8px 3px;font-size:12px}}
+
+
+.memory-cover h1 {letter-spacing:.22em;text-indent:.22em}
+.memory-text p[id] {scroll-margin-top:calc(var(--head) + 105px)}
+.memory-text p:target {background:var(--accent-soft);box-shadow:0 0 0 5px var(--accent-soft)}
+.bookbar nav a {white-space:normal;justify-content:flex-start}
+.bookbar nav span {flex-shrink:0}

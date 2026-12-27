@@ -2,22 +2,12 @@
 layout: page
 title: 关于
 permalink: /about/
-description: 关于这个博客和我。
 ---
 
-## 你好 👋
+我是 WasteLeser。这个博客最早的一篇随笔里有两段 Go 代码，一段练习切片，一段用来数一个字符串到底有多长。
 
-我是 **WasteLeser**，这里是我的个人博客。
+后来我在这里写了个故事。河湾镇只有二十来户人家，屋顶上却插满了天线。每年三月都会有人翻过山来，带给镇上的人一件新发明。
 
-用来存放：
+[去读《第八大奇迹——河湾镇纪事》]({{ '/posts/2026/12/16/百年孤独/' | relative_url }})
 
-- **日志**：学习记录、踩坑笔记、项目进展
-- **随笔**：一些想法、生活和碎碎念
-
-这个站点由 [Jekyll](https://jekyllrb.com/) 生成，托管在 [GitHub Pages](https://pages.github.com/) 上。
-
-## 找到我
-
-- GitHub：[@WasteLeser](https://github.com/WasteLeser)
-
-> 这个页面可以直接在仓库根目录的 `about.md` 里修改。
+[GitHub 上的我](https://github.com/WasteLeser)

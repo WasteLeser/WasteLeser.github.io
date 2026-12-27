@@ -1,25 +1,45 @@
 ---
 layout: default
 ---
-<section class="hero">
-  <div class="container">
-    <p class="hero-eyebrow">Hello, world</p>
-    <h1 class="hero-title">你好，我是 <span class="accent">WasteLeser</span></h1>
-    <p class="hero-desc">{{ site.description }}</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="{{ '/logs/' | relative_url }}">读日志</a>
-      <a class="btn" href="{{ '/essays/' | relative_url }}">看随笔</a>
-      <a class="btn" href="{{ '/about/' | relative_url }}">关于我</a>
-    </div>
+{% assign lead = site.posts | where: "featured", true | first %}
+{% if lead %}
+{% unless paginator.previous_page %}
+<section class="river-lead container" aria-label="选读">
+  <div class="lead-copy">
+    <p class="lead-kicker">选读<span></span>{{ lead.tags | first | escape }}</p>
+    {% assign parts = lead.title | split: '——' %}
+    <h1><a href="{{ lead.url | relative_url }}">{{ parts[0] | escape }}{% if parts.size > 1 %}<small>—— {{ parts[1] | escape }}</small>{% endif %}</a></h1>
+    <p class="lead-intro">{{ lead.description | escape }}</p>
+    <a class="read-on" href="{{ lead.url | relative_url }}">读下去 <span aria-hidden="true">⟶</span></a>
   </div>
+  <div class="river-picture">
+    <img class="river-art" src="{{ '/assets/images/riverbend.svg' | relative_url }}" alt="河湾镇的红帆、屋顶和天线" width="720" height="412">
+    <button class="letter-open" aria-label="打开河湾镇的明信片" title="有一封从河湾镇寄来的信" hidden>
+      <svg viewBox="0 0 32 24" width="22" height="16" stroke="currentColor" fill="var(--surface)" stroke-width="1.7" aria-hidden="true"><rect x="1" y="2" width="30" height="20" rx="2"/><path d="m2 4 14 10L30 4M2 21l10-10m8 0 10 10"/></svg>
+    </button>
+  </div>
+  <dialog class="postcard" aria-label="河湾镇来信">
+    <div class="postage">
+      <span>河湾镇<br>{{ lead.date | date: '%Y.%m.%d' }}</span>
+      <img src="{{ '/assets/images/riverbend.svg' | relative_url }}" alt="">
+    </div>
+    <p>给路过河湾镇的人</p>
+    <p class="letter-lines">“那时镇上还没有‘云’这个词，人们说到山那边的机房，须抬起手指一指；说到‘未来’，也须指一指。”</p>
+    <div class="letter-end">
+      <a href="{{ lead.url | relative_url }}">去河湾镇 →</a>
+      <form method="dialog"><button>收起明信片</button></form>
+    </div>
+  </dialog>
 </section>
-
+{% endunless %}
+{% endif %}
 <section class="section">
   <div class="container">
     <div class="section-head">
-      <h2 class="section-title">最新文章</h2>
+      <h2 class="section-title">最近写的</h2>
       <a class="section-more" href="{{ '/archive/' | relative_url }}">全部归档 →</a>
     </div>
+
     {% if paginator %}
       {% assign posts = paginator.posts %}
     {% else %}
@@ -47,7 +67,7 @@ layout: default
       </nav>
       {% endif %}
     {% else %}
-      <p class="empty-state">还没有文章，去 <code>_posts/</code> 里写下第一篇吧。</p>
+      <p class="empty-state">还没有文章。</p>
     {% endif %}
   </div>
 </section>

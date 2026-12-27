@@ -1,0 +1,40 @@
+---
+layout: default
+---
+<link rel="stylesheet" href="/assets/laughter/reader.css">
+<div id="reading-progress" class="reading-progress"></div>
+<div data-memory="/assets/laughter/">
+ <aside id="left" class="margin-note left" aria-hidden="true"></aside>
+ <aside id="right" class="margin-note right" aria-hidden="true"></aside>
+ <header class="memory-cover">
+   <span>二〇二六 · 秋冬</span>
+   <h1>降噪</h1>
+   <p>大学的第一个学期　 /　 V3.3</p>
+   <button class="tape" type="button" id="listen">
+     <svg viewBox="0 0 92 62" fill="none" stroke="#243f48" stroke-width="1.6" aria-hidden="true">
+       <rect x="2" y="3" width="88" height="56" rx="5" fill="#678b8a"/>
+       <rect x="7" y="8" width="78" height="37" rx="3" fill="#ffedc9"/>
+       <path d="M9 15h74m-74 5h74" stroke="#ba482a" stroke-width="3"/>
+       <rect x="17" y="23" width="58" height="19" rx="9.5" fill="#243f48"/>
+       <path d="M38 30h16v5H38z" fill="#926242"/>
+       <g class="reel"><circle cx="27" cy="32.5" r="6" fill="#f5e7c3"/><path d="M27 27v11m-5-8 10 5m-10 0 10-5"/></g>
+       <g class="reel"><circle cx="65" cy="32.5" r="6" fill="#f5e7c3"/><path d="M65 27v11m-5-8 10 5m-10 0 10-5"/></g>
+       <path d="M18 58l4-10h48l4 10" fill="#9dad99"/><path d="M26 54h5m30 0h5"/>
+     </svg>
+     <span>后青春期的诗<br><b>▷　播放</b></span>
+   </button>
+ </header>
+ <article id="book" class="paper">
+   <div class="bookbar">
+     <button type="button" id="chapters-button" aria-expanded="false" aria-controls="chapters"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h2m2 0h12M2 10h2m2 0h12M2 15h2m2 0h12"/></svg>目录</button>
+     <nav id="chapters" hidden aria-label="章节"><a href="#s1"><span>一</span>这里有没有人坐</a><a href="#s2"><span>二</span>她洗袜子去了</a><a href="#s3"><span>三</span>我们都觉得和对方相处很舒服</a><a href="#s4"><span>四</span>我给她讲过的道理</a><a href="#s5"><span>五</span>她眼里的我</a><a href="#s6"><span>六</span>第三集，找到了村庄</a><a href="#s7"><span>七</span>平安夜，我说好想聊天呀</a><a href="#s8"><span>八</span>凌晨三点三十九分</a><a href="#s9"><span>九</span>她给我的两份答案</a><a href="#s10"><span>十</span>这件事在我们各自心里的样子</a><a href="#s11"><span>十一</span>我改了口</a><a href="#s12"><span>尾声</span>今天先写到这里</a></nav>
+     <output id="chapter-name">序</output>
+     <a href="#card"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2"/><path d="m2 5 8 6 8-6"/></svg>贺卡</a>
+     <button id="type" aria-label="切换正文字号" type="button">字号</button>
+     <button id="look" type="button">收起插画</button>
+   </div>
+   <div class="memory-text" id="prose">{{ content }}</div>
+ </article>
+
+</div>
+<script defer src="/assets/laughter/reader.js"></script>

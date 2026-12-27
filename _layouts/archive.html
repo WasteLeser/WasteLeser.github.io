@@ -3,10 +3,14 @@ layout: default
 ---
 <div class="container">
   <header class="page-header">
-    <p class="page-eyebrow">Archive</p>
     <h1 class="page-title">{{ page.title | escape }}</h1>
     {% if page.description %}<p class="page-desc">{{ page.description | escape }}</p>{% endif %}
   </header>
+  <div class="archive-tools" hidden>
+    <button type="button" aria-pressed="true" data-filter="all">全部</button>
+    <button type="button" aria-pressed="false" data-filter="saved">我的收藏</button>
+  </div>
+  <p id="no-saved" hidden>还没收藏文章。点标题旁的书签，就能把文章留在这里。收藏只保存在当前浏览器。</p>
   <div class="archive">
     {% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
     {% for year in posts_by_year %}
@@ -15,10 +19,12 @@ layout: default
         <ul class="archive-list">
           {% for post in year.items %}
           {% assign cat = post.categories | first %}
-          <li>
+          <li data-entry="{{ post.url | escape }}">
             <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m-%d' }}</time>
             <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
             {% if cat == 'logs' %}<span class="archive-cat">日志</span>{% elsif cat == 'essays' %}<span class="archive-cat">随笔</span>{% elsif cat %}<span class="archive-cat">{{ cat | escape }}</span>{% endif %}
+            <a class="continue" href="{{ post.url | relative_url }}#resume" hidden>接着读</a>
+            {% include bookmark.html %}
           </li>
           {% endfor %}
         </ul>

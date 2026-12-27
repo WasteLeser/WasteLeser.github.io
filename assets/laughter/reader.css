@@ -1,6 +1,4 @@
-body:has([data-memory]) { --head:69px; --faint:color-mix(in srgb,var(--border) 38%,transparent); background-color:var(--bg);
- background-image:linear-gradient(var(--faint) 1px,transparent 1px),linear-gradient(90deg,var(--faint) 1px,transparent 1px);
- background-size:26px 26px; background-repeat:repeat }
+body:has([data-memory]) { --head:69px; background-color:var(--bg) }
 body:has([data-memory]) .site-main { padding:0 }
 [data-memory] { --book:"Songti SC","STSong","SimSun",serif; --size:18px; isolation:isolate; --art:url(margins.webp) }
 .memory-cover { text-align:center; padding:64px 10px 40px; position:relative; z-index:1 }
@@ -47,12 +45,13 @@ body:has(.playing) .reel { transform-box:fill-box; transform-origin:center; anim
 @media(prefers-reduced-motion:reduce){ .margin-note { transform:none!important } .reel {animation:none!important} }
 .paper {
   width:min(790px,calc(100% - 44px)); margin:0 auto 13vh; border-radius:14px;
-  background:color-mix(in srgb,var(--surface) 98%,transparent);
-  box-shadow:0 15px 65px #1a0b1544; scroll-margin-top:calc(var(--head) + 6px)
+  background:transparent; scroll-margin-top:calc(var(--head) + 6px)
 }
 .bookbar {
  position:sticky; top:var(--head); display:flex; align-items:center; z-index:5; gap:6px;
- padding:8px 23px; border-radius:14px 14px 0 0; background:var(--surface); color:var(--text-soft);
+ padding:8px 23px; border-radius:14px 14px 0 0; color:var(--text-soft);
+ background:color-mix(in srgb,var(--surface) 76%,transparent);
+ -webkit-backdrop-filter:blur(12px) saturate(1.1); backdrop-filter:blur(12px) saturate(1.1);
  border-bottom:1px solid var(--border); font:14px/1.5 var(--font-sans)
 }
 .in-book .bookbar { border-radius:0 }
@@ -118,7 +117,7 @@ body:has(.expanded) .site-header,body:has(.expanded) .back-to-top,body:has(.expa
 .quiet .memory-cover::before,.quiet .memory-cover::after { content:none }
 html[data-theme=dark] .ink { filter:drop-shadow(0 0 2px #ffffff99) }
 .quiet .margin-note,.quiet .mobile-sketch,.quiet .memory-cover::before,.quiet .memory-cover::after { display:none }
-.paper { box-shadow:0 14px 54px #2e261112; border-radius:4px; border:1px solid var(--border) }
+.paper { border-radius:4px }
 .bookbar { border-radius:4px }
 body:has([data-memory]) .reading-progress { top:calc(var(--head) - 2px); height:2px }
 @media(max-width:800px){body:has([data-memory]) .back-to-top { display:none }}

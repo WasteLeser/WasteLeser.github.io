@@ -231,6 +231,27 @@ input {
 .transport button:active { transform:scale(.94) }
 .transport .stop,.playing .start,.transport .silent,[data-mute][aria-pressed=true] .waves { display:none }
 .playing .stop,[data-mute][aria-pressed=true] .silent { display:block }
+.playlist-head {
+  display:flex; justify-content:space-between; align-items:center;
+  margin:16px 4px 6px; padding-top:14px; border-top:1px solid var(--border);
+  color:var(--text-soft); font-size:13px;
+}
+.playlist-head i { margin-left:6px; font:12px/1.5 var(--font-mono); font-style:normal; opacity:.7 }
+.playlist-nav { display:flex; gap:2px }
+.music-panel .playlist-nav button { width:28px; height:28px; font-size:20px; line-height:1 }
+.playlist { list-style:none; display:grid; gap:2px; margin:0; padding:0; max-height:min(220px,30dvh); overflow:auto; scrollbar-width:thin }
+.playlist li { margin:0 }
+.music-panel .playlist button.track {
+  display:flex; align-items:center; gap:10px; width:100%; height:auto; padding:7px 10px;
+  border-radius:10px; text-align:left; font:13px/1.4 var(--font-sans); color:var(--text-soft);
+}
+.music-panel .playlist button.track:hover,
+.music-panel .playlist button.track.is-current { color:var(--accent-strong); background:var(--accent-soft) }
+.track-num { flex:0 0 1.7em; text-align:right; opacity:.6; font:11px/1.5 var(--font-mono) }
+.track-title { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.track-dot { flex:0 0 auto; width:6px; height:6px; border-radius:50%; background:currentColor; opacity:0 }
+.track.is-current .track-dot { opacity:1 }
+.playlist-empty { padding:10px; color:var(--text-soft); font-size:13px }
 .wallpaper p { font-size:13px; color:var(--text-soft); margin:8px 0 16px }
 .wallpaper button { display:inline-block; width:auto; padding:0 13px; border-radius:12px; background:var(--bg-soft) }
 .wallpaper button[data-pick] { background:var(--accent); color:var(--surface) }

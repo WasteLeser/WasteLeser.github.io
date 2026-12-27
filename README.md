@@ -3,6 +3,8 @@
 基于 **Jekyll + GitHub Pages** 搭建的轻量个人博客：记录学习日志、生活随笔和一些技术折腾。
 站点地址：<https://wasteleser.github.io/>
 
+> 完整的功能说明和 GitHub 操作指南见 **[GITHUB_USAGE.md](GITHUB_USAGE.md)**：发文章、传图片、添加音乐、背景设置、部署排错都在里面。
+
 ## 功能
 
 - **日志 / 随笔** 分类页面：`/logs/`、`/essays/`
@@ -13,6 +15,11 @@
 - **深色 / 浅色主题**：右上角切换，自动记住选择
 - **文章目录**：根据 h2/h3 自动生成并高亮当前章节
 - **阅读进度条**、**回到顶部**、**上一篇 / 下一篇**、移动端导航
+- **收藏 / 接着读 / 正文字号 / 复制代码**：阅读时的小工具，记录保存在当前浏览器
+- **全站背景**：右上角切换风吹草浪、静止、素色，上传图片，调整阅读区材质与透明度
+- **音乐播放列表**：`assets/music/` 里的音频自动生成歌单，可切歌、循环、拖动进度
+- **《降噪》记忆页**：章节导航、边栏插画、贺卡与磁带播放
+- **圣诞贺卡**：`/christmas.html`
 - **RSS**（`/feed.xml`）、**sitemap**（`/sitemap.xml`）、`robots.txt`、404 页面
 
 ## 上传日志 / 随笔（无需本地环境）
@@ -75,17 +82,22 @@ description: "首页显示的摘要，一句话即可。"
 ├── _drafts/             # 草稿模板（不发布）
 ├── _layouts/            # 页面布局
 ├── _includes/           # 页头、页脚、文章卡片等组件
+├── _data/music.yml      # 音乐显示名
 ├── assets/
 │   ├── css/style.css    # 全部样式
-│   ├── js/main.js       # 主题、搜索、目录、标签筛选等交互
+│   ├── js/              # 主题、搜索、歌单、草地等交互
+│   ├── music/           # 音乐文件（自动生成播放列表）
+│   ├── laughter/        # 《降噪》的样式、交互与贺卡
 │   ├── favicon.svg
-│   └── images/          # 文章图片
+│   └── images/          # 文章图片、草地、河湾镇插画
 ├── index.html           # 首页
 ├── logs.md              # 日志列表页
 ├── essays.md            # 随笔列表页
 ├── tags.html            # 标签页
 ├── archive.html         # 归档页
 ├── about.md             # 关于页
+├── christmas.html       # 圣诞贺卡
+├── GITHUB_USAGE.md      # 详细使用文档
 ├── 404.html
 ├── search.json          # 搜索索引（构建时由文章生成）
 ├── robots.txt
@@ -94,14 +106,14 @@ description: "首页显示的摘要，一句话即可。"
 
 ## 本地预览（可选）
 
-需要 Ruby 与 Bundler：
+需要 Ruby（Windows 建议 RubyInstaller + Devkit）。仓库目前没有 Gemfile，可以直接安装依赖后启动：
 
 ```bash
-bundle install
-bundle exec jekyll serve
+gem install jekyll jekyll-feed jekyll-seo-tag jekyll-sitemap jekyll-paginate
+jekyll serve
 ```
 
-然后访问 <http://localhost:4000>。本仓库使用 GitHub Pages 默认的 Jekyll 插件（`jekyll-feed`、`jekyll-seo-tag`、`jekyll-sitemap`、`jekyll-paginate`），无需额外配置即可在 GitHub Actions 中构建。
+然后访问 <http://localhost:4000>。如果以后添加了 Gemfile，就用 `bundle install` 和 `bundle exec jekyll serve`。本仓库使用 GitHub Pages 默认的 Jekyll 插件，GitHub Actions 不需要额外配置即可构建。
 
 ## 修改站点信息
 

@@ -64,8 +64,33 @@ var music = document.querySelector('.music');
     const audio = music.querySelector('audio');
     const control = name => music.querySelector('[data-' + name + ']');
     const seek = control('seek');
-    const key = 'music:youth';
+    const key = 'music:playlist';
+    const fallback = music.querySelector('a');
+    const titleLabel = music.querySelector('[data-track-title]');
+    const countLabel = control('track-count');
+    const tracks = Array.from(music.querySelectorAll('[data-track]')).map(button => ({
+      src: button.dataset.src,
+      title: button.dataset.title || '音乐',
+      button
+    }));
+    let index = 0;
     const format = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2,'0');
+    const findSrc = src => tracks.findIndex(track => track.src === src);
+    function paintTrack() {
+      const track = tracks[index];
+      if (!track) return;
+      if (titleLabel) titleLabel.textContent = track.title;
+      audio.setAttribute('aria-label', track.title);
+      if (fallback) {
+        fallback.href = track.src;
+        fallback.hidden = true;
+      }
+      tracks.forEach((entry, i) => {
+        entry.button.classList.toggle('is-current', i === index);
+        entry.button.setAttribute('aria-current', i === index ? 'true' : 'false');
+      });
+      if (countLabel) countLabel.textContent = (index + 1) + ' / ' + tracks.length;
+    }
     function updatePlayer() {
       const playing = !audio.paused && !audio.ended;
       music.classList.toggle('playing', playing);
@@ -84,14 +109,57 @@ var music = document.querySelector('.music');
       control('total').textContent = format(audio.duration);
       seek.setAttribute('aria-valuetext', format(audio.currentTime) + ' / ' + format(audio.duration));
     }
+    function selectTrack(next, play) {
+      if (!tracks.length) return;
+      index = (next + tracks.length) % tracks.length;
+      const track = tracks[index];
+      if (audio.getAttribute('src') !== track.src) {
+        audio.src = track.src;
+        audio.load();
+      }
+      paintTrack();
+      if (play) audio.play().catch(updatePlayer);
+      else updatePlayer();
+    }
+    if (tracks.length) {
+      const initial = findSrc(audio.getAttribute('src'));
+      index = initial >= 0 ? initial : 0;
+      if (initial < 0) {
+        audio.src = tracks[0].src;
+        audio.load();
+      }
+      paintTrack();
+    } else if (countLabel) {
+      countLabel.textContent = '0 / 0';
+    }
+    tracks.forEach((track, i) => {
+      track.button.addEventListener('click', () => {
+        if (i === index && !audio.paused) {
+          audio.pause();
+          return;
+        }
+        if (i === index) {
+          audio.play().catch(updatePlayer);
+          return;
+        }
+        selectTrack(i, true);
+      });
+    });
+    if (control('prev')) control('prev').onclick = () => selectTrack(index - 1, true);
+    if (control('next')) control('next').onclick = () => selectTrack(index + 1, true);
     music.addEventListener('toggle', () => {
       if (music.open && !audio.readyState) audio.preload = 'metadata';
     });
-    ['play','pause','ended','timeupdate','loadedmetadata','volumechange'].forEach(
+    ['play','pause','timeupdate','loadedmetadata','volumechange'].forEach(
       event => audio.addEventListener(event, updatePlayer));
+    audio.addEventListener('ended', () => {
+      updatePlayer();
+      if (audio.loop) return;
+      if (index + 1 < tracks.length) selectTrack(index + 1, true);
+    });
     audio.addEventListener('error', () => {
       music.classList.remove('playing');
-      music.querySelector('a').hidden = false;
+      if (fallback) fallback.hidden = false;
     });
     control('play').onclick = () => audio.paused ? audio.play().catch(updatePlayer) : audio.pause();
     control('loop').onclick = () => { audio.loop = !audio.loop; updatePlayer(); };
@@ -109,6 +177,8 @@ var music = document.querySelector('.music');
     window.addEventListener('pagehide', () => {
       try {
         sessionStorage.setItem(key, JSON.stringify({
+          index,
+          src: tracks[index]?.src || audio.getAttribute('src'),
           time: audio.ended ? 0 : audio.currentTime, playing: !audio.paused && !audio.ended,
           loop: audio.loop, muted: audio.muted, volume: audio.volume
         }));
@@ -119,10 +189,27 @@ var music = document.querySelector('.music');
       let state;
       try { state = JSON.parse(sessionStorage.getItem(key)); } catch (e) {}
       if (!state) return;
-      audio.loop = state.loop;
-      audio.muted = state.muted;
+      const restored = Number.isInteger(state.index) ? state.index : findSrc(state.src);
+      if (tracks.length && restored >= 0 && restored < tracks.length) {
+        index = restored;
+        const track = tracks[index];
+        if (audio.getAttribute('src') !== track.src) {
+          audio.src = track.src;
+          audio.load();
+        }
+      }
+      paintTrack();
+      audio.loop = !!state.loop;
+      audio.muted = !!state.muted;
       audio.volume = state.volume ?? 1;
-      if (state.time || audio.currentTime) audio.currentTime = state.time;
+      if (state.time) {
+        audio.preload = 'metadata';
+        const seekToSaved = () => {
+          try { audio.currentTime = Math.min(state.time, audio.duration || state.time); } catch (e) {}
+        };
+        if (audio.readyState >= 1) seekToSaved();
+        else audio.addEventListener('loadedmetadata', seekToSaved, { once: true });
+      }
       updatePlayer();
       if (state.playing) audio.play().catch(updatePlayer);
     });
@@ -132,7 +219,7 @@ var music = document.querySelector('.music');
   }
 
   const wallpaper = document.querySelector('.wallpaper');
-  if (wallpaper && !document.querySelector('[data-memory]')) {
+  if (wallpaper) {
     const input = wallpaper.querySelector('input[type="file"]');
     const notice = wallpaper.querySelector('[role=status]');
     let currentURL;
@@ -236,7 +323,7 @@ var music = document.querySelector('.music');
       if (!save) return;
       try {
         await backgroundPreference(selection);
-        notice.textContent = selection ? '背景已保存在此浏览器，专属日志不受影响。' : '已恢复默认背景。';
+        notice.textContent = selection ? '背景已保存在此浏览器，《降噪》也会同步。' : '已恢复默认背景。';
       } catch (e) { notice.textContent = '浏览器无法保存设置，本次更改仅在当前页面生效。'; }
     }
     backgroundPreference().catch(() => null).then(value => { if (!revision) showImage(value, false); });

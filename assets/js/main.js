@@ -48,58 +48,157 @@
   }
   syncThemeButton();
 
-  var music = document.querySelector('.music');
-  if (music) {
-    var audio = music.querySelector('audio');
-    var loop = music.querySelector('[data-loop]');
-    var trackKey = 'music:' + audio.src;
+var music = document.querySelector('.music');
+  document.querySelectorAll('.header-actions details').forEach(function (panel) {
+    document.addEventListener('click', function (e) {
+      if (!panel.contains(e.target)) panel.open = false;
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!panel.open) return;
+      if (e.key === 'Escape') panel.querySelector('summary').focus();
+      if (e.key === 'Escape' || e.key === '/') panel.open = false;
+    });
+  });
 
-    music.addEventListener('toggle', function () {
+  if (music && music.querySelector('.deck')) {
+    const audio = music.querySelector('audio');
+    const control = name => music.querySelector('[data-' + name + ']');
+    const seek = control('seek');
+    const key = 'music:youth';
+    const format = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2,'0');
+    function updatePlayer() {
+      const playing = !audio.paused && !audio.ended;
+      music.classList.toggle('playing', playing);
+      const label = playing ? '暂停' : '播放';
+      control('play').setAttribute('aria-label', label);
+      control('play').title = label;
+      control('mute').setAttribute('aria-pressed', audio.muted);
+      control('loop').setAttribute('aria-pressed', audio.loop);
+      control('volume').value = audio.muted ? 0 : audio.volume;
+      control('volume').style.setProperty('--played', (control('volume').value * 100) + '%');
+      if (!Number.isFinite(audio.duration)) return;
+      seek.max = audio.duration;
+      seek.value = audio.currentTime;
+      seek.style.setProperty('--played', (audio.currentTime / audio.duration * 100) + '%');
+      control('time').textContent = format(audio.currentTime);
+      control('total').textContent = format(audio.duration);
+      seek.setAttribute('aria-valuetext', format(audio.currentTime) + ' / ' + format(audio.duration));
+    }
+    music.addEventListener('toggle', () => {
       if (music.open && !audio.readyState) audio.preload = 'metadata';
     });
-    function updateMusicIcon() {
-      music.classList.toggle('playing', !audio.paused && !audio.ended);
-    }
-    audio.addEventListener('play', updateMusicIcon);
-    audio.addEventListener('pause', updateMusicIcon);
-    audio.addEventListener('error', function () {
+    ['play','pause','ended','timeupdate','loadedmetadata','volumechange'].forEach(
+      event => audio.addEventListener(event, updatePlayer));
+    audio.addEventListener('error', () => {
       music.classList.remove('playing');
       music.querySelector('a').hidden = false;
     });
-    loop.addEventListener('change', function () { audio.loop = loop.checked; });
-    document.addEventListener('click', function (event) {
-      if (!music.contains(event.target)) music.open = false;
-    });
-    document.addEventListener('keydown', function (event) {
-      if (!music.open) return;
-      if (event.key === 'Escape') {
-        music.open = false;
-        music.querySelector('summary').focus();
-      }
-      if (event.key === '/') music.open = false;
-    });
-    window.addEventListener('pagehide', function () {
+    control('play').onclick = () => audio.paused ? audio.play().catch(updatePlayer) : audio.pause();
+    control('loop').onclick = () => { audio.loop = !audio.loop; updatePlayer(); };
+    control('mute').onclick = () => { audio.muted = !audio.muted; updatePlayer(); };
+    control('volume').oninput = e => {
+      audio.volume = Number(e.target.value);
+      audio.muted = false;
+      updatePlayer();
+    };
+    control('back').onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 10); };
+    control('ahead').onclick = () => {
+      if (Number.isFinite(audio.duration)) audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+    };
+    seek.oninput = () => { audio.currentTime = Number(seek.value); updatePlayer(); };
+    window.addEventListener('pagehide', () => {
       try {
-        sessionStorage.setItem(trackKey, JSON.stringify({
-          time: audio.ended ? 0 : audio.currentTime,
-          playing: !audio.paused && !audio.ended,
-          loop: audio.loop,
-          volume: audio.volume,
-          muted: audio.muted
+        sessionStorage.setItem(key, JSON.stringify({
+          time: audio.ended ? 0 : audio.currentTime, playing: !audio.paused && !audio.ended,
+          loop: audio.loop, muted: audio.muted, volume: audio.volume
         }));
       } catch (e) {}
       audio.pause();
     });
-    window.addEventListener('pageshow', function () {
-      var state;
-      try { state = JSON.parse(sessionStorage.getItem(trackKey)); } catch (e) {}
+    window.addEventListener('pageshow', () => {
+      let state;
+      try { state = JSON.parse(sessionStorage.getItem(key)); } catch (e) {}
       if (!state) return;
-      loop.checked = audio.loop = state.loop;
-      audio.volume = state.volume;
+      audio.loop = state.loop;
       audio.muted = state.muted;
+      audio.volume = state.volume ?? 1;
       if (state.time || audio.currentTime) audio.currentTime = state.time;
-      if (state.playing) audio.play().catch(updateMusicIcon);
+      updatePlayer();
+      if (state.playing) audio.play().catch(updatePlayer);
     });
+    audio.hidden = true;
+    updatePlayer();
+    music.querySelector('.deck').hidden = false;
+  }
+
+  const wallpaper = document.querySelector('.wallpaper');
+  if (wallpaper && !document.querySelector('[data-memory]')) {
+    const input = wallpaper.querySelector('input');
+    const notice = wallpaper.querySelector('p');
+    let currentURL;
+    let revision = 0;
+    const fallback = wallpaper.dataset.default;
+    function paint(url) {
+      document.body.classList.toggle('with-wallpaper', !!url);
+      document.body.style.setProperty('--wallpaper', url ? 'url("' + url + '")' : '');
+    }
+    if (fallback) paint(fallback);
+    function storeImage(file) {
+      return new Promise((resolve,reject) => {
+        const open = indexedDB.open('blog-background', 1);
+        open.onupgradeneeded = () => open.result.createObjectStore('images');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          const tx = db.transaction('images', file === undefined ? 'readonly' : 'readwrite');
+          const images = tx.objectStore('images');
+          const request = file === undefined ? images.get('site') :
+            file ? images.put(file, 'site') : images.delete('site');
+          tx.oncomplete = () => resolve(request.result);
+          tx.onabort = () => reject(tx.error);
+          db.close();
+        };
+      });
+    }
+    async function showImage(file, save) {
+      const number = ++revision;
+      const url = file && URL.createObjectURL(file);
+      if (url) {
+        const img = new Image();
+        img.src = url;
+        try { await img.decode(); }
+        catch (e) {
+          URL.revokeObjectURL(url);
+          notice.textContent = '无法读取该图片，请重新选择。';
+          return;
+        }
+      }
+      if (revision !== number) {
+        if (url) URL.revokeObjectURL(url);
+        return;
+      }
+      if (currentURL) URL.revokeObjectURL(currentURL);
+      currentURL = url;
+      paint(url || fallback);
+      if (!save) return;
+      try {
+        await storeImage(file);
+        notice.textContent = file ? '背景已保存在此浏览器，专属日志不受影响。' : '已恢复默认背景。';
+      } catch (e) { notice.textContent = '浏览器无法保存设置，本次更改仅在当前页面生效。'; }
+    }
+    storeImage().then(file => { if (file && !revision) showImage(file, false); }).catch(() => {});
+    wallpaper.querySelector('[data-pick]').onclick = () => input.click();
+    wallpaper.querySelector('[data-clear]').onclick = () => showImage(null,true);
+    input.onchange = () => {
+      const file = input.files[0];
+      input.value = '';
+      if (!file) return;
+      if (!['image/jpeg','image/png','image/webp','image/avif'].includes(file.type)) {
+        notice.textContent = '请选择 JPG、PNG、WebP 或 AVIF 图片。';
+        return;
+      }
+      showImage(file, true);
+    };
   }
 
   /* ---------------- 搜索 ---------------- */

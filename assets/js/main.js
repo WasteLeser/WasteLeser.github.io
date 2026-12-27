@@ -48,6 +48,60 @@
   }
   syncThemeButton();
 
+  var music = document.querySelector('.music');
+  if (music) {
+    var audio = music.querySelector('audio');
+    var loop = music.querySelector('[data-loop]');
+    var trackKey = 'music:' + audio.src;
+
+    music.addEventListener('toggle', function () {
+      if (music.open && !audio.readyState) audio.preload = 'metadata';
+    });
+    function updateMusicIcon() {
+      music.classList.toggle('playing', !audio.paused && !audio.ended);
+    }
+    audio.addEventListener('play', updateMusicIcon);
+    audio.addEventListener('pause', updateMusicIcon);
+    audio.addEventListener('error', function () {
+      music.classList.remove('playing');
+      music.querySelector('a').hidden = false;
+    });
+    loop.addEventListener('change', function () { audio.loop = loop.checked; });
+    document.addEventListener('click', function (event) {
+      if (!music.contains(event.target)) music.open = false;
+    });
+    document.addEventListener('keydown', function (event) {
+      if (!music.open) return;
+      if (event.key === 'Escape') {
+        music.open = false;
+        music.querySelector('summary').focus();
+      }
+      if (event.key === '/') music.open = false;
+    });
+    window.addEventListener('pagehide', function () {
+      try {
+        sessionStorage.setItem(trackKey, JSON.stringify({
+          time: audio.ended ? 0 : audio.currentTime,
+          playing: !audio.paused && !audio.ended,
+          loop: audio.loop,
+          volume: audio.volume,
+          muted: audio.muted
+        }));
+      } catch (e) {}
+      audio.pause();
+    });
+    window.addEventListener('pageshow', function () {
+      var state;
+      try { state = JSON.parse(sessionStorage.getItem(trackKey)); } catch (e) {}
+      if (!state) return;
+      loop.checked = audio.loop = state.loop;
+      audio.volume = state.volume;
+      audio.muted = state.muted;
+      if (state.time || audio.currentTime) audio.currentTime = state.time;
+      if (state.playing) audio.play().catch(updateMusicIcon);
+    });
+  }
+
   /* ---------------- 搜索 ---------------- */
   var overlay = document.getElementById('search-overlay');
   var searchInput = document.getElementById('search-input');

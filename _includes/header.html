@@ -18,6 +18,23 @@
     </nav>
 
     <div class="header-actions">
+      <details class="music">
+        <summary class="icon-btn" title="音乐 · 后青春期的诗" aria-label="音乐播放器">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13M9 9l12-2"></path>
+            <ellipse cx="5.5" cy="18" rx="3.5" ry="3"></ellipse>
+            <ellipse cx="17.5" cy="16" rx="3.5" ry="3"></ellipse>
+          </svg>
+        </summary>
+        <div class="music-panel">
+          <div class="music-track">
+            <strong>后青春期的诗</strong>
+            <label><input type="checkbox" data-loop> 循环</label>
+          </div>
+          <audio controls preload="none" aria-label="后青春期的诗" src="{{ '/assets/music/youth.m4a' | relative_url }}"></audio>
+          <a href="{{ '/assets/music/youth.m4a' | relative_url }}" hidden>无法播放，打开音频文件</a>
+        </div>
+      </details>
       <button class="icon-btn" type="button" data-search-toggle aria-label="搜索文章" title="搜索（/）">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>

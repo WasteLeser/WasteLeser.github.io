@@ -241,6 +241,50 @@ input {
   margin-left: auto;
 }
 
+.music summary::-webkit-details-marker { display: none; }
+.music summary { list-style: none; }
+.music[open] summary,
+.music.playing summary {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.music-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(350px, 100%);
+  padding: 12px 14px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.music-track, .music-track label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.music-track {
+  justify-content: space-between;
+  padding: 0 5px 8px;
+  font-size: 0.95rem;
+}
+
+.music-track label {
+  min-height: 32px;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.music-panel audio { display: block; width: 100%; }
+html[data-theme="dark"] .music-panel audio { color-scheme: dark; }
+
 .icon-btn,
 .nav-toggle {
   display: inline-flex;

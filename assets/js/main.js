@@ -260,14 +260,23 @@ var music = document.querySelector('.music');
     const fallback = wallpaper.dataset.default;
     const landscape = wallpaper.querySelector('[data-landscape]');
     const modes = [...wallpaper.querySelectorAll('[data-mode]')];
+    const follow = wallpaper.querySelector('[data-follow]');
+    const tags = JSON.parse(wallpaper.querySelector('.scene-grid').dataset.tags || 'null') || [];
+    const normalize = tag => String(tag).trim().toLowerCase();
+    const articleTags = new Set([].concat(tags).map(normalize));
+    const match = modes.find(button => button.dataset.match &&
+      JSON.parse(button.dataset.match).some(tag => articleTags.has(normalize(tag))));
+    follow.querySelector('span').textContent = match?.textContent.trim() || (fallback ? '站点图片' : '风吹草浪');
     const pane = document.getElementById('meadow');
     const presets = {
       paper: { transparency: 5, blur: 0 },
       mica: { transparency: 20, blur: 36 },
-      glass: { transparency: 32, blur: 14 }
+      glass: { transparency: 32, blur: 14 },
+      wired: { transparency: 46, blur: 15, mesh: true, rain: false }
     };
     const finishes = wallpaper.querySelectorAll('[data-finish]');
     const sliders = wallpaper.querySelectorAll('[data-pane]');
+    const glassOptions = wallpaper.querySelectorAll('[data-wired]');
     const settingsKey = 'reader:material';
     let material = 'glass';
     let choices = {};
@@ -280,6 +289,12 @@ var music = document.querySelector('.music');
     } catch {}
     function applyMaterial(save) {
       pane.dataset.finish = material;
+      wallpaper.querySelector('.wired-options').hidden = material !== 'wired';
+      glassOptions.forEach(input => {
+        const key = input.dataset.wired;
+        input.checked = choices.wired?.[key] ?? presets.wired[key];
+        pane.dataset[key] = input.checked;
+      });
       finishes.forEach(b => b.setAttribute('aria-pressed', b.dataset.finish === material));
       sliders.forEach(slider => {
         const key = slider.dataset.pane;
@@ -290,10 +305,16 @@ var music = document.querySelector('.music');
         pane.style.setProperty('--pane-'+key, slider.value + unit);
       });
       if (save) {
+        window.refreshMeadow?.();
         try { localStorage.setItem(settingsKey,JSON.stringify({material,choices})); }
         catch { notice.textContent = '材质设置仅在当前页面生效。'; }
       }
     }
+    glassOptions.forEach(input => input.onchange = () => {
+      choices.wired ??= {};
+      choices.wired[input.dataset.wired] = input.checked;
+      applyMaterial(true);
+    });
     finishes.forEach(b => b.onclick = () => {
       material = b.dataset.finish;
       applyMaterial(true);
@@ -304,16 +325,25 @@ var music = document.querySelector('.music');
       applyMaterial(true);
     });
     applyMaterial(false);
-    function paint(url, mode) {
+    function paint(url, selection) {
+      const automatic = !selection;
+      if (automatic && !match) url = fallback;
       document.body.classList.toggle('with-wallpaper', !!url);
       document.body.style.setProperty('--wallpaper', url ? 'url("' + url + '")' : '');
-      const scene = url ? 'image' : mode || 'wind';
+      const scene = url ? 'image' : selection || match?.dataset.mode || 'wind';
+      const active = modes.find(button => button.dataset.mode === scene);
+      follow.setAttribute('aria-pressed',automatic);
       modes.forEach(button => {
-        button.setAttribute('aria-pressed',button.dataset.mode === scene);
+        button.setAttribute('aria-pressed',!automatic && button === active);
+        button.classList.toggle('by-tag',automatic && button === active);
       });
-      landscape.hidden = !['wind','still'].includes(scene);
+      const poster = active?.querySelector('img')?.src;
+      if (poster) pane.style.setProperty('--poster','url("' + poster + '")');
+      else pane.style.removeProperty('--poster');
+      landscape.hidden = scene === 'plain';
+      landscape.textContent = ['wind','still'].includes(scene) ? '展开草地 ↗' : '展开背景 ↗';
       wallpaper.querySelector('.materials').hidden = scene === 'plain';
-      window.setMeadow?.(scene);
+      window.setMeadow?.(scene, url || poster, !!poster);
     }
     // Legacy entries are image blobs. Named backgrounds use the same preference slot.
     function backgroundPreference(value) {
@@ -353,11 +383,11 @@ var music = document.querySelector('.music');
       }
       if (currentURL) URL.revokeObjectURL(currentURL);
       currentURL = url;
-      paint(selection ? url : fallback,selection);
+      paint(url,selection);
       if (!save) return;
       try {
         await backgroundPreference(selection);
-        notice.textContent = selection ? '背景已保存在此浏览器，《降噪》也会同步。' : '已恢复默认背景。';
+        if (revision === number) notice.textContent = selection ? '已固定背景，点「跟随文章」恢复自动选择。' : '已根据文章标签选择背景。';
       } catch (e) { notice.textContent = '浏览器无法保存设置，本次更改仅在当前页面生效。'; }
     }
     backgroundPreference().catch(() => null).then(value => {
@@ -368,6 +398,7 @@ var music = document.querySelector('.music');
     modes.forEach(button => {
       button.onclick = () => showImage(button.dataset.mode,true);
     });
+    follow.onclick = () => showImage(null,true);
     landscape.onclick = () => {
       wallpaper.open = false;
       document.getElementById('meadow-view').showModal();

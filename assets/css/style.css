@@ -283,13 +283,40 @@ input {
 .materials output { text-align:right; font-variant-numeric:tabular-nums }
 .meadow-options { display:flex; gap:5px; margin:14px 0 9px }
 .meadow-options button { flex:auto; padding:0 7px }
+.finishes { display:grid; grid-template-columns:1fr 1fr; gap:6px }
+.finishes button { font-size:14px; white-space:nowrap }
+.wired-options { display:flex; justify-content:space-between; gap:8px; padding:0 4px }
+.wired-options label { display:flex; gap:7px; cursor:pointer }
+.wired-options input { width:16px; height:16px; margin:0 }
 .wallpaper .meadow-options button[aria-pressed=true] { background:#315d44; color:#fff }
 .wallpaper button[data-landscape] { padding:0; background:none; color:var(--accent-strong); height:30px }
 #meadow {
   position:fixed; inset:0; pointer-events:none; z-index:-1;
   background:var(--bg) center/cover;
 }
-#meadow:has(canvas[hidden]) { background-image:url(../images/meadow.webp) }
+#meadow:has(canvas[hidden]) { background-image:var(--poster,url(../images/meadow.webp)) }
+.wallpaper [data-follow] {
+  width:100%; display:flex; align-items:center; justify-content:space-between;
+  color:var(--text); margin:10px 0; font-size:14px; border:1px solid transparent;
+}
+.wallpaper [data-follow] span { font-size:12px; opacity:.88 }
+.wallpaper [data-follow][aria-pressed=true] { background:#315d44; color:white }
+.wallpaper [data-follow][aria-pressed=true]::before { content:"✓"; margin-right:6px }
+.wallpaper [data-follow] span { margin-left:auto }
+.scene-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+.wallpaper .scene-grid button {
+  position:relative; padding:0; height:54px; border-radius:10px; overflow:hidden;
+  color:white; background:#193948; font-size:13px; text-shadow:0 1px 4px #091e28;
+}
+.scene-grid img,.scene-grid span { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.scene-grid span {
+  display:flex; justify-content:center; align-items:end; padding:0 0 5px;
+  background:linear-gradient(transparent,#0c1c2ec9);
+}
+.wallpaper .scene-grid button[aria-pressed=true],.wallpaper button.by-tag {
+  outline:2px solid var(--accent-strong); outline-offset:1px;
+}
+.wallpaper button:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
 body.with-wallpaper #meadow { background-image:var(--wallpaper) }
 #meadow canvas { display:block; width:100%; height:100% }
 body:has(#meadow:not([data-scene=plain])) { --max-width:min(960px,82vw); --edge:min(480px,41vw) }
@@ -343,6 +370,17 @@ html[data-theme=dark] #meadow:is([data-scene=wind],[data-scene=still]) .fireflie
 #meadow[data-finish=glass]::after {
   --saturation:.86;
   box-shadow:inset 1px 0 #ffffff70,inset -1px 0 #ffffff61,0 0 36px #14261321;
+}
+#meadow[data-finish=wired]::after {
+  box-shadow:inset 1px 0 #ffffffe0,inset -1px 0 #ffffff9e,inset 0 0 12px #fff3,0 0 28px #14261340;
+  background:linear-gradient(90deg,#ffffff45,transparent 6px,transparent calc(100% - 6px),#ffffff36),var(--tint);
+}
+#meadow[data-finish=wired][data-optics]::after {
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+#meadow[data-finish=wired][data-mesh=true]:not([data-optics])::after {
+  background:linear-gradient(#364a5420 1px,transparent 1px) 0 0/42px 42px,
+    linear-gradient(90deg,#364a5420 1px,transparent 1px) 0 0/42px 42px,var(--tint);
 }
 html[data-theme=dark] #meadow[data-finish=glass]::after {
   box-shadow:inset 1px 0 #bfdbff26,inset -1px 0 #bfdbff26,0 0 48px #070c1829;

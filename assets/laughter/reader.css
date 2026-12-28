@@ -77,7 +77,7 @@ body:has(.playing) .reel { transform-box:fill-box; transform-origin:center; anim
 .bookbar nav a { display:flex; justify-content:flex-start; padding:9px }
 .bookbar nav span { width:3em; text-align:center; font-size:12px; color:var(--accent-strong) }
 .bookbar [aria-current] { background:var(--accent-soft) }
-.memory-text { padding:40px clamp(28px,6vw,78px) 72px; font:var(--size)/2.05 var(--book); letter-spacing:.035em; overflow-wrap:anywhere }
+.memory-text { transition-property:none!important; padding:40px clamp(28px,6vw,78px) 72px; font:var(--size)/2.05 var(--book); letter-spacing:.035em; overflow-wrap:anywhere }
 .memory-text p { margin-bottom:1.2em; text-align:justify }
 .memory-text strong { color:var(--accent-strong) }
 .memory-text h2,.memory-text h3,.paper #card { scroll-margin-top:calc(var(--head) + 76px) }
@@ -137,3 +137,16 @@ body:has([data-memory]) .reading-progress { top:calc(var(--head) - 2px); height:
 .memory-text p:target {background:var(--accent-soft);box-shadow:0 0 0 5px var(--accent-soft)}
 .bookbar nav a {white-space:normal;justify-content:flex-start}
 .bookbar nav span {flex-shrink:0}
+
+#font-panel {
+ position:absolute; top:calc(100% + 5px); right:0; width:min(298px,100%); background:var(--surface);
+ display:grid; grid-template-columns:1fr auto; padding:10px 14px; align-items:center;
+ border:1px solid var(--border); border-radius:14px; box-shadow:0 12px 32px #18091626
+}
+#font-panel strong { color:var(--accent-strong); font-variant-numeric:tabular-nums }
+#font-panel>div { display:flex; align-items:center; gap:8px; grid-column:1/-1 }
+#font-panel button { min-width:44px; min-height:44px }
+#font-panel div button { background:var(--accent-soft); font-size:16px }
+#font-panel button:disabled { opacity:.45 }
+#font-range { flex:1; min-width:0; height:40px; accent-color:var(--accent) }
+#type { font-variant-numeric:tabular-nums }

@@ -72,7 +72,15 @@
         vec4 c=droplets(pos+vec2(59.,17.),vec2(76.,286.),.66,.015,4.5);
         water=a.z>b.z?a:b;
         if(c.z>water.z) water=c;
-        water.w=max(max(a.w,b.w),c.w);
+        water.w=min(1.,max(max(a.w,b.w),c.w));
+        // Fine condensation breathes slowly, clearing behind passing drops.
+        vec2 cell=pos/24.;
+        vec3 seed=hash(floor(cell));
+        float phase=fract(clock*(.09+.06*seed.z)+seed.y);
+        vec2 bead=(fract(cell)-.19-.62*seed.xy)*24./(.68+1.48*seed.z);
+        float life=smoothstep(.03,.24,phase)*(1.-smoothstep(.58,.94,phase));
+        float dew=(1.-smoothstep(.52,1.,dot(bead,bead)))*life*(1.-water.w);
+        if(dew>water.z) water.xyz=vec3(bead,dew);
       }
       float wet=clamp(water.z+water.w*.86,0.,1.);
       vec2 lens=water.xy*water.z;

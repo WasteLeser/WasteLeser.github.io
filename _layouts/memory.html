@@ -30,7 +30,16 @@ layout: default
      <nav id="chapters" hidden aria-label="章节"><a href="#s1"><span>一</span>这里有没有人坐</a><a href="#s2"><span>二</span>她洗袜子去了</a><a href="#s3"><span>三</span>我们都觉得和对方相处很舒服</a><a href="#s4"><span>四</span>我给她讲过的道理</a><a href="#s5"><span>五</span>她眼里的我</a><a href="#s6"><span>六</span>第三集，找到了村庄</a><a href="#s7"><span>七</span>平安夜，我说好想聊天呀</a><a href="#s8"><span>八</span>凌晨三点三十九分</a><a href="#s9"><span>九</span>她给我的两份答案</a><a href="#s10"><span>十</span>这件事在我们各自心里的样子</a><a href="#s11"><span>十一</span>我改了口</a><a href="#s12"><span>尾声</span>今天先写到这里</a></nav>
      <output id="chapter-name">序</output>
      <a href="#card"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2"/><path d="m2 5 8 6 8-6"/></svg>贺卡</a>
-     <button id="type" aria-label="切换正文字号" type="button">字号</button>
+     <button id="type" aria-label="调整正文字号" aria-controls="font-panel" aria-expanded="false" type="button">字号</button>
+     <div id="font-panel" role="group" aria-label="正文字号" hidden>
+       <label for="font-range">字号 <strong id="font-value" aria-live="polite"></strong></label>
+       <button id="font-reset" type="button">恢复默认</button>
+       <div>
+         <button id="smaller" type="button" aria-label="缩小字号">A−</button>
+         <input id="font-range" type="range" min="14" max="30" step="1">
+         <button id="larger" type="button" aria-label="放大字号">A+</button>
+       </div>
+     </div>
      <button id="look" type="button">收起插画</button>
    </div>
    <div class="memory-text" id="prose">{{ content }}</div>

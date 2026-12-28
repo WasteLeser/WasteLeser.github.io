@@ -12,7 +12,8 @@
       float lane=floor(p.x/cell.x);
       float seed=hash(vec2(lane,23.+lean)).x;
       float speed=(158.+108.*seed)*speedScale;
-      float fall=clock*speed;
+      // Each lane accelerates briefly without reversing direction.
+      float fall=clock*speed+15.*sin(clock*3.1+seed*28.);
       float y=p.y;
       p.y+=fall+cell.y*seed;
       vec3 r=hash(floor(p/cell));
@@ -28,10 +29,13 @@
       float m=dot(q,q);
       float bead=1.-smoothstep(.76,1.,m);
       float age=max(d.y,0.)/speed;
-      float fade=1.-smoothstep(.025,.31,age);
+      float fade=1.-smoothstep(.018,.19+.1*r.x,age);
       float width=mix(.32,size*.42,fade);
       float trail=fade*smoothstep(.35,1.,q.y)*(1.-smoothstep(.1,width+.52,abs(d.x)));
-      return vec4(q,bead,trail);
+      // Tiny beads break off along the damp path and evaporate in place.
+      float fleck=fract(y/(11.+r.x*7.)+r.y)-.5;
+      float residue=(1.-smoothstep(.38,1.,dot(vec2(d.x*.72,fleck*9.),vec2(d.x*.72,fleck*9.))));
+      return vec4(q,bead,trail*(.74+.26*fade)+residue*trail*.55);
     }
 `;
   const vertex = `#version 300 es
@@ -46,6 +50,7 @@
     out vec4 pixel;
     uniform vec2 screen;
     uniform float clock;
+    uniform bool night;
     const float PI=3.14159265;
     mat2 rotation(float a) {return mat2(cos(a),sin(a),-sin(a),cos(a));}
     vec2 rnd(vec2 p) {
@@ -98,13 +103,17 @@
       return sky;
     }
     float snowDust(vec2 p,float z,float density) {
-      float t=clock*(.034+.037*z);
-      vec2 f=p+vec2(-t*.42+.025*sin(p.y*4.+t*3.+z*8.),t);
+      // One drifting grid per depth. Local wobble stays inside the cell.
+      float t=clock*(.018+.044*z);
+      float gust=.034*sin(clock*.46+z*2.)+.012*sin(clock*.94+p.y*5.);
+      vec2 f=p+vec2(-t*.24+gust*z,t);
       vec2 g=f*density+z*73.;
       vec2 r=rnd(floor(g));
-      vec2 d=fract(g)-.23-r*.54;
-      float rad=(.012+.026*r.y)*z;
-      return disc(d,rad,rad*.72+.009)*(.25+.72*r.x);
+      float phase=clock*(.58+r.x)+r.y*30.;
+      vec2 d=fract(g)-.3-r*.4-.134*vec2(sin(phase),.42*cos(phase*1.6));
+      float rad=(.014+.024*r.y)*z;
+      float blur=mix(.007,.036,smoothstep(1.05,1.8,z));
+      return disc(d,rad,blur)*(.21+.74*r.x)*(.85+.15*cos(phase));
     }
   `;
   const scenes = {
@@ -131,26 +140,45 @@
     snow: `
     vec3 scene(vec2 p) {
       float haze=hills(vec2(p.x*3.+clock*.012,p.y*4.));
-      vec3 sky=mix(vec3(.99,.8,.68),vec3(.34,.52,.72),smoothstep(.25,1.12,p.y));
-      sky+=.21*(haze-.35);
-      vec2 sun=p-vec2(-.28,.56);
-      sky+=vec3(1.,.83,.6)*(.45*disc(sun,.057,.005)+.35*exp(-length(sun)*7.));
-      sky=peaks(sky,p,vec3(.67,.74,.82),vec3(.105,.218,.304));
+      float altitude=smoothstep(.25,1.12,p.y);
+      vec3 sky;
+      if(night) {
+        sky=mix(vec3(.29,.42,.59),vec3(.025,.055,.16),altitude)+.085*(haze-.45);
+        sky+=.56*stars(p,62.)*altitude;
+        // Put the moon in the open margin, outside the reading pane.
+        vec2 q=p-vec2(-.449*screen.x/screen.y,.73);
+        float r=min(.043,.029*screen.x/screen.y);
+        float radius=length(q)/r;
+        vec3 pearl=vec3(.88,.947,1.);
+        sky+=pearl*(.25*exp(-radius*.53)+.22*exp(-abs(radius-1.)*4.));
+        float maria=hills(4.*q/r);
+        vec3 moon=pearl*(1.-.24*smoothstep(.42,.85,maria)-.13*radius*radius);
+        sky=mix(sky,moon,disc(q,r,1.4/screen.y));
+        sky=peaks(sky,p,vec3(.245,.336,.49),vec3(.034,.076,.16));
+      } else {
+        sky=mix(vec3(.99,.8,.68),vec3(.34,.52,.72),altitude)+.21*(haze-.35);
+        vec2 sun=p-vec2(-.449*screen.x/screen.y,.62);
+        sky+=vec3(1.,.83,.6)*(.45*disc(sun,min(.052,.031*screen.x/screen.y),.004)+.35*exp(-length(sun)*7.));
+        sky=peaks(sky,p,vec3(.67,.74,.82),vec3(.105,.218,.304));
+      }
       float slope=.052+.075*sin(4.*p.x+2.);
-      sky=mix(sky,vec3(.77,.85,.94)+.12*p.y,1.-smoothstep(slope,slope+.003,p.y));
-      float flakes=snowDust(p,.64,36.)+snowDust(p,1.14,18.)+.79*snowDust(p,1.52,8.);
+      sky=mix(sky,(night?vec3(.34,.46,.62):vec3(.77,.85,.94))+.12*p.y,1.-smoothstep(slope,slope+.003,p.y));
+      float flakes=.61*snowDust(p,.57,38.)+snowDust(p,.91,23.)+.86*snowDust(p,1.23,14.)+.52*snowDust(p,1.68,6.);
       return mix(sky,vec3(1.),min(1.,flakes));
     }`,
     crystal: `
-    float branch(vec2 q) {
+    float branch(vec2 q,float seed) {
       float sector=PI/3.;
       float a=mod(atan(q.y,q.x)+.5*sector,sector)-.5*sector;
       q=vec2(cos(a),abs(sin(a)))*length(q);
       float arm=max(q.x-1.,q.y-.024);
       for(int i=0;i<4;i++){
-        float x=.20+.186*float(i);
-        vec2 b=rotation(-.9)*(q-vec2(x,0.));
-        arm=min(arm,max(abs(b.y)-.018,max(-b.x,b.x-(1.-x)*.42)));
+        float x=.17+.035*seed+.192*float(i);
+        vec2 b=rotation(-.77-.28*seed)*(q-vec2(x,0.));
+        float len=(1.-x)*(.32+.19*seed);
+        arm=min(arm,max(abs(b.y)-.021,max(-b.x,b.x-len)));
+        vec2 twig=rotation(.96)*(b-vec2(len*.52,0.));
+        arm=min(arm,max(abs(twig.y)-.014,max(-twig.x,twig.x-.38*len)));
       }
       return min(arm,abs(q.x-.29)-.017);
     }
@@ -160,15 +188,21 @@
       col+=.34*stars(p,35.);
       for(int i=0;i<3;i++){
         float k=float(i);
-        vec2 v=rotation(.42*k-.36)*(p+vec2(.055*sin(clock*.22+k+p.y*3.),clock*(.024+k*.012)))*(7.7-2.5*k)+k*9.;
+        vec2 drift=vec2(.058*sin(clock*.32+k+p.y*2.),clock*(.023+k*.017));
+        vec2 v=(p+drift)*(7.7-2.5*k)+k*9.;
         vec2 r=rnd(floor(v));
-        vec2 d=fract(v)-.32-.36*r;
-        float radius=.12+.15*r.y;
+        vec2 d=fract(v)-.34-.32*r;
+        float radius=.16+.134*r.y;
         float glow=exp(-30.*dot(d,d));
         col+=vec3(.42,.71,.96)*glow*.24;
         if(length(d)<radius*1.09 && r.x>.42){
-          float ice=branch(rotation(clock*(r.x-.55)+r.y*9.)*d/radius);
-          col+=vec3(.79,.94,1.)*(1.-smoothstep(-.02,.025+(2.-k)*.042,ice))*(.4+.21*k);
+          float tilt=clock*(.45+r.y*.36)+r.x*31.;
+          vec2 plane=rotation(tilt*.53)*d/radius;
+          plane.x/=.46+.54*abs(cos(tilt));
+          float ice=branch(rotation(clock*(r.x-.55)+r.y*9.)*plane,r.y);
+          float glint=pow(.5+.5*cos(tilt*2.+plane.y*3.),6.);
+          float focus=.024+(2.-k)*.029;
+          col+=mix(vec3(.52,.81,.97),vec3(1.),glint)*(1.-smoothstep(-focus,focus,ice))*(.44+.24*k);
         }
       }
       return col+.48*snowDust(p,.82,23.);
@@ -199,86 +233,6 @@
       c+=vec3(.65,.95,1.)*(.26*l+.13*m+.21*l*m)*(.53+depth*.52);
       return c;
     }`,
-    sakura: `
-    vec3 scene(vec2 p){
-      float t=clock*.13;
-      vec3 c=mix(vec3(1.,.83,.80),vec3(.46,.69,.84),p.y);
-      c+=vec3(.27,.21,.16)*exp(-length(p-vec2(.3,.65))*3.);
-      c+=.17*hills(vec2(3.*p.x-t*.07,13.*p.y));
-      for(int i=0;i<3;i++){
-        float z=float(i);
-        float ridge=.21-.108*z+.17*sin(3.5*p.x+3.*z)+.16*hills(vec2(p.x*5.,z*4.));
-        c=mix(c,mix(vec3(.74,.62,.74),vec3(.36,.34,.49),z*.44),1.-smoothstep(ridge,ridge+.016,p.y));
-      }
-      for(int i=0;i<4;i++){
-        float z=float(i);
-        vec2 g=p*vec2(1.,1.28);
-        g+=vec2(-t*(.47+.16*z)+.09*sin(p.y*5.+t*2.+z),t*(.32+.09*z));
-        g=g*(13.-3.35*z)+z*4.;
-        vec2 r=rnd(floor(g));
-        vec2 d=fract(g)-.26-r*.48;
-        if(r.x>.17 && dot(d,d)<.055){
-          vec2 q=rotation(r.x*7.+sin(t*3.+r.y*19.)*1.3+t)*d/(.065+.083*r.y);
-          q.x/=.23+.53*abs(cos(t*5.+r.x*22.));
-          q.x+=.19*q.y*q.y;
-          float e=length(q)-.91+.26*exp(-abs(q.x)*10.)*max(q.y,0.);
-          vec3 petal=mix(vec3(1.,.52,.64),vec3(1.,.97,.87),smoothstep(-1.,.7,q.x+.3*q.y));
-          c=mix(c,petal,(1.-smoothstep(-.1,.16,e))*(.57+z*.13));
-        }
-      }
-      return c;
-    }`,
-    drive: `${window.rainField}
-    vec3 road(vec2 p) {
-      float t=clock*.25;
-      float y=p.y-.49;
-      float street=1.-smoothstep(-.04,.05,y);
-      vec3 c=mix(vec3(.024,.053,.104),vec3(.23,.254,.36),exp(-abs(y)*6.));
-      float x=p.x+.087*sin(t*.36);
-      float shimmer=street*noise(vec2(p.x*31.,p.y*135.+clock*5.));
-      for(int i=0;i<9;i++){
-        float z=fract((float(i)+t)/9.);
-        float s=z*z;
-        for(int side=-1;side<=1;side+=2) {
-          float k=float(side);
-          vec2 d=vec2(x-k*(.06+s*.93),mix(y-.018-s*.38,y+.035+s*.42,street));
-          d.x+=shimmer*.037;
-          d.y*=1.-.83*street;
-          float radius=.009+.036*s;
-          float glow=disc(d,radius,radius*.24)*.56+.28*exp(-length(d)/radius*.8);
-          c+=mix(vec3(1.,.49,.16),vec3(.32,.72,1.),step(0.,k))*glow*(.34+.9*s)*(1.-street*.59);
-        }
-      }
-      for(int i=0;i<5;i++) {
-        float z=fract((float(i)+t*1.3)/5.);
-        float s=z*z;
-        float k=mod(float(i),2.)*2.-1.;
-        vec2 d=vec2(abs(x-k*(.045+.57*s))-(.014+.06*s),y+.024+s*.23);
-        d.y*=1.-.46*street;
-        float r=.012+.034*s;
-        vec3 tint=k<0.?vec3(.68,.87,1.):vec3(1.,.105,.032);
-        c+=tint*(disc(d,r,r*.24)+.63*exp(-length(d)/r));
-        c+=tint*s*street*exp(-abs(d.x+shimmer*.04)*25.)*.48*shimmer;
-      }
-      return c;
-    }
-    vec3 scene(vec2 p){
-      vec2 u=p*780.;
-      vec4 a=droplets(u,vec2(86.,280.),.94,.16,10.);
-      vec4 b=droplets(u+17.,vec2(63.,204.),.75,-.19,6.);
-      vec4 w=a.z>b.z?a:b;
-      vec2 grid=u/26.;
-      vec2 r=rnd(floor(grid));
-      vec2 q=(fract(grid)-.19-.62*r)/(.037+.077*r.x);
-      float dew=disc(q,.85,.18)*smoothstep(.37,.75,r.y)*(.68+.32*sin(clock+r.x*32.));
-      float trail=max(a.w,b.w);
-      vec2 normal=w.xy*w.z+q*dew*(1.-trail);
-      float wet=clamp(w.z+trail+dew,0.,1.);
-      vec3 c=road(p+normal*.068);
-      c=mix(c,vec3(.25,.35,.46),.19*(1.-wet));
-      c+=(.33*disc(normal-vec2(-.25,.37),.21,.16)-.13*normal.y)*wet+.044*trail;
-      return c;
-    }`
   };
   window.createScene=(gl,link,id)=>{
     if(!Object.hasOwn(scenes,id)) throw Error('Unknown background: '+id);
@@ -293,6 +247,7 @@
     const program=link(gl,vertex,fragment);
     const size=gl.getUniformLocation(program,'screen');
     const clock=gl.getUniformLocation(program,'clock');
+    const night=gl.getUniformLocation(program,'night');
     const vao=gl.createVertexArray();
     return {
       id,
@@ -302,6 +257,7 @@
         gl.disable(gl.DEPTH_TEST);
         gl.uniform2f(size,gl.drawingBufferWidth,gl.drawingBufferHeight);
         gl.uniform1f(clock,time);
+        if(night) gl.uniform1i(night,document.documentElement.dataset.theme==='dark' ? 1 : 0);
         gl.drawArrays(gl.TRIANGLES,0,3);
         gl.enable(gl.DEPTH_TEST);
         gl.bindVertexArray(null);

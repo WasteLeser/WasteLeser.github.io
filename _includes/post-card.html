@@ -12,7 +12,7 @@
     <a class="continue" href="{{ post.url | relative_url }}#resume" hidden>接着读</a>
   </div>
   <div class="entry-meta">
-    {% if cat == 'logs' %}<a href="{{ '/logs/' | relative_url }}">日志</a>{% elsif cat == 'essays' %}<a href="{{ '/essays/' | relative_url }}">随笔</a>{% endif %}
+    {% include category-link.html id=cat %}
     <span>{{ minutes }} 分钟</span>
     {% include bookmark.html %}
   </div>

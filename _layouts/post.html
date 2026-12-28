@@ -17,13 +17,7 @@ layout: default
           <span>约 {{ read_minutes }} 分钟阅读</span>
           {% if cat %}
             <span class="dot" aria-hidden="true">·</span>
-            {% if cat == 'logs' %}
-              <a class="badge" href="{{ '/logs/' | relative_url }}">日志</a>
-            {% elsif cat == 'essays' %}
-              <a class="badge" href="{{ '/essays/' | relative_url }}">随笔</a>
-            {% else %}
-              <span class="badge">{{ cat | escape }}</span>
-            {% endif %}
+            {% include category-link.html id=cat class="badge" %}
           {% endif %}
         </div>
         <h1 class="post-title">{{ page.title | escape }}</h1>

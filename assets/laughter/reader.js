@@ -104,18 +104,56 @@
    $('chapters-button').setAttribute('aria-expanded',String(open));
  }
  document.addEventListener('click',e => menu($('chapters-button').contains(e.target) && $('chapters').hidden));
- const sizes=[null,20,22,16];
- let size=0;
- $('type').onclick=()=>{
-   size=(size+1)%sizes.length;
-   const text=$('prose');
-   const ratio= -text.getBoundingClientRect().top/text.offsetHeight;
-   if(size) root.style.setProperty('--size',sizes[size]+'px');
+ const panel=$('font-panel'), range=$('font-range');
+ function fontPanel(open) {
+   panel.hidden=!open;
+   $('type').setAttribute('aria-expanded', String(open));
+ }
+ $('type').onclick=()=>fontPanel(panel.hidden);
+ document.addEventListener('click',event=>{
+   if(!panel.contains(event.target) && !$('type').contains(event.target)) fontPanel(false);
+ });
+ document.addEventListener('keydown',event=>{
+   if(event.key==='Escape' && !panel.hidden) {
+     fontPanel(false);
+     $('type').focus();
+   }
+ });
+ function setSize(value,save=true) {
+   // Keep the passage under the reader's eyes in place during reflow.
+   const point=innerHeight*.45;
+   const anchor=save && $('prose').getBoundingClientRect().top<point &&
+     [...$('prose').children].find(el=>el.getBoundingClientRect().bottom>=point);
+   const top=anchor && anchor.getBoundingClientRect().top;
+   if(value && value>=14 && value<=30) root.style.setProperty('--size',value+'px');
    else root.style.removeProperty('--size');
-   if(ratio>0) window.scrollBy({top:text.getBoundingClientRect().top+ratio*text.offsetHeight,behavior:'instant'});
-   $('type').textContent=size?'字 '+sizes[size]:'字号';
- };
+   const size=parseInt(getComputedStyle(root).getPropertyValue('--size'),10);
+   range.value=size;
+   $('font-value').textContent=size+' px';
+   $('type').textContent='字号 '+size;
+   $('smaller').disabled=size<=14;
+   $('larger').disabled=size>=30;
+   if(anchor) window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'});
+   if(save) {
+     try {
+       if(value) localStorage.setItem('reader:memory-size',size);
+       else localStorage.removeItem('reader:memory-size');
+     } catch {}
+   }
+   refresh();
+ }
+ let savedSize;
+ try { savedSize=Number(localStorage.getItem('reader:memory-size')); } catch {}
+ setSize(savedSize,false);
+ matchMedia('(max-width:560px)').addEventListener('change',()=>{
+   if(!root.style.getPropertyValue('--size')) setSize(null,false);
+ });
+ range.oninput=()=>setSize(range.valueAsNumber);
+ $('smaller').onclick=()=>setSize(range.valueAsNumber-1);
+ $('larger').onclick=()=>setSize(range.valueAsNumber+1);
+ $('font-reset').onclick=()=>setSize(null);
  function expand(active) {
+   if(!active && $('card').classList.contains('expanded')) pauseCard();
    $('card').classList.toggle('expanded',active);
    $('expand').textContent=active?'回到正文':'放大贺卡';
    $('expand').setAttribute('aria-expanded',String(active));
@@ -125,11 +163,27 @@
    if(e.key==='Escape'){ menu(false);expand(false) }
  });
  const frame=$('christmas');
- audio.addEventListener('play',()=>frame.contentWindow?.postMessage('pause-card','*'));
- window.addEventListener('message',e=>{
-   if(e.source===frame.contentWindow && e.data==='card-playing') audio.pause();
-   if(e.source===frame.contentWindow && e.data==='close-card') expand(false);
+ let interrupted;
+ function pauseCard() { frame.contentWindow?.postMessage('pause-card','*'); }
+ audio.addEventListener('play',()=>{
+   interrupted=null;
+   pauseCard();
  });
+ window.addEventListener('pagehide',()=>{ interrupted=null; pauseCard(); });
+ window.addEventListener('message',e=>{
+   if(e.source!==frame.contentWindow) return;
+   if(e.data==='card-playing' && !audio.paused) {
+     interrupted=audio.src;
+     audio.pause();
+   } else if(e.data==='card-paused' && interrupted) {
+     const resume=audio.src===interrupted;
+     interrupted=null;
+     if(resume && audio.paused) audio.play().catch(()=>{});
+   } else if(e.data==='close-card') expand(false);
+ });
+ new IntersectionObserver(([entry])=>{
+   if(!entry.isIntersecting) pauseCard();
+ }).observe(frame);
  const watch=new IntersectionObserver(entries=>{
    if (!entries[0].isIntersecting) return;
    watch.disconnect();

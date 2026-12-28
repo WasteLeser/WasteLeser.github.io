@@ -1,0 +1,6 @@
+{% assign label = site.data.categories[include.id] %}
+{% if label %}
+  <a class="{{ include.class }}" href="{{ '/' | append: include.id | append: '/' | relative_url }}">{{ label | escape }}</a>
+{% elsif include.id %}
+  <span class="{{ include.class }}">{{ include.id | escape }}</span>
+{% endif %}

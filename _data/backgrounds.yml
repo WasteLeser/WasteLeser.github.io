@@ -1,10 +1,4 @@
 # 第一个命中文章标签的场景优先。id 需与 scenes.js 中的程序名一致。
-- id: drive
-  title: 雨夜归途
-  tags: [雨夜, 雨天, 雨滴, 夜行, 雨夜归途, 音乐]
-- id: sakura
-  title: 樱吹雪
-  tags: [樱花, 春天, 青春, 樱吹雪, 春日, 感情]
 - id: crystal
   title: 六瓣冰晶
   tags: [冰晶, 雪花, 圣诞, 六瓣冰晶]

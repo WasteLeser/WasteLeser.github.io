@@ -1,0 +1,31 @@
+{% assign files = site.static_files | where_exp: "file", "file.path contains '/assets/gallery/'" | sort: 'name' | reverse %}
+{% assign images = ".jpg .jpeg .webp .png .avif .gif" | split: " " %}
+{% assign videos = ".mp4 .webm .mov .m4v" | split: " " %}
+{% assign count = 0 %}
+<div class="filmstrip">
+  {% for file in files %}
+    {% assign ext = file.extname | downcase %}
+    {% if images contains ext or videos contains ext %}
+      {% assign count = count | plus: 1 %}
+      {% assign caption = file.basename | replace: '_', ' ' | escape %}
+      <figure>
+        {% if images contains ext %}
+          <a href="{{ file.path | relative_url | escape }}" aria-label="放大 {{ caption }}">
+            <img loading="lazy" decoding="async" src="{{ file.path | relative_url | escape }}" alt="{{ caption }}">
+          </a>
+        {% else %}
+          <video controls playsinline preload="metadata" src="{{ file.path | relative_url | escape }}" aria-label="{{ caption }}"></video>
+        {% endif %}
+        <figcaption>{{ caption }}</figcaption>
+      </figure>
+    {% endif %}
+  {% endfor %}
+</div>
+{% if count == 0 %}{% unless cat_posts.size > 0 %}
+  <p class="empty-state">相册里还没有照片或短片。</p>
+{% endunless %}{% endif %}
+<dialog class="lightbox" aria-label="照片大图">
+  <form method="dialog"><button aria-label="关闭大图">关闭 ×</button></form>
+  <img alt="">
+</dialog>
+<script defer src="{{ '/assets/js/gallery.js' | relative_url }}"></script>

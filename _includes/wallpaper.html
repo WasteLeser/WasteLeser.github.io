@@ -1,0 +1,49 @@
+{% assign site_back = site.static_files | where: "path", "/assets/background.webp" | first %}
+<details class="wallpaper" data-material="{{ page.material | escape }}" data-options="{{ page.material_options | jsonify | escape }}" data-background="{{ page.background | escape }}"{% if site_back %} data-default="{{ site_back.path | relative_url }}"{% endif %}>
+  <summary class="icon-btn" title="全站背景" aria-label="全站背景">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-4 3 2 5-6 4 5"/></svg>
+  </summary>
+  <div class="music-panel">
+    <div class="wall-heading"><strong>全站背景</strong><button type="button" data-landscape>展开背景 ↗</button></div>
+    <button type="button" data-follow>跟随文章 <span></span></button>
+    <div class="scene-grid" data-tags="{{ page.tags | jsonify | escape }}">
+      {% for scene in site.data.backgrounds %}
+        <button type="button" data-mode="{{ scene.id }}"{% if scene.id == 'snow' %} data-night="{{ '/assets/images/scenes/moon.jpg' | relative_url }}"{% endif %} data-match="{{ scene.tags | jsonify | escape }}">
+          <img loading="lazy" width="100" height="54" src="{{ '/assets/images/scenes/' | append: scene.id | append: '.webp' | relative_url }}" alt="">
+          <span>{{ scene.title | escape }}</span>
+        </button>
+      {% endfor %}
+      <button type="button" data-mode="wind">
+        <img loading="lazy" src="{{ '/assets/images/meadow.webp' | relative_url }}" alt=""><span>风吹草浪</span>
+      </button>
+      <button type="button" data-mode="still">
+        <img loading="lazy" src="{{ '/assets/images/meadow.webp' | relative_url }}" alt=""><span>静态草地</span>
+      </button>
+      <button type="button" data-mode="plain">
+        <svg viewBox="0 0 100 54" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="54" fill="var(--plain)"/><circle cx="75" cy="12" r="5" fill="#fff9"/></svg>
+        <span>素色</span>
+      </button>
+    </div>
+    <label class="plain-picker" hidden>背景颜色 <input type="color" aria-label="素色背景颜色"><output></output></label>
+    <p data-motion-note hidden></p>
+    <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+    <div class="materials">
+      <strong>阅读区材质</strong>
+      <div class="meadow-options finishes">
+        <button type="button" data-finish="paper">纸张</button>
+        <button type="button" data-finish="mica">云母</button>
+        <button type="button" data-finish="glass">磨砂玻璃</button>
+        <button type="button" data-finish="wired">夹丝玻璃</button>
+      </div>
+      <div class="wired-options" hidden>
+        <label><input type="checkbox" data-wired="mesh" checked>金属丝网</label>
+        <label><input type="checkbox" data-wired="rain">玻璃雨滴</label>
+      </div>
+      <label>透明度<input type="range" min="0" max="100" data-pane="transparency"><output></output></label>
+      <label>模糊度<input type="range" min="0" max="48" data-pane="blur"><output></output></label>
+    </div>
+    <p role="status">手动选择会在当前浏览器的全站生效。</p>
+    <div class="wall-heading"><button type="button" data-pick>选择图片</button>
+      <button type="button" data-clear>恢复默认</button></div>
+  </div>
+</details>

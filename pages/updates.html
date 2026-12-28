@@ -1,0 +1,26 @@
+---
+layout: default
+title: 更新日志
+permalink: /updates/
+---
+<div class="container journal">
+  <header class="page-header">
+    <h1 class="page-title">更新日志</h1>
+    <p class="page-desc">这里记着这个小站的每一次改动。</p>
+  </header>
+  {% assign repo = 'https://github.com/WasteLeser/WasteLeser.github.io' %}
+  {% for change in site.data.updates %}
+    {% assign day = change.date | date: "%Y.%m.%d" %}
+    {% if day != previous_day %}
+      {% unless forloop.first %}</ol>{% endunless %}
+      <h2>{{ day }}</h2><ol>
+    {% endif %}
+    <li><span>{{ change.subject | escape }}</span>
+      <a href="{{ repo }}/commit/{{ change.sha }}" aria-label="查看提交 {{ change.sha | slice: 0,7 }}">{{ change.sha | slice: 0,7 }} ↗</a>
+    </li>
+    {% assign previous_day = day %}
+    {% if forloop.last %}</ol>{% endif %}
+  {% else %}
+    <a href="{{ repo }}/commits/main/">在 GitHub 查看提交记录 ↗</a>
+  {% endfor %}
+</div>

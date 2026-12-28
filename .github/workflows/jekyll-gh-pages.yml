@@ -28,6 +28,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build update history from commits
+        run: python3 .github/scripts/updates.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Build with Jekyll

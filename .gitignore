@@ -7,3 +7,4 @@ _site/
 # 系统文件
 .DS_Store
 Thumbs.db
+_data/updates.json

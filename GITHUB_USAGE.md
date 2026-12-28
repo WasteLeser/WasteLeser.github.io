@@ -8,6 +8,8 @@
 
 ---
 
+[文章头配置、纯影像上传及更新记录](README.md) · [给读者的站内说明](pages/guide.md)
+
 ## 一、在 GitHub 上改东西的基本流程
 
 1. 打开仓库，进入要改的文件夹。
@@ -64,7 +66,7 @@ categories: [essays]
 | --- | --- |
 | `title` | 文章标题，建议用引号包住 |
 | `date` | 发布时间，带 `+0800` 时区 |
-| `categories` | `[logs]` = 日志，`[essays]` = 随笔 |
+| `categories` | `[logs]` = 日志，`[essays]` = 随笔，`[notes]` = 笔记，`[media]` = 影像 |
 | `tags` | 标签数组，例如 `[日常, 代码]` |
 | `description` | 分类页等列表中的摘要，首页选读也会使用 |
 | `featured: true` | 设为首页顶部「选读」的那篇文章，并隐藏正文顶部摘要 |
@@ -76,7 +78,7 @@ categories: [essays]
 填好 front matter 后提交即可。新文章会自动出现在：
 
 - 首页最新文章列表（每页 5 篇）
-- `/logs/` 或 `/essays/`
+- 对应分类页（日志、随笔、笔记或影像）
 - `/tags/` 标签页
 - `/archive/` 归档页
 - 文章固定地址：`/posts/年/月/日/英文短标题/`
@@ -99,7 +101,7 @@ categories: [essays]
 
 - **《降噪》记忆页**：`_posts/2026-12-27-noise-cancellation.html`，使用 `layout: memory` 和 `memory: true`。修改章节时请同时更新[正文](_posts/2026-12-27-noise-cancellation.html)的标题和[目录](_layouts/memory.html)里的跳转链接。`<p id="line-…">` 让段落可以定位。页面保留边栏插画、贺卡 `#card`、目录、字号、收起插画和磁带播放按钮。
 - **圣诞贺卡**：`christmas.html`，独立页面，地址是 `/christmas.html`。
-- **关于页**：`about.md`。
+- **关于页**：`pages/about.md`。
 
 ---
 
@@ -116,8 +118,8 @@ categories: [essays]
 
 - 点击任意曲目播放
 - 上一首 / 下一首
-- 一首播完自动播放下一首
-- 单曲循环、后退/前进 10 秒、静音、音量、进度拖动
+- 点最左按钮切换顺序播放、随机播放或单曲循环，进度条下显示当前模式
+- 后退/前进 10 秒、静音、音量、进度拖动
 - 切换页面或刷新时，在当前浏览器会话里记住当前曲目和播放进度（浏览器可能要求再次点击播放）
 - 某首音频损坏时会显示打开原文件的兜底链接
 
@@ -150,16 +152,14 @@ titles:
 
 #### 用标签指定文章背景
 
-在文章开头的 YAML 中写入 `tags: [音乐, 感情]`。这两个标签分别匹配雨夜归途和樱吹雪。博客按 [背景配置](_data/backgrounds.yml) 从上往下查找，遇到第一条匹配就停止，因此这篇文章会显示雨夜归途。调换文章里的标签顺序不影响结果。英文标签不区分大小写。
+文章头里的 `background` 可以指定场景。留空时按[背景配置](_data/backgrounds.yml)的顺序匹配标签。例如 `tags: [冬天, 圣诞]` 会先匹配六瓣冰晶。读者手选的背景优先。
 
 | 优先顺序 | 场景 | 部分标签 |
 | --- | --- | --- |
-| 1 | 雨夜归途 | 音乐、雨夜、雨天 |
-| 2 | 樱吹雪 | 青春、感情、春天 |
-| 3 | 六瓣冰晶 | 冰晶、雪花、圣诞 |
-| 4 | 远山落雪 | 冬天、冬日、雪 |
-| 5 | 池底日光 | 文学、河湾镇、夏天 |
-| 6 | 极光长夜 | 星空、编程、Go、学习记录 |
+| 1 | 六瓣冰晶 | 冰晶、雪花、圣诞 |
+| 2 | 远山落雪 | 冬天、冬日、雪 |
+| 3 | 池底日光 | 文学、河湾镇、夏天 |
+| 4 | 极光长夜 | 星空、编程、Go、学习记录 |
 
 在配置中给某一行的 `tags` 添加标签即可扩展匹配。要让某个场景优先，把它的整组 `id`、`title` 和 `tags` 一起移到上面。请保留原来的 `id`，它对应 [着色器](assets/js/scenes.js) 和 [静态图](assets/images/scenes/)。
 
@@ -171,7 +171,7 @@ titles:
 | --- | --- |
 | 风吹草浪 | 草叶随风起伏，滚动时视角也会变化。点「展开草地」看全景。 |
 | 静态草地 | 保留高清草地图，停止草叶动画。 |
-| 素色 | 关闭背景并收起材质设置。 |
+| 素色 | 点色块挑选颜色，自动记住。 |
 
 深色模式会压暗草地，草叶间可以看到萤火。选「静态草地」可让萤火和草叶保持静止。自选图片和素色背景不会出现萤火。
 
@@ -181,7 +181,7 @@ titles:
 
 - **选择图片**可用 JPG、PNG、WebP 或 AVIF。图片仅存在当前浏览器。切换到其他背景会替换这项选择，想再用原图时需重新选择。
 - **透明度**越高，背景越明显。**模糊度**越高，正文下方的草叶越柔和。两侧仍能看到细节。每种材质分别记住滑杆位置。
-- **恢复默认**会清除自选图片和材质调整，恢复「跟随文章」和磨砂玻璃。
+- **恢复默认**会清除自选图片和材质调整，恢复「跟随文章」和当前文章的默认材质。
 
 | 材质 | 初始透明度 | 初始模糊度 | 适合 |
 | --- | ---: | ---: | --- |
@@ -202,13 +202,15 @@ titles:
 
 上传一张 WebP 图片到 **[assets](assets/)/background.webp**。文件放在 `assets` 这一层，文件名用小写。提交后，跟随文章的读者在首页和没有匹配标签的页面会看到这张图。移走这个文件并重新发布，就恢复默认草浪。
 
-[动态草地脚本](assets/js/meadow.js) 控制草叶、风和画质。[静态草地图](assets/images/meadow.webp) 用于静止模式和动画回退。只替换静态图不会改变动态草地。材质预设在 [main.js](assets/js/main.js) 的 `presets`，外观在 [style.css](assets/css/style.css) 的 `#meadow`。
+[动态草地脚本](assets/js/meadow.js) 控制草叶、风和画质。[静态草地图](assets/images/meadow.webp) 用于静止模式和动画回退。只替换静态图不会改变动态草地。材质预设在 [wallpaper.js](assets/js/wallpaper.js) 的 `presets`，外观在 [style.css](assets/css/style.css) 的 `#meadow`。
 
 #### 视觉参考
 
-六景在本地使用 WebGL 2 渲染。雨滴的分层、折射和短暂清雾参考了 Martijn Steinrucken（BigWings）的《Heartfelt》（2017，署名标注为 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)）。这里独立实现水路和光照，未嵌入原作程序或配乐。极光和水池光斑参考了 Hankz 的 Shader 教学，雨滴分层也参考了 Hahn 的解析。
+四个主题场景在本地使用 WebGL 2 渲染。雨滴的分层、折射和短暂清雾参考了 Martijn Steinrucken（BigWings）的《Heartfelt》（2017，署名标注为 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)）。这里独立实现水路和光照，未嵌入原作程序或配乐。极光和水池光斑参考了 Hankz 的 Shader 教学，雨滴分层也参考了 Hahn 的解析。
 
-本次设计参考链接为 [Xsd3zf](https://www.shadertoy.com/view/Xsd3zf)、[Mdt3Df](https://www.shadertoy.com/view/Mdt3Df)、[7fffWn](https://www.shadertoy.com/view/7fffWn)、[MdfBRX](https://www.shadertoy.com/view/MdfBRX)、[lsVBWy](https://www.shadertoy.com/view/lsVBWy) 和 [ts33DX](https://www.shadertoy.com/view/ts33DX)。
+冰晶的分枝与层次参考了 Panteleymonov Aleksandr Konstantinovich 的《Miracle Snowflakes》（2015），飘动的景深参考 Philippe Desgranges 的《Sakura Bliss》。
+
+设计参考链接为 [Xsd3zf](https://www.shadertoy.com/view/Xsd3zf)、[Mdt3Df](https://www.shadertoy.com/view/Mdt3Df)、[7fffWn](https://www.shadertoy.com/view/7fffWn)、[MdfBRX](https://www.shadertoy.com/view/MdfBRX)、[lsVBWy](https://www.shadertoy.com/view/lsVBWy) 和 [ts33DX](https://www.shadertoy.com/view/ts33DX)。
 
 ---
 
@@ -230,9 +232,9 @@ titles:
 
 - 打开方式：日志 →《降噪》，或直接访问 `/posts/2026/12/27/noise-cancellation/`。
 - 「目录」展开章节列表，滚动时章节名同步变化。
-- 磁带按钮播放音乐；播放音乐时贺卡里的声音会暂停，贺卡播放时音乐也会暂停。
+- 打开页面尝试以 35% 音量播放《后青春期的诗》。贺卡音乐暂停、卡片合上或离开视口后，仅续播被打断的音乐。
 - 「贺卡」跳到卡片；卡片右上角可放大，按 Esc 退出。
-- 「字号」切换正文大小。
+- 「字号」可拖动或按一级调节，范围 14–30 px，支持恢复默认。
 - 「收起插画」隐藏边栏小人和装饰。
 - 左侧/右侧的插画小人是这篇的独占元素，不跟随全站背景设置隐藏。
 
@@ -241,7 +243,7 @@ titles:
 ## 六、改站点信息和外观
 
 - 站点标题、描述、作者、分页数量、固定链接格式：`_config.yml`。
-- 顶部导航、音乐播放器、背景菜单、搜索按钮、主题按钮：`_includes/header.html`。
+- 顶部导航见 _includes/header.html，播放器和背景面板分别见 _includes/music.html、_includes/wallpaper.html 及 assets/js/ 下的同名脚本。
 - 底部链接：`_includes/footer.html`。
 - 主题色和大部分样式：`assets/css/style.css`。
 - 普通文章交互（搜索、主题、目录、收藏、字号、代码复制）：`assets/js/main.js`、`assets/js/reading.js`。
@@ -264,15 +266,14 @@ titles:
 ├── _includes/               # 页头、页脚、文章卡片
 ├── _data/music.yml          # 音乐显示名
 ├── assets/
+│   ├── gallery/             # 纯照片和视频
 │   ├── music/               # 音乐文件，自动生成播放列表
 │   ├── images/              # 文章图片、草地、河湾镇插画
 │   ├── laughter/            # 《降噪》的样式、交互、边栏插画、贺卡
 │   ├── css/style.css        # 全站样式
 │   └── js/                  # 全站交互
 ├── index.html               # 首页
-├── logs.md / essays.md      # 分类列表
-├── tags.html / archive.html # 标签、归档
-├── about.md                 # 关于
+├── pages/                   # 分类、标签、归档、关于、更新日志、使用说明
 ├── christmas.html           # 圣诞贺卡
 ├── search.json              # 搜索索引
 ├── robots.txt               # 爬虫规则

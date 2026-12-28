@@ -7,13 +7,16 @@ layout: default
     <h1 class="page-title">{{ page.title | escape }}</h1>
     {% if page.description %}<p class="page-desc">{{ page.description | escape }}</p>{% endif %}
   </header>
+  {% if page.category == 'media' %}
+    {% include gallery.html %}
+  {% endif %}
   {% if cat_posts and cat_posts.size > 0 %}
     <div class="post-list">
       {% for post in cat_posts %}
         {% include post-card.html post=post %}
       {% endfor %}
     </div>
-  {% else %}
+  {% elsif page.category != "media" %}
     <p class="empty-state">这个分类下还没有文章。</p>
   {% endif %}
 </div>

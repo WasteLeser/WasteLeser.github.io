@@ -9,6 +9,7 @@ sitemap: false
     "title": {{ post.title | jsonify }},
     "url": {{ post.url | relative_url | jsonify }},
     "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
+    "label": {{ site.data.categories[cat] | default: cat | default: "文章" | jsonify }},
     "category": {{ cat | jsonify }},
     "tags": {{ post.tags | join: ", " | jsonify }},
     "excerpt": {{ search_text | jsonify }}

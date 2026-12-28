@@ -22,7 +22,7 @@ layout: default
           <li data-entry="{{ post.url | escape }}">
             <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m-%d' }}</time>
             <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-            {% if cat == 'logs' %}<span class="archive-cat">日志</span>{% elsif cat == 'essays' %}<span class="archive-cat">随笔</span>{% elsif cat %}<span class="archive-cat">{{ cat | escape }}</span>{% endif %}
+            {% if cat %}<span class="archive-cat">{{ site.data.categories[cat] | default: cat | escape }}</span>{% endif %}
             <a class="continue" href="{{ post.url | relative_url }}#resume" hidden>接着读</a>
             {% include bookmark.html %}
           </li>

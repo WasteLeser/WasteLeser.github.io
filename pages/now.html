@@ -1,0 +1,20 @@
+---
+layout: default
+title: 近况
+permalink: /now/
+---
+{% assign now = site.data.now %}
+<section class="container station">
+  <header class="page-header"><h1 class="page-title">近况</h1>
+    <p class="page-desc">{{ now.date | date: "%Y 年 %m 月 %d 日" }}　·　从最近的文章里摘几件事</p>
+  </header>
+  <dl class="now-list">
+    <dt>在做</dt><dd>{{ now.doing | escape }}</dd>
+    <dt>在听</dt><dd><a href="/records/">{{ now.listening | escape }} ↗</a></dd>
+    <dt>在学</dt><dd><a href="/notes/">{{ now.learning | escape }} ↗</a></dd>
+    <dt>在玩</dt><dd>{{ now.playing | escape }}</dd>
+    <dt>在想</dt><dd>{{ now.thinking | escape }}</dd>
+  </dl>
+  {% if now.photo != '' %}<figure><img src="{{ now.photo | escape }}" alt="{{ now.caption | escape }}"><figcaption>{{ now.caption | escape }}</figcaption></figure>{% endif %}
+  <a class="read-on" href="/map/">到镇上走走 →</a>
+</section>

@@ -2,15 +2,20 @@
 layout: default
 ---
 {% assign lead = site.posts | where: "featured", true | first %}
-{% if lead %}
 {% unless paginator.previous_page %}
+<div class="container" id="returning" hidden>
+  <a><span>上次读到</span><strong></strong><progress max="1" aria-label="阅读进度"></progress><b></b></a>
+  <script type="application/json" id="library">[{% for item in site.posts %}{"url":{{ item.url | jsonify }},"title":{{ item.title | jsonify | replace: '<', '\u003c' }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+</div>
+{% if lead %}
 <section class="river-lead container" aria-label="选读">
   <div class="lead-copy">
-    <p class="lead-kicker">选读<span></span>{{ lead.tags | first | escape }}</p>
+    <p class="lead-kicker">选读<span></span>{{ site.data.categories[lead.categories.first] | default: lead.tags.first | escape }}</p>
     {% assign parts = lead.title | split: '——' %}
     <h1><a href="{{ lead.url | relative_url }}">{{ parts[0] | escape }}{% if parts.size > 1 %}<small>—— {{ parts[1] | escape }}</small>{% endif %}</a></h1>
     <p class="lead-intro">{{ lead.description | escape }}</p>
     <a class="read-on" href="{{ lead.url | relative_url }}">读下去 <span aria-hidden="true">⟶</span></a>
+    <a class="explore" href="/map/">逛逛河湾镇</a>
   </div>
   <div class="river-picture">
     {% include river-art.html %}
@@ -31,8 +36,8 @@ layout: default
     </div>
   </dialog>
 </section>
-{% endunless %}
 {% endif %}
+{% endunless %}
 <section class="section">
   <div class="container">
     <div class="section-head">
@@ -71,3 +76,5 @@ layout: default
     {% endif %}
   </div>
 </section>
+
+{% unless paginator.previous_page %}<div class="container">{% include recent.html %}</div>{% endunless %}

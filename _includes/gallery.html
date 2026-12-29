@@ -22,7 +22,13 @@
   {% endfor %}
 </div>
 {% if count == 0 %}{% unless cat_posts.size > 0 %}
-  <p class="empty-state">相册里还没有照片或短片。</p>
+  <h2 class="section-title">站内插画</h2>
+  <div class="filmstrip drawings">
+    {% for item in site.posts %}{% if item.art %}
+      <figure><a href="{{ item.image }}"><img src="{{ item.image }}" alt="{{ item.title | escape }}" loading="lazy"></a>
+      <figcaption>{{ item.title | escape }}</figcaption></figure>
+    {% endif %}{% endfor %}
+  </div>
 {% endunless %}{% endif %}
 <dialog class="lightbox" aria-label="照片大图">
   <form method="dialog"><button aria-label="关闭大图">关闭 ×</button></form>

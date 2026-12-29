@@ -64,6 +64,7 @@
         <button type="button" data-ahead aria-label="前进 10 秒" title="前进 10 秒"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="translate(24,0) scale(-1,1)" d="M4 9a9 9 0 1 1 0 8M4 4v5h5"/><text x="12.5" y="16.5" text-anchor="middle" fill="currentColor" stroke="none" font-family="Arial" font-size="9" font-weight="600">10</text></svg></button>
         <button type="button" data-mute aria-label="静音" title="静音" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg></button>
       </div>
+      <label class="auto-song"><input type="checkbox" data-allow-play> 允许打开页面时自动播放</label>
       <label class="volume">音量<input type="range" aria-label="音量" data-volume min="0" max="1" step=".01" value="1"><output data-level></output></label>
       <div class="playlist-head">
         <span>播放列表 <i data-track-count></i></span>

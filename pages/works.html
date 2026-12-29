@@ -1,0 +1,15 @@
+---
+layout: default
+title: 作品
+permalink: /works/
+---
+<div class="container">
+  <header class="page-header"><h1 class="page-title">作品</h1></header>
+  <div class="editions">
+    {% for item in site.posts %}{% if item.art and item.art != "paper" %}
+      <a href="{{ item.url }}"><img src="{{ item.image }}" alt="" width="1200" height="630">
+      <p>{{ item.description | escape }}</p><span class="visually-hidden">{{ item.title }}</span></a>
+    {% endif %}{% endfor %}
+  </div>
+  <a class="read-on" href="/archive/">翻阅全部文章 →</a>
+</div>

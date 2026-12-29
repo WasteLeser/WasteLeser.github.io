@@ -5,10 +5,8 @@
   <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
   <div class="entry-name">
     <h2 class="post-card-title"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
-    {% if page.layout != 'home' %}
       {% assign blurb = post.description | default: post.excerpt | strip_html | normalize_whitespace %}
       <p class="post-card-excerpt">{{ blurb | truncate: 95 | escape }}</p>
-    {% endif %}
     <a class="continue" href="{{ post.url | relative_url }}#resume" hidden>接着读</a>
   </div>
   <div class="entry-meta">

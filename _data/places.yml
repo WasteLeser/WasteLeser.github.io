@@ -1,0 +1,6 @@
+- {name: 邮局, note: 时间胶囊, url: /letters/, x: 18, y: 29}
+- {name: 图书馆, note: 小说与长文, url: /works/, x: 49, y: 22}
+- {name: 工作室, note: 编程笔记, url: /notes/, x: 82, y: 35}
+- {name: 河边, note: 随笔, url: /essays/, x: 17, y: 72}
+- {name: 唱片店, note: 音乐与故事, url: /records/, x: 51, y: 83}
+- {name: 照相馆, note: 影像与插画, url: /media/, x: 82, y: 77}

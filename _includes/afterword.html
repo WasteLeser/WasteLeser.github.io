@@ -1,0 +1,16 @@
+<section class="afterword" data-art="{{ page.art | default: 'paper' }}">
+  <img alt="" loading="lazy" src="{% if page.art == 'riverbend' %}/assets/images/riverbend.svg{% else %}/assets/editions/{{ page.art | default: 'paper' }}.svg{% endif %}">
+  <p>{% case page.art %}
+    {% when 'tape' %}后来忙着笑了。
+    {% when 'player' %}你还记得那时的下一首歌吗？
+    {% when 'riverbend' %}来年三月，再回河湾镇。
+    {% else %}写到这里，留给下一次翻阅。
+  {% endcase %}</p>
+  <a href="/notebook/">我的摘录</a>　<a href="/map/">去河湾镇</a>
+  <small>选中正文，可以收藏摘录或生成图片。</small>
+</section>
+<div class="quote-tools" hidden>
+  <button type="button" data-clip>收藏摘录</button>
+  <button type="button" data-card>生成图片</button>
+  <button type="button" data-dismiss aria-label="收起摘录工具">×</button>
+</div>

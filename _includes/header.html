@@ -7,17 +7,9 @@
     </a>
 
     <nav class="site-nav" id="site-nav" data-site-nav aria-label="主导航">
-      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="active" aria-current="page"{% endif %}>首页</a>
-      {% assign active_category = page.categories | first | default: page.category %}
-      {% for pair in site.data.categories %}
-        {% assign path = '/' | append: pair[0] | append: '/' %}
-        <a href="{{ path | relative_url }}"{% if page.url == path or active_category == pair[0] %} class="active" aria-current="page"{% endif %}>{{ pair[1] | escape }}</a>
+      {% for pair in site.data.navigation %}
+        <a href="{{ pair[0] | relative_url }}"{% if page.url == pair[0] %} class="active" aria-current="page"{% endif %}>{{ pair[1] }}</a>
       {% endfor %}
-      <a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' %} class="active" aria-current="page"{% endif %}>标签</a>
-      <a href="{{ '/archive/' | relative_url }}"{% if page.url == '/archive/' %} class="active" aria-current="page"{% endif %}>归档</a>
-      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="active" aria-current="page"{% endif %}>关于</a>
-      <a href="{{ '/updates/' | relative_url }}"{% if page.url == '/updates/' %} class="active" aria-current="page"{% endif %}>更新日志</a>
-      <a href="{{ '/guide/' | relative_url }}"{% if page.url == '/guide/' %} class="active" aria-current="page"{% endif %}>使用说明</a>
     </nav>
 
     <div class="header-actions">

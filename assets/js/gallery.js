@@ -2,9 +2,9 @@
   const box = document.querySelector('.lightbox');
   const image = box.querySelector('img');
   const strip = document.querySelector('.filmstrip');
-  strip.addEventListener('click', event => {
+  strip.parentElement.addEventListener('click', event => {
     const link = event.target.closest('a');
-    if (!link || !box.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!link?.closest('.filmstrip') || !box.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
     image.src = link.href;
     image.alt = link.querySelector('img').alt;

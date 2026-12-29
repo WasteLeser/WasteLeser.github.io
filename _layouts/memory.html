@@ -3,7 +3,7 @@ layout: default
 ---
 <link rel="stylesheet" href="/assets/laughter/reader.css">
 <div id="reading-progress" class="reading-progress"></div>
-<div data-memory="/assets/laughter/">
+<div data-entry="{{ page.url }}" data-memory="/assets/laughter/">
  <aside id="left" class="margin-note left" aria-hidden="true"></aside>
  <aside id="right" class="margin-note right" aria-hidden="true"></aside>
  <header class="memory-cover">
@@ -23,6 +23,7 @@ layout: default
      </svg>
      <span>后青春期的诗<br><b>▷　播放</b></span>
    </button>
+   <div class="book-save"><a class="continue" href="#resume" hidden>接着读</a>{% include bookmark.html %}</div>
  </header>
  <article id="book" class="paper">
    <div class="bookbar">
@@ -43,6 +44,7 @@ layout: default
      <button id="look" type="button">收起插画</button>
    </div>
    <div class="memory-text" id="prose">{{ content }}</div>
+   {% include afterword.html %}
  </article>
 
 </div>

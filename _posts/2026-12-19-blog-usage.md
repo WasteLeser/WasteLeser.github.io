@@ -1,7 +1,9 @@
 ---
+art: paper
+image: /assets/editions/paper.png
 title: "博客使用说明：如何上传日志和随笔"
 date: 2026-12-19 12:00:00 +0800
-categories: [logs]
+categories: [notes]
 tags: [博客, 使用说明]
 description: 介绍这个博客的功能，以及如何通过 GitHub 网页上传一篇日志或随笔。
 ---
@@ -11,7 +13,7 @@ description: 介绍这个博客的功能，以及如何通过 GitHub 网页上�
 ## 这个博客有什么
 
 - 首页最新文章**分页**展示
-- **日志 / 随笔 / 笔记 / 影像**四个分类
+- **小说 / 日志 / 随笔 / 笔记 / 影像**五个分类
 - 按**标签**筛选文章、按**年份归档**
 - 右上角**搜索**（快捷键 `/`）
 - 浅色 / 深色主题切换
@@ -28,7 +30,7 @@ description: 介绍这个博客的功能，以及如何通过 GitHub 网页上�
 ---
 title: 我的日志
 date: 2026-12-20 20:00:00 +0800
-categories: [logs]
+categories: [notes]
 tags: [日常]
 ---
 

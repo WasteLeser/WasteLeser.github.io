@@ -1,0 +1,29 @@
+---
+layout: default
+title: 唱片店
+permalink: /records/
+---
+<section class="container station">
+  <header class="page-header"><h1 class="page-title">唱片店</h1><p class="page-desc">听歌，也读一读歌里的故事。</p></header>
+  <div class="record-stories">
+    {% for item in site.posts %}{% if item.art == 'player' or item.art == 'tape' %}
+    <article>
+      <img src="/assets/editions/{{ item.art }}.svg" width="125" alt="">
+      <h2><a href="{{ item.url }}">{{ item.title | escape }}</a></h2>
+      <p>{{ item.description | escape }}</p>
+      {% if item.music %}<button data-album="{{ item.music | escape }}">播放配乐 · {{ site.data.music.titles.youth }}</button>{% endif %}
+    </article>
+    {% endif %}{% endfor %}
+  </div>
+  <button data-album="">打开随身听</button>　<a href="/map/">回到地图</a>
+</section>
+<script>
+  document.querySelectorAll('[data-album]').forEach(button=>button.onclick=event=>{
+    event.stopPropagation();
+    const player=document.querySelector('.music');
+    player.open=true;
+    const track=[...player.querySelectorAll('[data-track]')].find(t=>t.dataset.file===button.dataset.album);
+    if(track && !track.classList.contains('is-current')) track.click();
+    else if(track && player.querySelector('audio').paused) player.querySelector('[data-play]').click();
+  });
+</script>

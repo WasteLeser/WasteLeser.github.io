@@ -150,7 +150,13 @@
       } catch (e) {}
       audio.pause();
     });
+    const allow = control('allow-play');
+    allow.onchange = () => {
+      try { localStorage.setItem('music:allow',String(allow.checked)); }
+      catch { allow.checked=false; allow.parentElement.append(' 无法保存偏好'); }
+    };
     function restore() {
+      try { allow.checked = localStorage.getItem('music:allow') === 'true'; } catch {}
       let state = {}, savedMode;
       try { state = JSON.parse(sessionStorage.getItem(key)) || {}; } catch {}
       try { savedMode = localStorage.getItem('music:mode'); } catch {}
@@ -169,7 +175,7 @@
       }
       updatePlayer();
       const shouldPlay = autoplay === '' ? state.playing : autoplay === 'true';
-      if (shouldPlay && (!song || requested >= 0)) play();
+      if (allow.checked && shouldPlay && (!song || requested >= 0)) play();
     }
     audio.hidden = true;
     music.querySelector('.deck').hidden = false;

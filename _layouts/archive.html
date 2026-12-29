@@ -6,6 +6,10 @@ layout: default
     <h1 class="page-title">{{ page.title | escape }}</h1>
     {% if page.description %}<p class="page-desc">{{ page.description | escape }}</p>{% endif %}
   </header>
+  <nav class="shelves" aria-label="文章分类">
+    {% for cat in site.data.categories %}<a href="/{{ cat[0] }}/">{{ cat[1] }}</a>{% endfor %}
+    <a href="/tags/">全部标签</a><a href="/notebook/">摘录与备份</a>
+  </nav>
   <div class="archive-tools" hidden>
     <button type="button" aria-pressed="true" data-filter="all">全部</button>
     <button type="button" aria-pressed="false" data-filter="saved">我的收藏</button>

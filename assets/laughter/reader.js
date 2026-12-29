@@ -120,11 +120,7 @@
    }
  });
  function setSize(value,save=true) {
-   // Keep the passage under the reader's eyes in place during reflow.
-   const point=innerHeight*.45;
-   const anchor=save && $('prose').getBoundingClientRect().top<point &&
-     [...$('prose').children].find(el=>el.getBoundingClientRect().bottom>=point);
-   const top=anchor && anchor.getBoundingClientRect().top;
+   const anchor=save && Shelf.capture();
    if(value && value>=14 && value<=30) root.style.setProperty('--size',value+'px');
    else root.style.removeProperty('--size');
    const size=parseInt(getComputedStyle(root).getPropertyValue('--size'),10);
@@ -133,7 +129,7 @@
    $('type').textContent='字号 '+size;
    $('smaller').disabled=size<=14;
    $('larger').disabled=size>=30;
-   if(anchor) window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'});
+   if(anchor) requestAnimationFrame(()=>Shelf.restore(anchor));
    if(save) {
      try {
        if(value) localStorage.setItem('reader:memory-size',size);

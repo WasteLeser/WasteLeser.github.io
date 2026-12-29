@@ -1,0 +1,20 @@
+---
+layout: default
+title: 我的摘录
+permalink: /notebook/
+---
+<section class="container station" id="notebook">
+  <header class="page-header">
+    <h1 class="page-title">我的摘录</h1>
+    <p class="page-desc">选中文章里的句子，就能把它留在这里。摘录只保存在当前浏览器。</p>
+  </header>
+  <div id="clippings"></div>
+  <details class="backup">
+    <summary>备份与迁移</summary>
+    <p>备份包含收藏、阅读进度和摘录。请妥善保管文件。导入会合并摘录和收藏，保留较新的阅读位置。</p>
+    <button id="backup">导出备份</button>
+    <button id="upload">导入备份</button><input id="import-file" hidden type="file" accept=".json">
+  </details>
+  <a class="read-on" href="/archive/">返回归档 →</a>
+  <script type="application/json" id="catalog">[{% for item in site.posts %}{"url":{{ item.url | jsonify }},"title":{{ item.title | jsonify | replace: '<', '\u003c' }},"art":{{ item.art | default: 'paper' | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+</section>

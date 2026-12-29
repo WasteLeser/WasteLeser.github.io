@@ -1,0 +1,21 @@
+---
+layout: default
+title: 河湾镇邮局
+permalink: /letters/
+---
+<section class="container station">
+  <header class="page-header"><h1 class="page-title">河湾镇邮局</h1>
+  <p class="page-desc">有些话，想隔一段时间再读。</p></header>
+  <div id="postbox"></div>
+  <form id="letter-form">
+    <h2>给未来的自己写信</h2>
+    <p>信件只保存在本机浏览器，按本地日期开启。不会上传，也没有加密。清除浏览器数据会丢失信件，请另存重要内容。</p>
+    <label>信封题字<input name="title" maxlength="60" required placeholder="给明年春天的我"></label>
+    <label>开启日期<input name="date" type="date" required></label>
+    <label>信纸<textarea name="body" rows="8" maxlength="12000" required></textarea></label>
+    <button>封好这封信</button>　<a href="/map/">回到地图</a>
+    <p role="status"></p>
+  </form>
+  <noscript>需要开启 JavaScript 才能写信。</noscript>
+</section>
+<script src="/assets/js/letters.js" defer></script>

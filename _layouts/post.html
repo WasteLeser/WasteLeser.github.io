@@ -11,6 +11,7 @@ layout: default
       <div class="river-cover">{% include river-art.html %}</div>
       {% endif %}
       <header class="post-header">
+        {% if page.art and page.cover != 'riverbend' %}<img class="edition-icon" alt="" src="/assets/editions/{{ page.art }}.svg">{% endif %}
         <div class="post-header-meta">
           <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y 年 %m 月 %d 日' }}</time>
           <span class="dot" aria-hidden="true">·</span>
@@ -41,6 +42,7 @@ layout: default
         {{ content }}
       </div>
 
+      {% include afterword.html %}
       <nav class="post-nav" aria-label="文章导航">
         {% if page.previous.url %}
           <a class="post-nav-item prev" href="{{ page.previous.url | relative_url }}">

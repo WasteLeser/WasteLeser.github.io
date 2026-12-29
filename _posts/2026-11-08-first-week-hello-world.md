@@ -1,7 +1,9 @@
 ---
+art: terminal
+image: /assets/editions/terminal.png
 title: "第一周学习记录：Hello World"
 date: 2026-11-08 06:18:00 +0800
-categories: [essays]
+categories: [notes]
 tags: [学习记录, Markdown, Go]
 description: 注册 GitHub、学习 Markdown、搭建 GitHub Pages 博客，以及 Go 切片和字符串的第一次练习。
 ---

@@ -1,0 +1,15 @@
+---
+layout: default
+title: 河湾镇记忆地图
+permalink: /map/
+---
+<section class="container atlas">
+  <header class="section-head"><h1 class="section-title">河湾镇记忆地图</h1><a class="section-more" href="/stories/riverbend/">读镇上的故事 →</a></header>
+  <nav class="town" aria-label="河湾镇六处地点">
+    {% for place in site.data.places %}
+    <a href="{{ place.url }}" style="--x:{{ place.x }}%;--y:{{ place.y }}%">
+      <span>{{ place.name }}</span><small>{{ place.note }}</small>
+    </a>
+    {% endfor %}
+  </nav>
+</section>

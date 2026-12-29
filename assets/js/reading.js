@@ -6,22 +6,12 @@
     notice.textContent = text;
     timer = setTimeout(() => { notice.textContent = ''; }, 2400);
   }
-  const read = key => {
-    try { return localStorage.getItem('reader:' + key); }
-    catch { return null; }
-  };
-  function save(key, value) {
-    try {
-      if (value == null) localStorage.removeItem('reader:' + key);
-      else localStorage.setItem('reader:' + key, value);
-      return true;
-    } catch { return false; }
-  }
+  const {get: read, put: save} = Shelf;
 
   const entries = [...document.querySelectorAll('[data-entry]')];
   const archive = document.querySelector('.archive-tools');
-  const post = document.querySelector('.post[data-entry]');
-  const text = document.querySelector('#post-content');
+  const post = document.querySelector('.post[data-entry], [data-memory][data-entry]');
+  const text = document.querySelector('#post-content, #prose');
   const saved = entry => read('saved:' + entry.dataset.entry) === '1';
   function syncEntries() {
     const filterSaved = archive && archive.querySelector('[data-filter=saved]').getAttribute('aria-pressed') === 'true';
@@ -36,7 +26,7 @@
       button.setAttribute('aria-pressed', checked);
       button.setAttribute('aria-label', label);
       button.title = label + '《' + title + '》';
-      const ratio = Number(read('progress:' + entry.dataset.entry));
+      const {ratio} = Shelf.position(entry.dataset.entry);
       const link = entry.querySelector('.continue');
       link.hidden = !(ratio > 0 && ratio < 1);
       if (!link.hidden) link.textContent = '接着读 · ' + Math.round(ratio * 100) + '%';
@@ -77,43 +67,17 @@
   window.addEventListener('storage', syncEntries);
 
   if (!post || !text) return;
-  const key = 'progress:' + post.dataset.entry;
-  const restore = () => {
-    const ratio = Number(read(key));
-    if (ratio > 0 && ratio < 1) {
-      window.scrollTo({top: ratio * maxScroll(), behavior: 'instant'});
-      post.querySelector('.continue').hidden = true;
-    }
-  };
-  function maxScroll() {
-    return Math.max(0, text.getBoundingClientRect().bottom + window.scrollY - innerHeight + 36);
-  }
-  function remember() {
-    const max = maxScroll();
-    if (max < 200 || window.scrollY < 100) return;
-    const ratio = window.scrollY / max;
-    save(key, ratio < .985 ? ratio.toFixed(4) : null);
-  }
-  window.addEventListener('pagehide', remember);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) remember(); });
-  post.querySelector('.continue').onclick = event => {
-    event.preventDefault();
-    restore();
-  };
-  if (location.hash === '#resume') {
-    window.addEventListener('load', () => {
-      restore();
-      history.replaceState(null, '', location.href.split('#')[0]);
-    }, {once:true});
-  }
-
+  Shelf.follow(post, text);
+  if (!post.matches('.post')) return;
   const size = Number(read('size'));
   if (size >= 15 && size <= 24) text.style.setProperty('--read-size', size + 'px');
   post.querySelector('.reading-tools').hidden = false;
   post.querySelectorAll('[data-size]').forEach(button => {
     button.onclick = () => {
+      const before = Shelf.capture();
       const next = Math.min(24, Math.max(15, parseFloat(getComputedStyle(text).fontSize) + Number(button.dataset.size)));
       text.style.setProperty('--read-size', next + 'px');
+      Shelf.restore(before);
       save('size', next);
       tell('字号 ' + next);
     };

@@ -196,6 +196,7 @@
     };
     wallpaper.querySelector('[data-pick]').onclick = () => input.click();
     wallpaper.querySelector('[data-clear]').onclick = () => {
+      document.dispatchEvent(new Event('seasonreset'));
       material = initial;
       choices = { [initial]: {...defaults} };
       paintColor();

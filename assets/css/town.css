@@ -1,0 +1,20 @@
+.town:before{background-image:var(--map-art,url(/assets/images/town.svg))}
+.season-switch,.town-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;font:14px/1.6 var(--font-sans);color:var(--text-soft)}
+.season-switch select{font:inherit;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px;min-height:42px}
+.wallpaper .season-switch{margin:14px 0}
+.town-caption{margin-top:16px}
+.town-caption span{font:16px/1.6 var(--font-serif)}
+#anniversary{display:grid;grid-template-columns:145px 1fr;gap:10px;margin:0 0 42px;border-block:1px solid var(--border);padding:21px 0;align-items:center}
+#anniversary h2{color:var(--accent-strong);font:700 19px/1.7 var(--font-serif);letter-spacing:.13em}
+#anniversary span,#anniversary time{font:14px/1.6 var(--font-mono);color:var(--text-soft)}
+#anniversary ul{padding:0;list-style:none}
+#anniversary a{display:flex;align-items:baseline;gap:18px;font:18px/1.6 var(--font-serif);padding:8px 0}
+#anniversary a:after{content:"↗";margin-left:auto;color:var(--accent)}
+#anniversary a:hover{color:var(--accent-strong)}
+@media(max-width:600px){
+ #anniversary{grid-template-columns:1fr;margin:0 0 28px}
+ #anniversary div{display:flex;align-items:baseline;justify-content:space-between}
+ #anniversary a{font-size:16px;gap:10px}
+ .town-caption{display:block}
+ .town-caption span{display:none}
+}

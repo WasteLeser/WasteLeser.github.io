@@ -1,5 +1,5 @@
 // Keep the original text nodes intact for selection, links, screen readers and saved excerpts.
-Journal.page(({on, cleanup, observe}) => {
+Journal.page(({on, cleanup, observe, interval}) => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   if (motion.matches || !window.Highlight || !window.CSS?.highlights || !window.Intl?.Segmenter) return;
 
@@ -15,7 +15,7 @@ Journal.page(({on, cleanup, observe}) => {
   CSS.highlights.set('decode-flash',flash);
 
   // Measure native glyphs once. The temporary canvas never intercepts clicks or changes line breaks.
-  function prepare(block, start) {
+  function prepare(block, start, glitch = false) {
     const box = block.getBoundingClientRect();
     if (!box.width || !box.height || box.top >= innerHeight || box.bottom <= 0) return;
     const {clientTop,clientLeft} = block;
@@ -45,6 +45,11 @@ Journal.page(({on, cleanup, observe}) => {
       }
     }
     if (!cells.length) return;
+    if (glitch) {
+      if (cells.length < 6) return;
+      cells.splice(0, Math.floor(Math.random()*(cells.length-2)));
+      cells.length = 3;
+    }
     const layer = document.createElement('canvas');
     layer.setAttribute('aria-hidden','true');
     layer.className = 'decode-ink';
@@ -62,14 +67,14 @@ Journal.page(({on, cleanup, observe}) => {
     block.classList.add('decode-active');
     block.append(layer);
     for (const cell of cells) mask.add(cell.range);
-    const duration = Math.min(1750, Math.max(420,cells.length*28));
+    const duration = glitch ? 140 : Math.min(1750, Math.max(420,cells.length*28));
     active.set(block,{cells,layer,ctx,start,duration,anchor});
   }
 
   function finish(block) {
     const item = active.get(block);
     if (!item) return;
-    observer.unobserve(block);
+
     block.classList.remove('decode-active');
     item.layer.remove();
     if (item.anchor) block.classList.remove('decode-anchor');
@@ -97,7 +102,7 @@ Journal.page(({on, cleanup, observe}) => {
         if (age >= 0) {
           if (!cell.resolved) {
             mask.delete(cell.range);
-            flash.add(cell.range);
+            if (readerEffects.glow) flash.add(cell.range);
             cell.resolved = true;
           }
           if (age >= 175 && !cell.done) {
@@ -109,7 +114,7 @@ Journal.page(({on, cleanup, observe}) => {
         if (now >= cell.next) {
           cell.next = now + 50 + Math.random()*170;
           cell.symbol = symbols[Math.floor(Math.random()*symbols.length)];
-          cell.hot = Math.random() < .09;
+          cell.hot = readerEffects.glow > 0 && Math.random() < .09;
           cell.gray = Math.floor((cell.lightInk ? 144 : 52) + Math.random()*74);
           cell.jitter = Math.random()*1.6-.8;
         }
@@ -123,7 +128,7 @@ Journal.page(({on, cleanup, observe}) => {
           ctx.shadowBlur = cell.lightInk ? 6 : 5;
           ctx.fillText(glyph,x,cell.y,cell.width);
           ctx.shadowColor = '#fff';
-          ctx.shadowBlur = 16;
+          ctx.shadowBlur = readerEffects.glow === 1 ? 5 : 16;
         } else {
           ctx.shadowBlur = 0;
           ctx.shadowColor = 'transparent';
@@ -134,18 +139,24 @@ Journal.page(({on, cleanup, observe}) => {
     frame = active.size ? requestAnimationFrame(draw) : 0;
   }
 
+  const visible = new Set();
+  const visited = new WeakSet();
   const observer = observe(entries => {
     if (stopped || motion.matches) return;
     let delay = 110;
     for (const {target,isIntersecting,intersectionRatio} of entries) {
       if (!isIntersecting || !intersectionRatio) {
+        visible.delete(target);
         finish(target);
         continue;
       }
-      if (active.has(target)) continue;
+      if (target.matches('p')) visible.add(target);
+      if (visited.has(target)) continue;
+      visited.add(target);
+      if (!readerEffects.decode) continue;
       prepare(target,performance.now()+delay);
       if (active.has(target)) delay = Math.min(460,delay+85);
-      else observer.unobserve(target);
+
     }
     if (active.size && !frame && !document.hidden) draw(performance.now());
   }, {threshold:.001});
@@ -164,10 +175,20 @@ Journal.page(({on, cleanup, observe}) => {
   function stop() {
     stopped = true;
     observer.disconnect();
+    visible.clear();
     clear();
     CSS.highlights.delete('decoding');
     CSS.highlights.delete('decode-flash');
   }
+  on(document,'effectschange',clear);
+  interval(()=>{
+    if (stopped || !readerEffects.glitch || active.size || document.hidden ||
+        !getSelection()?.isCollapsed || document.querySelector('dialog[open],details[open],.search-overlay:not([hidden])')) return;
+    const lines = [...visible].filter(p=>!p.matches(':hover,:focus-within') && p.isConnected);
+    if (!lines.length) return;
+    prepare(lines[Math.floor(Math.random()*lines.length)],performance.now()+70,true);
+    if (active.size) draw(performance.now());
+  }, 12000);
   cleanup(stop);
   on(motion,'change',stop);
   let width = innerWidth;

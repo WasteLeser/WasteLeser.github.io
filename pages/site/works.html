@@ -5,6 +5,7 @@ permalink: /works/
 ---
 <div class="container">
   <header class="page-header"><h1 class="page-title">作品</h1></header>
+  <nav class="print-links" aria-label="收藏室"><a href="/media/">记忆暗房 ↗</a></nav>
   <div class="editions">
     {% for item in site.posts %}{% if item.art and item.art != "paper" %}
       <a href="{{ item.url }}"><img src="{{ item.image }}" alt="" width="1200" height="630">

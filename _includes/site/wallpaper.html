@@ -3,10 +3,20 @@
 {% if paper != "" %}{% assign background_path = paper | prepend: "/assets/images/" %}{% endif %}
 {% assign site_back = site.static_files | where: "path", background_path | first %}
 <details class="wallpaper" data-material="{{ page.material | escape }}" data-options="{{ page.material_options | jsonify | escape }}" data-background="{{ page.background | escape }}"{% if site_back %} data-default="{{ site_back.path | relative_url | escape }}"{% endif %}>
-  <summary class="icon-btn" title="更换封面和背景" aria-label="更换封面和背景">
+  <summary class="icon-btn" title="封面、背景与文字动效" aria-label="封面、背景与文字动效">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-4 3 2 5-6 4 5"/></svg>
   </summary>
   <div class="music-panel">
+    <details class="effects">
+      <summary>文字动效</summary>
+      {% if site.data.appearance.intro %}<label>开场动画<input type="checkbox" data-effect="intro"></label>{% endif %}
+      {% if site.data.appearance.decode %}
+      <label>逐段解码<input type="checkbox" data-effect="decode"></label>
+      <label>偶发文字失真<input type="checkbox" data-effect="glitch"></label>
+      {% endif %}
+      <label>白色高光<select data-effect="glow"><option value="0">关闭</option><option value="1">柔和</option><option value="2">明亮</option></select></label>
+      <p role="status">开场设置下次打开生效。偏好仅保存在本机。</p>
+    </details>
     {% if page.url == "/" %}
     <div class="cover-options">
       <strong>首页封面</strong>

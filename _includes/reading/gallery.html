@@ -2,6 +2,8 @@
 {% assign images = ".jpg .jpeg .webp .png .avif .gif" | split: " " %}
 {% assign videos = ".mp4 .webm .mov .m4v" | split: " " %}
 {% assign count = 0 %}
+<section class="darkroom" aria-label="底片接触印相">
+<header><b>RIVERBEND　/　35 MM</b></header>
 <div class="filmstrip">
   {% for file in files %}
     {% assign ext = file.extname | downcase %}
@@ -22,7 +24,17 @@
   {% endfor %}
 </div>
 {% if count == 0 %}{% unless cat_posts.size > 0 %}
-  <h2 class="section-title">站内插画</h2>
+  <h2>卷一　河湾镇的夏天 <small>站内插画</small></h2>
+  <div class="filmstrip">
+    {% assign look = site.data.appearance %}
+    {% assign keys = "cover,postcard,record" | split: "," %}{% for key in keys %}
+      {% assign frame = look[key] %}
+      {% assign title = "随身听" %}
+      {% if key == "cover" %}{% assign title = look.cover_alt %}{% elsif key == "postcard" %}{% assign title = look.postcard_alt %}{% endif %}
+      <figure><a href="/assets/images/{{ frame | escape }}"><img src="/assets/images/{{ frame | escape }}" alt="{{ title | escape }}"></a><figcaption>{{ title | escape }}</figcaption></figure>
+    {% endfor %}
+  </div>
+  <h2>卷二　文章封面</h2>
   <div class="filmstrip drawings">
     {% for item in site.posts %}{% if item.art %}
       <figure><a href="{{ item.image }}"><img src="{{ item.image }}" alt="{{ item.title | escape }}" loading="lazy"></a>
@@ -30,7 +42,9 @@
     {% endif %}{% endfor %}
   </div>
 {% endunless %}{% endif %}
-<dialog class="lightbox" aria-label="照片大图">
+</section>
+<dialog class="lightbox print-view"  aria-label="照片大图">
   <form method="dialog"><button aria-label="关闭大图">关闭 ×</button></form>
-  <img alt="">
+  <div class="bath"><img alt=""><output role="status"></output></div>
+  <div class="film-nav"><button data-step="-1" aria-label="上一张">←</button><span aria-live="polite"></span><button data-step="1" aria-label="下一张">→</button></div>
 </dialog>

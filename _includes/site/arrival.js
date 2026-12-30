@@ -2,7 +2,7 @@
 (() => {
   const dialog = document.querySelector('[data-decode]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!dialog.showModal || motion.matches || location.hash || document.hidden ||
+  if (!readerEffects.intro || !dialog.showModal || motion.matches || location.hash || document.hidden ||
       performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
     dialog.remove();
     return;
@@ -50,7 +50,7 @@
       const glyph = glyphs[i];
       if (now < glyph.next) continue;
       glyph.cell.textContent = pick();
-      glyph.cell.classList.toggle('spark', Math.random() < .09);
+      glyph.cell.classList.toggle('spark', readerEffects.glow > 0 && Math.random() < .09);
       glyph.next = now + 60 + Math.random() * 135;
     }
     if (elapsed >= 2050) {

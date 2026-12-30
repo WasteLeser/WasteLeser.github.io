@@ -9,6 +9,7 @@
 | 发文章 | 从 [模板](_drafts/) 复制，按 `年-月-日-短名.md` [新建文章](https://github.com/WasteLeser/WasteLeser.github.io/new/main/_posts) |
 | 改近况、菜单或地图 | [近况](_data/now.yml)　[导航](_data/navigation.yml)　[地点](_data/places.yml) |
 | 加音乐或影像 | [曲库](assets/music/)　[曲名](_data/music.yml)　[照片和视频](assets/gallery/) |
+| 管理记忆暗房 | [影像目录](assets/gallery/) |
 | 改电台摘录 | [fragments.yml](_data/fragments.yml) |
 
 **改好后提交到 `main`**，等 GitHub Actions 的部署任务成功。网页图片菜单里的“更换封面”和“选择背景图”只改变当前浏览器。

@@ -1,0 +1,67 @@
+/* Contact sheets */
+.print-links,.darkroom header,.film-nav {
+  display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap
+}
+.print-links { justify-content:flex-start; gap:28px; margin:0 0 28px }
+.print-links a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:5px }
+.darkroom { color:#eddfbb; background:#1c1d1a; padding:12px clamp(12px,3vw,30px) 32px; margin-bottom:32px; border-radius:4px; counter-reset:frame }
+.darkroom header { min-height:44px; border-bottom:1px solid #eee3bd40; font:14px/1.4 monospace; letter-spacing:.06em }
+.darkroom h2 { font:normal 20px var(--font-serif); color:inherit; margin:30px 0 14px }
+.darkroom small { font:12px monospace; color:#c9b89a; margin-left:12px }
+.darkroom .filmstrip:not(:empty) {
+  background:#0f100f; padding:26px 12px; margin:22px 0 0;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:18px 12px;
+  background-image:repeating-linear-gradient(90deg,#bdb499 0 9px,transparent 9px 18px);
+  background-size:calc(100% - 24px) 7px; background-position:center 8px; background-repeat:no-repeat;
+  position:relative
+}
+.darkroom .filmstrip:not(:has(figure)) { display:none }
+.darkroom .filmstrip::after { content:""; position:absolute; inset:auto 12px 8px; height:7px; background:inherit; background-position:left center }
+.darkroom figure { min-width:0; counter-increment:frame }
+.darkroom figure a { display:block; overflow:hidden; background:#232720 }
+.darkroom figure img,.darkroom figure video { border-radius:0; aspect-ratio:3/2; filter:saturate(.63) sepia(.18); transition:filter .2s,transform .2s }
+.darkroom figure a:is(:hover,:focus-visible) img { filter:none; transform:scale(1.04) }
+.darkroom figure a:active img { transform:scale(.98) }
+.darkroom .filmstrip figcaption { color:#d1cabb; font:13px/1.5 monospace }
+.darkroom figcaption::before { content:counter(frame,decimal-leading-zero) " ▸ "; color:#ffa764 }
+.print-view { background:#121412; color:#eee6d0; padding:12px; width:min(1000px,96vw); max-height:96dvh }
+.print-view::backdrop { background:#100905e8 }
+.print-view .bath { display:grid; place-items:center; min-height:35dvh; background:#090a09 }
+.print-view .bath img { width:100%; max-width:100%; max-height:68dvh; object-fit:contain }
+.print-view output:empty { display:none }
+.print-view button { margin:0; min-width:48px; min-height:44px; border-radius:2px; background:#292b25; font-size:16px }
+.print-view form { display:flex; justify-content:flex-end; margin-bottom:8px }
+.film-nav { margin-top:10px; flex-wrap:nowrap; font:14px/1.5 monospace }
+.film-nav span { overflow-wrap:anywhere; text-align:center }
+@media(prefers-reduced-motion:no-preference){
+  .print-view .exposed { animation:develop 1.6s ease-out both }
+  @keyframes develop {
+    0% { filter:brightness(.12) sepia(1) saturate(4) blur(7px) }
+    36% { filter:brightness(.72) sepia(.85) saturate(.6) blur(1px) }
+    100% { filter:none }
+  }
+}
+.print-view [hidden] { display:none!important }
+.print-view button,.effects summary,.print-links a { cursor:pointer; transition:background .18s,color .18s,transform .18s }
+.print-view button:hover { background:#fbdf9e; color:#142d31 }
+.print-view button:disabled { cursor:default; opacity:.45 }
+:is(.print-view,.darkroom,.effects,.print-links) :focus-visible { outline:3px solid #c87e34; outline-offset:2px }
+:is(.print-view,.darkroom,.effects,.print-links) :is(a,button,summary):active { transform:translateY(2px) }
+.print-links a:hover { color:#c47838 }
+@media(max-width:640px){
+  .darkroom .filmstrip:not(:empty) { grid-template-columns:1fr 1fr }
+  .darkroom .filmstrip figcaption { font-size:12px }
+  .darkroom .filmstrip:not(.drawings) figure:last-child:nth-child(odd),
+  .darkroom figure:has(video) { grid-column:1/-1 }
+}
+/* Reading preferences */
+.wallpaper .effects { border-bottom:1px solid var(--border); margin-bottom:12px }
+.wallpaper .effects :is(summary,label) { display:flex; align-items:center; justify-content:space-between; min-height:44px; font-size:14px; gap:12px; cursor:pointer }
+.effects summary { font-weight:bold }
+.effects summary::after { content:"＋" }
+.effects[open] summary::after { content:"−" }
+.effects summary:hover,.effects label:hover { background:var(--accent-soft) }
+.effects select { color:inherit; background:var(--bg); min-height:44px; padding-inline:10px }
+html[data-glow="0"] .dispatch p .resolved { animation:none }
+html[data-glow="1"] .dispatch p :is(.spark,.resolved) { animation:none; text-shadow:0 0 5px #fff9 }
+html[data-glow="1"] ::highlight(decode-flash) { color:#fff; text-shadow:0 0 3px #333,0 0 5px #fff9 }

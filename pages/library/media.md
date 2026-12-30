@@ -1,6 +1,6 @@
 ---
 layout: category
-title: 影像
+title: 记忆暗房
 category: media
 permalink: /media/
 ---

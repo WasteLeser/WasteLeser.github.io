@@ -8,7 +8,7 @@ layout: default
   <div class="post-shell">
     <article class="post" data-entry="{{ page.url | escape }}">
       {% if page.cover == 'riverbend' %}
-      <div class="river-cover">{% include river-art.html %}</div>
+      <div class="river-cover">{% include reading/river-art.html %}</div>
       {% endif %}
       <header class="post-header">
         {% if page.art and page.cover != 'riverbend' %}<img class="edition-icon" alt="" src="/assets/editions/{{ page.art }}.svg">{% endif %}
@@ -18,7 +18,7 @@ layout: default
           <span>约 {{ read_minutes }} 分钟阅读</span>
           {% if cat %}
             <span class="dot" aria-hidden="true">·</span>
-            {% include category-link.html id=cat class="badge" %}
+            {% include reading/category-link.html id=cat class="badge" %}
           {% endif %}
         </div>
         <h1 class="post-title">{{ page.title | escape }}</h1>
@@ -33,7 +33,7 @@ layout: default
             <a class="continue" href="#resume" hidden>接着读</a>
             <button type="button" data-size="-1" aria-label="缩小字号">A−</button>
             <button type="button" data-size="1" aria-label="放大字号">A+</button>
-            {% include bookmark.html %}
+            {% include reading/bookmark.html %}
           </div>
         </div>
       </header>
@@ -42,7 +42,7 @@ layout: default
         {{ content }}
       </div>
 
-      {% include afterword.html %}
+      {% include reading/afterword.html %}
       <nav class="post-nav" aria-label="文章导航">
         {% if page.previous.url %}
           <a class="post-nav-item prev" href="{{ page.previous.url | relative_url }}">

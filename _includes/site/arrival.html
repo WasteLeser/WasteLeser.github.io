@@ -1,0 +1,19 @@
+<dialog class="arrival" data-decode aria-label="河湾镇来信，文字正在还原" aria-describedby="arrival-copy">
+  <div class="signal">
+    <header><span>{{ site.author | escape }} / BBS</span><span aria-hidden="true" data-counter></span></header>
+    <div class="transmission" id="arrival-copy">
+      <div class="dispatch">
+        <small>01　河湾镇来信</small>
+        {% for line in site.data.appearance.lines %}<p>{{ line | escape }}</p>{% endfor %}
+      </div>
+      <div class="dispatch">
+        <small>02　{{ site.author | escape }}</small>
+        <p>{% if page.url == '/' %}Letters from Riverbend.{% else %}{{ page.title | default: site.title | escape }}{% endif %}</p>
+      </div>
+    </div>
+    <footer><span aria-hidden="true">WASTELESER.GITHUB.IO</span><button type="button" autofocus>跳过</button></footer>
+  </div>
+</dialog>
+<script>
+{% include site/arrival.js %}
+</script>

@@ -4,6 +4,14 @@ description: "WasteLeser 的日志、小说和编程笔记。"
 author: WasteLeser
 url: "https://wasteleser.github.io"
 baseurl: ""
+# 维护文档只在仓库展示。站内读者说明由 pages/site/guide.md 生成。
+exclude:
+  - README.md
+  - GITHUB_USAGE.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
 lang: zh-CN
 timezone: Asia/Shanghai
 

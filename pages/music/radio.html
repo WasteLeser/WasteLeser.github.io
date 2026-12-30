@@ -10,13 +10,13 @@ permalink: /radio/
   </header>
   <div class="broadcast">
     <div class="frequency">
-      <div class="night-view">{% include bay.html %}</div>
+      <div class="night-view">{% include music/bay.html %}</div>
       <div class="dial"><span data-onair></span><time></time></div>
       <h2>河湾夜话</h2>
       <small>北京时间每晚 23:00 至次日 05:00</small>
     </div>
     <div class="setlist">
-      {% include equalizer.html %}
+      {% include music/equalizer.html %}
       <h3 data-current></h3>
       <div class="play-status"><span role="status"></span><button hidden data-replay>重试</button></div>
       <div class="tuning">
@@ -30,5 +30,5 @@ permalink: /radio/
       <a class="source"></a>
     </div>
   </div>
-  {% include fragments.html %}
+  {% include music/fragments.html %}
 </section>

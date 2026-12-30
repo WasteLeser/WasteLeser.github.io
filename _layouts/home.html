@@ -1,15 +1,16 @@
 ---
 layout: default
 ---
+{% assign look = site.data.appearance %}
 {% assign lead = site.posts | where: "featured", true | first %}
 {% unless paginator.previous_page %}
 <section class="overture" aria-label="河湾镇来信">
-  <img class="summer" fetchpriority="high" width="1672" height="941" src="/assets/images/fields/summer.webp" alt="夏日稻田里，戴耳机的人望向远处驶过的列车">
+  <img class="summer" style="--focal:{{ look.position | escape }};--mobile-focal:{{ look.mobile_position | escape }}" fetchpriority="high" width="1672" height="941" src="/assets/images/{{ look.cover | escape }}" alt="{{ look.cover_alt | escape }}">
   <div class="spread">
     <div class="opening">
       <p>河湾镇来信</p>
       <h1 lang="en">Letters from<br>Riverbend.</h1>
-      <p class="first-line">听见一首歌的结尾，<br>就已经在等下一首的开头了。</p>
+      <p class="first-line">{% for line in look.lines %}{{ line | escape }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>
       <nav aria-label="首页导览">
         <a href="#journal">最近写的 <span aria-hidden="true">↘</span></a>
         <a href="#listening">听一首歌 <span aria-hidden="true">↗</span></a>
@@ -17,7 +18,7 @@ layout: default
     </div>
     {% if lead %}
     <button type="button" class="letter-open" aria-label="打开河湾镇的明信片" aria-haspopup="dialog" hidden>
-      <img src="/assets/images/fields/river.webp" alt="" width="1536" height="1024">
+      <img src="/assets/images/{{ look.postcard | escape }}" alt="" width="1536" height="1024">
       <span>来自河湾镇的明信片 <i aria-hidden="true">↗</i></span>
     </button>
     {% endif %}
@@ -33,14 +34,14 @@ layout: default
   <div>
     <p>选读　{{ lead.date | date: '%Y.%m.%d' }}</p>
     {% assign parts = lead.title | split: '——' %}
-    <h2><a href="{{ lead.url }}">{{ parts[0] | escape }}{% if parts.size > 1 %}<br><img src="/assets/images/fields/summer.webp" alt="" loading="lazy">{{ parts[1] | escape }}{% endif %}</a></h2>
+    <h2><a href="{{ lead.url }}">{{ parts[0] | escape }}{% if parts.size > 1 %}<br><img src="/assets/images/{{ look.cover | escape }}" alt="" loading="lazy">{{ parts[1] | escape }}{% endif %}</a></h2>
     <p class="intro">{{ lead.description | escape }}</p>
     <a href="{{ lead.url }}" class="ink-link">读下去 <span aria-hidden="true">↗</span></a>
   </div>
   <figure>
-    <img loading="lazy" src="/assets/images/fields/river.webp" width="1536" height="1024" alt="河堤上的自行车，远处的桥和傍晚亮起的屋灯">
-    <figcaption>河湾镇，日落以后。</figcaption>
-    {% include recent.html %}
+    <img loading="lazy" src="/assets/images/{{ look.postcard | escape }}" width="1536" height="1024" alt="{{ look.postcard_alt | escape }}">
+    <figcaption>{{ look.caption | escape }}</figcaption>
+    {% include home/recent.html %}
   </figure>
   <dialog class="postcard" aria-label="河湾镇来信">
     <div class="postage">
@@ -78,7 +79,7 @@ layout: default
     {% if posts.size > 0 %}
       <div class="negatives">
         {% for post in posts %}
-          {% include negative.html post=post position=forloop.index %}
+          {% include home/negative.html post=post position=forloop.index %}
         {% endfor %}
       </div>
       {% if paginator and paginator.total_pages > 1 %}
@@ -114,7 +115,7 @@ layout: default
     </div>
     <div class="turntable">
       <div class="track-screen"><span data-spin-status>随身听</span><b data-song-name></b></div>
-      <div class="field-record" aria-hidden="true"></div>
+      <div class="field-record" aria-hidden="true"><img src="/assets/images/{{ look.record | escape }}" alt="" loading="lazy"></div>
       <div class="spin-buttons" hidden>
         <button data-spin="prev">上一首</button><button data-spin="play">播放</button><button data-spin="next">下一首</button>
       </div>

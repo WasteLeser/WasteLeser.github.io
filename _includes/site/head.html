@@ -1,0 +1,27 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css?v=letters2' | relative_url }}">
+  <link rel="stylesheet" href="/assets/css/editions.css?v=letters2">
+  <link rel="stylesheet" href="/assets/css/town.css?v=letters2">
+  <link rel="stylesheet" href="/assets/css/harbor.css?v=letters2">
+  <link rel="stylesheet" href="/assets/css/controls.css?v=letters2">
+  <link rel="stylesheet" href="/assets/css/fields.css?v=letters2">
+  {% if site.data.appearance.intro or site.data.appearance.decode %}<link rel="stylesheet" href="/assets/css/arrival.css?v=glow1">{% endif %}
+  <script defer src="/assets/js/navigation.js?v=letters2"></script>
+  <script defer src="/assets/js/town.js?v=letters2"></script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>

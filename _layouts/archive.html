@@ -28,7 +28,7 @@ layout: default
             <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
             {% if cat %}<span class="archive-cat">{{ site.data.categories[cat] | default: cat | escape }}</span>{% endif %}
             <a class="continue" href="{{ post.url | relative_url }}#resume" hidden>接着读</a>
-            {% include bookmark.html %}
+            {% include reading/bookmark.html %}
           </li>
           {% endfor %}
         </ul>

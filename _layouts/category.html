@@ -8,12 +8,12 @@ layout: default
     {% if page.description %}<p class="page-desc">{{ page.description | escape }}</p>{% endif %}
   </header>
   {% if page.category == 'media' %}
-    {% include gallery.html %}
+    {% include reading/gallery.html %}
   {% endif %}
   {% if cat_posts and cat_posts.size > 0 %}
     <div class="post-list">
       {% for post in cat_posts %}
-        {% include post-card.html post=post %}
+        {% include reading/post-card.html post=post %}
       {% endfor %}
     </div>
   {% elsif page.category != "media" %}

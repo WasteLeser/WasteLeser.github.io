@@ -23,7 +23,7 @@ layout: default
      </svg>
      <span>后青春期的诗<br><b>▷　播放</b></span>
    </button>
-   <div class="book-save"><a class="continue" href="#resume" hidden>接着读</a>{% include bookmark.html %}</div>
+   <div class="book-save"><a class="continue" href="#resume" hidden>接着读</a>{% include reading/bookmark.html %}</div>
  </header>
  <article id="book" class="paper">
    <div class="bookbar">
@@ -44,7 +44,7 @@ layout: default
      <button id="look" type="button">收起插画</button>
    </div>
    <div class="memory-text" id="prose">{{ content }}</div>
-   {% include afterword.html %}
+   {% include reading/afterword.html %}
  </article>
 
 </div>

@@ -1,8 +1,8 @@
 Journal.page(({observe, cleanup}) => {
   const wallpaper = document.querySelector('.wallpaper');
   if (wallpaper) {
-    const input = wallpaper.querySelector('input[type="file"]');
-    const notice = wallpaper.querySelector('[role=status]');
+    const input = wallpaper.querySelector('[data-reading-file]');
+    const notice = wallpaper.querySelector('[data-reading-notice]');
     let currentURL;
     let revision = 0;
     cleanup(()=>{revision++; if(currentURL) URL.revokeObjectURL(currentURL)});
@@ -31,8 +31,9 @@ Journal.page(({observe, cleanup}) => {
     const tags = JSON.parse(wallpaper.querySelector('.scene-grid').dataset.tags || 'null') || [];
     const normalize = tag => String(tag).trim().toLowerCase();
     const articleTags = new Set([].concat(tags).map(normalize));
-    const match = modes.find(b => b.dataset.mode === wallpaper.dataset.background) || modes.find(button => button.dataset.match &&
-      JSON.parse(button.dataset.match).some(tag => articleTags.has(normalize(tag))));
+    const explicit = modes.find(b => b.dataset.mode === wallpaper.dataset.background);
+    const match = explicit || (fallback ? undefined : modes.find(button => button.dataset.match &&
+      JSON.parse(button.dataset.match).some(tag => articleTags.has(normalize(tag)))));
     follow.querySelector('span').textContent = match?.textContent.trim() || (fallback ? '站点图片' : '风吹草浪');
     const presets = {
       paper: { transparency: 5, blur: 0 },
@@ -141,7 +142,7 @@ Journal.page(({observe, cleanup}) => {
       window.setMeadow?.(scene, url || poster, !!poster);
     }
     // Legacy entries are image blobs. Named backgrounds use the same preference slot.
-    function backgroundPreference(value) {
+    function backgroundPreference(value, key = 'site') {
       return new Promise((resolve,reject) => {
         const open = indexedDB.open('blog-background', 1);
         open.onupgradeneeded = () => open.result.createObjectStore('images');
@@ -150,13 +151,79 @@ Journal.page(({observe, cleanup}) => {
           const db = open.result;
           const tx = db.transaction('images', value === undefined ? 'readonly' : 'readwrite');
           const images = tx.objectStore('images');
-          const request = value === undefined ? images.get('site') :
-            value ? images.put(value, 'site') : images.delete('site');
+          const request = value === undefined ? images.get(key) :
+            value ? images.put(value, key) : images.delete(key);
           tx.oncomplete = () => resolve(request.result);
           tx.onabort = () => reject(tx.error);
           db.close();
         };
       });
+    }
+    // A personal cover never changes the shared default or the reading preference.
+    const cover = document.querySelector('.overture .summer');
+    if (cover && wallpaper.querySelector('[data-cover-file]')) {
+      const pick = wallpaper.querySelector('[data-cover-pick]');
+      const reset = wallpaper.querySelector('[data-cover-restore]');
+      const file = wallpaper.querySelector('[data-cover-file]');
+      const status = wallpaper.querySelector('[data-cover-notice]');
+      const original = {src:cover.src, alt:cover.alt};
+      let objectURL, version = 0;
+      cleanup(() => { version++; if (objectURL) URL.revokeObjectURL(objectURL); });
+      function busy(pending) {
+        pick.disabled = pending;
+        reset.disabled = pending || !objectURL;
+        pick.setAttribute('aria-busy', pending);
+      }
+      async function applyCover(blob, save) {
+        const task = ++version;
+        const url = blob ? URL.createObjectURL(blob) : null;
+        busy(true);
+        if (url) {
+          const preview = new Image();
+          preview.src = url;
+          try { await preview.decode(); }
+          catch {
+            URL.revokeObjectURL(url);
+            if (task === version) {
+              status.textContent = '图片无法打开，原封面已保留。请另选图片。';
+              busy(false);
+              if (!save) reset.disabled = false;
+            }
+            return;
+          }
+        }
+        if (task !== version) {
+          if (url) URL.revokeObjectURL(url);
+          return;
+        }
+        if (objectURL) URL.revokeObjectURL(objectURL);
+        objectURL = url;
+        cover.src = url || original.src;
+        cover.alt = url ? '我选择的首页封面' : original.alt;
+        status.textContent = url ? '正在使用本机封面，仅自己可见。' : '已还原博客封面。';
+        try {
+          if (save) await backgroundPreference(blob, 'cover');
+        } catch {
+          status.textContent = '当前浏览器无法保存，刷新后会恢复原设置。';
+        } finally {
+          if (task === version) busy(false);
+        }
+      }
+      backgroundPreference(undefined,'cover').then(blob => {
+        if (!version && blob instanceof Blob) applyCover(blob,false);
+      }).catch(() => { status.textContent = '当前浏览器只支持临时预览。'; });
+      pick.onclick = () => file.click();
+      reset.onclick = () => applyCover(null,true);
+      file.onchange = () => {
+        const selected = file.files[0];
+        file.value = '';
+        if (!selected) return;
+        if (!file.accept.split(',').includes(selected.type)) {
+          status.textContent = '请选 JPG、PNG、WebP 或 AVIF 图片。';
+          return;
+        }
+        applyCover(selected,true);
+      };
     }
     async function showImage(selection, save) {
       const number = ++revision;
@@ -182,7 +249,7 @@ Journal.page(({observe, cleanup}) => {
       if (!save) return;
       try {
         await backgroundPreference(selection);
-        if (revision === number) notice.textContent = selection ? '已固定背景，点「跟随文章」恢复自动选择。' : '已根据文章标签选择背景。';
+        if (revision === number) notice.textContent = selection ? '已固定背景，点「跟随文章」恢复自动选择。' : '已恢复站点的阅读背景。';
       } catch (e) { notice.textContent = '浏览器无法保存设置，本次更改仅在当前页面生效。'; }
     }
     backgroundPreference().catch(() => null).then(value => {

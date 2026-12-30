@@ -1,0 +1,26 @@
+# 公开外观。图片路径从 assets/images/ 开始，文件名区分大小写。
+# 首页大图。横纵位置从左上角起算，50% 50% 表示居中。
+cover: fields/summer.webp
+cover_alt: 夏日稻田里，戴耳机的人望向远处驶过的列车
+position: "66% 25%"
+mobile_position: "66% 50%"
+
+# 明信片与选读配图
+postcard: fields/river.webp
+postcard_alt: 河堤上的自行车，远处的桥和傍晚亮起的屋灯
+caption: 河湾镇，日落以后。
+
+# 唱片中心图
+record: fields/song.webp
+
+# 阅读背景。留空时按文章标签选景，也可填 fields/river.webp
+reading: ""
+
+# 段落进入视野时逐字解码。和开场分别控制。
+decode: true
+
+# 直接打开页面时的黑白开场。
+intro: true
+lines:
+  - 听见一首歌的结尾，
+  - 就已经在等下一首的开头了。

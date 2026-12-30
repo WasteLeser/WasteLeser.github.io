@@ -41,7 +41,16 @@ body:has(.overture) .site-main { padding-bottom:0 }
 .spread { width:var(--spread); margin-inline:auto }
 .overture { position:relative; isolation:isolate; color:var(--field-paper); background:var(--pine) }
 .overture .summer,.overture::before { position:absolute; inset:0; width:100%; height:100%; z-index:-2 }
-.overture .summer { object-fit:cover; object-position:66% 25% }
+.cover-options { border-bottom:1px solid var(--border); margin-bottom:8px }
+.wallpaper .music-panel { max-height:calc(100dvh - var(--head-size) - 22px); overscroll-behavior:contain }
+.wallpaper .wall-heading [data-pick],.wallpaper .wall-heading [data-clear] { border-radius:5px; flex:1; padding-inline:4px }
+.wallpaper .wall-heading:has([data-pick]) { gap:8px; margin-top:5px }
+.wallpaper [data-reading-notice],.wallpaper [data-cover-notice] { margin:6px 0 12px; line-height:1.5 }
+.cover-options .wall-heading { margin-top:8px; gap:8px }
+.wallpaper .cover-options button { flex:1; padding-inline:4px; border-radius:5px }
+.wallpaper [data-cover-pick] { color:var(--surface); background:var(--accent-strong) }
+.wallpaper .cover-options button:not(:disabled):hover { color:var(--accent-strong); background:var(--accent-soft) }
+.overture .summer { object-fit:cover; object-position:var(--focal,66% 25%) }
 html[data-theme=dark] .summer { filter:brightness(.65) saturate(.82) }
 .overture::before { content:''; background:var(--scrim); z-index:-1; pointer-events:none }
 .overture>.spread { min-height:clamp(645px,100svh - var(--head-size),1030px); position:relative; display:flex; flex-direction:column; padding-block:clamp(55px,8vh,108px) 12px }
@@ -116,9 +125,10 @@ body .overture .letter-open {
 .track-screen span { flex-shrink:0 }
 .track-screen b { font-weight:400; text-align:right; overflow-wrap:anywhere }
 .field-record { width:min(68%,308px); margin:30px auto; border-radius:50%; aspect-ratio:1; box-shadow:var(--print); border:4px solid var(--darkroom); display:grid; place-items:center; background:var(--gloss),var(--grooves) }
-.field-record:before { content:''; width:43%; height:43%; border-radius:50%; background:radial-gradient(circle,var(--pine) 6%,var(--silver) 6% 8%,transparent 9%),url(/assets/images/fields/song.webp) center/cover }
+.field-record img { grid-area:1/1; width:43%; aspect-ratio:1; object-fit:cover; border-radius:50% }
+.field-record:after { content:""; grid-area:1/1; width:4%; aspect-ratio:1; border-radius:50%; background:var(--pine); border:2px solid var(--silver) }
 @media(prefers-reduced-motion:no-preference) {
-  .spinning .field-record:before { animation:spin-label 6s linear infinite }
+  .spinning .field-record img { animation:spin-label 6s linear infinite }
   @keyframes spin-label { to { rotate:1turn } }
 }
 .spin-buttons { justify-content:center; gap:8px }
@@ -166,7 +176,7 @@ body .overture .letter-open {
   .opening nav { gap:20px }
   .opening a:first-child { gap:18px; padding-inline:15px }
   .overture::before { background:var(--mobile-scrim) }
-  .overture .summer { object-position:66% 50% }
+  .overture .summer { object-position:var(--mobile-focal,66% 50%) }
   .overture>.spread { min-height:max(650px,100svh - var(--head-size)); padding-block:58px 10px }
   body .overture .letter-open { position:relative; width:min(52%,205px); margin:36px 1% 55px auto; padding:6px 6px 2px; right:auto; bottom:auto }
   .letter-open span { font-size:12px }
@@ -186,7 +196,7 @@ body .overture .letter-open {
   .spin-buttons button { padding-inline:7px }
 }
 
-body:not(:has(#meadow-view[open])) #meadow[data-automatic] { opacity:.13 }
+body:not(:has(#meadow-view[open])) #meadow[data-automatic]:not([data-scene=image]) { opacity:.13 }
 body:has(.overture) .site-main { background:var(--bg) }
 body:has(.overture):not(:has(#meadow-view[open])) #meadow { visibility:hidden }
 .feature-story h2 img { display:inline-block }

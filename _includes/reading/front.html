@@ -1,0 +1,6 @@
+<div class="front-print">
+  <img src="{% include reading/cover.html story=page %}" alt="" width="1200" height="600">
+  <span aria-hidden="true">{{ page.date | date: "%Y　/　%m　/　%d" }}</span>
+</div>
+<button class="sink" type="button">沉浸阅读</button>
+<button class="surface" type="button" hidden>退出沉浸</button>

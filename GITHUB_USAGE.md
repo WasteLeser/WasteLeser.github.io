@@ -2,6 +2,26 @@
 
 [仓库首页](README.md)　[在线博客](https://wasteleser.github.io/)　[读者指南](https://wasteleser.github.io/guide/)
 
+## 上传文章封面
+
+1. 在 [文章目录](_posts/) 找到正文文件，复制文件名，保留开头的日期。
+2. 把横图改成同名图片，只换最后的扩展名。推荐 1600 × 800 像素，主体放在中间，窄屏和折叠卡片会裁切两侧。
+3. [点这里上传到 GitHub](https://github.com/WasteLeser/WasteLeser.github.io/upload/main/assets/covers)，将文件放在 `assets/covers/` 第一层。提交到 `main`，等 [Actions](https://github.com/WasteLeser/WasteLeser.github.io/actions) 成功后刷新作品页。
+
+| 文章 | 可直接使用的封面文件名 |
+| --- | --- |
+| 降噪 | `2026-12-27-noise-cancellation.jpg` |
+| 《天使》的下一首 | `2026-12-27-天使的下一首.webp` |
+| 第八大奇迹——河湾镇纪事 | `2026-12-19-百年孤独.png` |
+| 博客使用说明 | `2026-12-19-blog-usage.jpg` |
+| 第一周学习记录 | `2026-11-08-first-week-hello-world.jpg` |
+
+无需编辑文章。文件名以正文源文件为准，和网页标题、发布日期字段无关。同时上传多个格式时，优先顺序为 `.webp`、`.jpg`、`.jpeg`、`.png`、`.avif`，扩展名用小写。删除同名图可恢复文章头 `still`、内置插画或原有图片。`prints/` 存放默认插画。原有 `image` 仍用于分享卡片。
+
+## 电影字幕与以太
+
+[场景表](_data/ether.yml) 中 `thought` 是独白，`excerpt` 是 [摘录表](_data/fragments.yml) 的序号，从 1 开始。首页只轮播摘录。[以太](pages/library/ether.html) 将独白与原文交替显示。调整摘录顺序后，核对配对和跳转位置。雨声由浏览器合成，音乐沿用站点曲库。
+
 ## 换图片
 
 **只想自己看**，打开博客首页右上角的图片菜单，点“更换封面”。挑选 JPG、PNG、WebP 或 AVIF。点“还原封面”可恢复博客原图。“选择背景图”用于阅读页，和封面分别保存。图片留在当前浏览器。
@@ -23,9 +43,9 @@ mobile_position: "70% 50%"
 
 | 修改项 | 显示位置 |
 | --- | --- |
-| `cover`、`cover_alt` | 首页大图和图片说明。选读小图与《降噪》的文章栏缩略图也沿用大图 |
-| `postcard`、`postcard_alt`、`caption` | 明信片、选读大图及图注，河湾镇小说的缩略图 |
-| `record` | 首页唱片中心和《天使》的下一首的缩略图 |
+| `cover`、`cover_alt` | 首页大图和图片说明。选读小图也沿用大图 |
+| `postcard`、`postcard_alt`、`caption` | 明信片与选读图注 |
+| `record` | 首页唱片中心 |
 | `reading` | 文章及普通页面的默认背景。填 `fields/evening.jpg` 或留空 `""` |
 
 读者手动选的背景优先，其次是文章头的 `background`，然后是 `reading` 或旧的 `assets/background.webp`，最后才按 [标签配置](_data/backgrounds.yml) 选景。没有匹配时用草地。点“跟随文章”会清除读者固定的阅读背景。
@@ -68,7 +88,7 @@ description: "天快黑时，桥上来了一辆慢车。"
 
 | 示例 | 用途 |
 | --- | --- |
-| `still: fields/evening.jpg` | 单独指定这篇文章在首页照片栏的配图 |
+| `still: fields/evening.jpg` | 无同名上传时指定文章配图 |
 | `featured: true` | 设为首页选读。多篇选读取最新一篇 |
 | `background: snow` | 文章背景，可选 `crystal`、`snow`、`pool`、`aurora`、`wind`、`still`、`plain` |
 | `material: glass` | 阅读材质，可选 `paper`、`mica`、`glass`、`wired` |

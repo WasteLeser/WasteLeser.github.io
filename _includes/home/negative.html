@@ -1,14 +1,6 @@
 {% assign entry = include.post %}
-{% case entry.art %}
-  {% when "player" %}{% assign still = site.data.appearance.record %}
-  {% when "tape" %}{% assign still = site.data.appearance.cover %}
-  {% when "riverbend" %}{% assign still = site.data.appearance.postcard %}
-  {% when "terminal" %}{% assign still = "scenes/moon.jpg" %}
-  {% else %}{% assign still = "scenes/pool.webp" %}
-{% endcase %}
-{% assign still = entry.still | default: still %}
 <article data-entry="{{ entry.url | escape }}" class="negative">
-  <img src="/assets/images/{{ still | escape }}" alt="" loading="lazy">
+  <img src="{% include reading/cover.html story=entry %}" alt="" loading="lazy">
   <h2><button type="button" aria-controls="note-{{ include.position }}" aria-expanded="true" disabled>{{ entry.title | escape }}</button></h2>
   <div id="note-{{ include.position }}" class="exposure">
     <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: '%Y.%m.%d' }}</time>

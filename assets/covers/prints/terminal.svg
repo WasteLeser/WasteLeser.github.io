@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop offset="0.0" stop-color="#101b28"/><stop offset="0.3333333333333333" stop-color="#243748"/><stop offset="0.6666666666666666" stop-color="#337071"/><stop offset="1.0" stop-color="#344049"/></linearGradient>
+<radialGradient id="sun"><stop stop-color="#fff5bd"/><stop offset="1" stop-color="#ffce94" stop-opacity="0"/></radialGradient>
+<filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".4" numOctaves="3"/></filter>
+<filter id="b"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h1200v600H0z"/>
+<circle fill="url(#sun)" opacity=".44" cx="960" cy="310" r="300"/>
+<path fill="#24282c" d="M0 471h1200v129H0z"/>
+<g transform="translate(286 43)"><rect fill="#829794" width="542" height="404" rx="36"/><rect x="19" y="17" width="498" height="336" rx="32" fill="#1c2b36"/><rect x="41" y="40" width="454" height="286" rx="35" fill="#143741"/>
+<path stroke="#9be3bf" stroke-width="7" opacity=".8" stroke-dasharray="23 4 16 3 31 8" d="M80 71h70 M104 90h132 M128 109h148 M152 128h229 M80 147h123 M104 166h123 M128 185h87 M152 204h180 M80 223h76 M104 242h227 M128 261h160 M152 280h150"/>
+<rect x="84" y="287" width="12" height="18" fill="#e6ffb7"/><circle cx="470" cy="379" r="7" fill="#c2e36b"/><path fill="#536765" d="M141 404h288v28H141zM-39 461h628l54 61H-93Z"/></g>
+<path stroke="#112328" stroke-width="15" fill="none" d="M1050 510l-41-252-76-102"/><path d="M842 224q-10-119 108-89l64 29z" fill="#152b34"/><path d="M843 223l168-57 138 357H701Z" fill="#ffcd74" opacity=".14"/>
+<path fill="#fff" filter="url(#g)" opacity=".16" d="M0 0h1200v600H0z"/>
+</svg>

@@ -3,11 +3,24 @@
 {% if paper != "" %}{% assign background_path = paper | prepend: "/assets/images/" %}{% endif %}
 {% assign site_back = site.static_files | where: "path", background_path | first %}
 <details class="wallpaper" data-material="{{ page.material | escape }}" data-options="{{ page.material_options | jsonify | escape }}" data-background="{{ page.background | escape }}"{% if site_back %} data-default="{{ site_back.path | relative_url | escape }}"{% endif %}>
-  <summary class="icon-btn" title="封面、背景与文字动效" aria-label="封面、背景与文字动效">
+  <summary class="icon-btn" title="封面、天气与动效" aria-label="封面、天气与动效">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-4 3 2 5-6 4 5"/></svg>
   </summary>
   <div class="music-panel">
-    <details class="effects">
+    <details class="effects theatre">
+      <summary>电影与天气</summary>
+      <label>电影字幕<input type="checkbox" data-effect="cinema"></label>
+      <label>胶片换页<input type="checkbox" data-effect="film"></label>
+      <label>雨天模式<input type="checkbox" data-effect="rain"></label>
+      <button type="button" data-rain-sound>开启雨声</button>
+      <label>光线<select data-effect="hour">
+        <option value="auto">跟随时间</option><option value="day">白昼</option>
+        <option value="sunset">黄昏</option><option value="blue">蓝调</option><option value="night">深夜</option>
+      </select></label>
+      <button type="button" class="sun-sync">按当地日落校准</button>
+      <p role="status">默认按设备时间。校准只在当前标签页生效。</p>
+    </details>
+    <details class="effects type-effects">
       <summary>封面与文字动效</summary>
       <label>动态封面<input type="checkbox" data-effect="cover"></label>
       {% if site.data.appearance.intro %}<label>开场动画<input type="checkbox" data-effect="intro"></label>{% endif %}

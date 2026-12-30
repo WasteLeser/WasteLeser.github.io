@@ -1,0 +1,114 @@
+/* Photography */
+.front-print { position:relative; margin:0 auto 16px; width:100%; max-width:900px; isolation:isolate }
+.front-print img,.editions img { width:100%; aspect-ratio:2/1; object-fit:cover; height:auto; display:block; border-radius:2px }
+.front-print span { position:absolute; bottom:15px; left:20px; font:12px monospace; color:#fff; text-shadow:0 1px 4px #000 }
+.editions h2 { font:normal clamp(20px,2vw,27px)/1.5 var(--font-serif); margin-top:14px }
+.editions a p { margin-top:6px }
+.editions img { transition:filter .2s,transform .2s }
+.editions a:is(:focus-visible,:hover) img { transform:translateY(-3px);filter:brightness(1.1) }
+.editions a:active img { transform:scale(.99) }
+[data-memory]>.front-print { width:min(92%,820px); margin:36px auto 0 }
+[data-memory]>.sink { margin:14px auto 0 }
+[data-memory]>.memory-cover { padding-top:24px }
+
+/* A reader can bring the exit back by tapping, moving the pointer or tabbing. */
+.sink,.surface { border:1px solid var(--border); border-radius:3px; padding:0 18px; min-height:44px;
+  font:15px var(--font-serif); color:var(--text); background:var(--bg); display:block; cursor:pointer;
+  transition:opacity .2s,background .2s,transform .2s }
+.sink { margin:0 0 20px }
+.sink:hover,.surface:hover { background:var(--accent-soft) }
+.surface[hidden] { display:none }
+.surface { position:fixed; right:16px; top:max(16px,env(safe-area-inset-top)); z-index:200; box-shadow:0 3px 20px #14191625 }
+.surface.sleep:not(:focus-visible,:hover) { opacity:0; pointer-events:none }
+body.immersed :is(.site-header,.site-footer,.post-header,.front-print,.sink,.toc-sidebar,.bookbar,.memory-cover,.margin-note,.reading-progress,.afterword,.post-nav,.post-footer-links,.quote-tools,.back-to-top,.skip-link,.copy-code),
+body:has(.ether) :is(.site-header,.site-footer,.back-to-top,.skip-link) { display:none!important }
+body.immersed .post-shell { display:block; max-width:740px; margin-inline:auto }
+body.immersed :is(#post-content,#prose) { padding-block:10svh 28svh; outline:0; scroll-margin-top:0 }
+body.immersed .site-main,body:has(.ether) .site-main { padding:0!important; margin:0!important }
+body.immersed { --head-size:0px }
+
+.last-light { position:absolute; inset:0; z-index:-1; pointer-events:none }
+#meadow .last-light { z-index:2 }
+.ether .ether-words { text-shadow:0 1px 5px #09160f,0 0 16px #09160fa8 }
+.ether .ether-words h1 { text-shadow:0 2px 6px #051b14e0,0 0 18px #09160fd9 }
+.ether .ether-words .recollection:hover { background:none; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:8px }
+/* Light is laid beneath type, never over an interactive surface. */
+html { --tint:linear-gradient(transparent,transparent) }
+html[data-light=sunset] { --tint:linear-gradient(160deg,#9c515c66,#ffa96170 39%,#ba4c2f56 70%,#231c334d) }
+html[data-light=blue] { --tint:linear-gradient(#142858bd,#5766a999 35%,#de998448 43%,#0b255d9c 72%,#152447aa) }
+html[data-light=night] { --tint:linear-gradient(#081837e0,#192748c4 38%,#44528498 43%,#06172dba 63%,#040d24e6) }
+.overture::after,#meadow::after { content:""; position:absolute; inset:0; pointer-events:none; background:var(--tint); z-index:-1 }
+#meadow::after { z-index:2; opacity:.55 }
+.overture>.spread { z-index:1 }
+.window-rain { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; background:linear-gradient(#415b7250,#1a3b4955) }
+#meadow .window-rain { z-index:3 }
+.overture { overflow:clip }
+.overture .summer { transition:filter .8s }
+html.rainy .overture .summer { filter:saturate(.68) blur(2px) brightness(.85); transform:scale(1.012) }
+.theatre button { width:100%; min-height:44px; margin-block:4px }
+.theatre button[aria-pressed=true] { color:var(--bg); background:var(--accent-strong) }
+.theatre button:disabled { opacity:.65 }
+.theatre button:disabled::after { content:' …' }
+.film-change { position:fixed; inset:0; z-index:9999; pointer-events:none;
+  background:linear-gradient(100deg,#ff782c63,transparent 65%),radial-gradient(ellipse at 5% 35%,#ffe9be,#ff982777 25%,transparent 62%);
+  animation:exposure .49s ease-out forwards }
+@keyframes exposure { from { opacity:.12; translate:-20% } 32% { opacity:.85 } to { opacity:0;translate:18% } }
+
+/* Captions share the negative space below the title. */
+.overture .cinema-line { position:relative; margin:auto auto 8px; width:min(780px,92%); display:flex; justify-content:center; align-items:center; gap:4px; padding:0 6px; color:#fffcf1; text-shadow:0 1px 4px #000,0 0 12px #0d170e }
+.cinema-line:not([hidden])+.credits { margin-top:0 }
+.cinema-line[hidden] { display:none }
+.cinema-line a { display:grid; align-items:center; min-height:44px; font:clamp(16px,1.45vw,22px)/1.8 var(--font-serif); text-wrap:balance; text-align:center; color:inherit }
+.cinema-line a:hover,.origin:hover,.recollection:hover { text-decoration:underline; text-underline-offset:6px }
+.cinema-line button,.ether button,.ether a { transition:color .2s,background .2s,transform .2s,opacity .2s; color:inherit; font:inherit; min-width:44px; min-height:44px; background:none; cursor:pointer; border:0; display:inline-flex; align-items:center; justify-content:center; text-decoration:none }
+.cinema-line button { background:#162f2d62; border-radius:50%; font:14px monospace; text-shadow:0 1px 3px black }
+.ether :is(a,button):hover,.cinema-line button:hover { background:#f5f6da21 }
+.ether :is(a,button):active,.cinema-line button:active,.sink:active,.surface:active { transform:scale(.96) }
+.ether :is(a,button):focus-visible,.cinema-line :focus-visible,.sink:focus-visible,.surface:focus-visible { outline:2px solid currentColor; outline-offset:4px }
+.ether button:disabled { opacity:.5; cursor:default }
+
+/* Ether */
+body:has(.ether) { background:#122126 }
+.ether {
+  --scrim:linear-gradient(180deg,#090f1d8a,transparent 35%,#00100e70 55%,#071513c9);
+  --mobile-scrim:var(--scrim);
+  display:grid; grid-template-rows:auto 1fr auto; min-height:100svh; min-height:100dvh;
+  color:#fffef3; font:15px/1.7 var(--font-serif); letter-spacing:.05em; padding:clamp(16px,4vw,60px) clamp(18px,6vw,110px);
+  text-shadow:0 1px 10px #07120e
+}
+.ether .summer { filter:saturate(.78) }
+.ether-top,.ether-bar,.ether-words,.ether-status { position:relative; z-index:1 }
+.ether-top,.ether-bar { display:grid; align-items:center; grid-template-columns:1fr auto 1fr }
+.ether-top>:first-child,.ether-bar>:first-child { justify-self:start }
+.ether-top>:last-child,.ether-bar>:last-child { justify-self:end }
+.ether-top span { font:14px monospace; letter-spacing:.26em }
+.ether button,.ether-top a { padding:0 10px; text-shadow:inherit; border-radius:2px }
+.ether-bar { padding-top:13px; border-top:1px solid #ffffff70 }
+.ether-bar>div { display:flex; gap:8px }
+.ether-bar>div button { font-size:18px }
+.ether-bar>div [data-hold] { font-size:14px }
+.ether-words { margin:auto; padding:20vh 0 6vh; text-align:center; max-width:840px }
+.ether-words small { letter-spacing:.17em; font:13px monospace }
+.ether-words h1 { font:400 clamp(25px,2.55vw,42px)/1.85 var(--font-serif); letter-spacing:.06em; text-shadow:0 0 15px #142116cf,0 2px 6px #192311; margin:16px 0 20px; text-wrap:balance }
+.ether-words .recollection { display:block; min-height:1.85em; white-space:pre-line; text-wrap:balance }
+.ether-words .origin { font-size:15px; padding:0 14px; border-bottom:1px solid #fffff699; text-underline-offset:5px }
+.ether-status { position:absolute; text-align:center; left:0; right:0; bottom:4px; font-size:12px; pointer-events:none }
+@media(max-width:760px){
+ .ether { padding:20px 13px max(32px,env(safe-area-inset-bottom)); font-size:13px }
+ .ether .ether-top span { font-size:11px; letter-spacing:.1em }
+ .ether-words { padding:12vh 10px 4vh }
+ .ether-words h1 { font-size:clamp(21px,5vw,29px) }
+ .ether :is(button,.ether-top a) { padding-inline:4px }
+ .ether-bar>div { gap:0 }
+ .ether-bar>div button { font-size:16px }
+ .ether-words .origin { font-size:13px }
+ .ether-words small { font-size:11px }
+ .overture .cinema-line { width:100%; margin-bottom:6px; padding:0 }
+ .cinema-line a { font-size:15px; line-height:1.65 }
+ .cinema-line button { flex-shrink:0 }
+ .overture:has(.cinema-line:not([hidden])) .letter-open { margin-bottom:18px }
+}
+@media(prefers-reduced-motion:reduce){
+ .film-change { display:none }
+ .overture .summer { transition:none }
+}

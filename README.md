@@ -4,6 +4,8 @@
 
 | 想做什么 | 从哪里开始 |
 | --- | --- |
+| 上传文章封面 | [上传同名图片](https://github.com/WasteLeser/WasteLeser.github.io/upload/main/assets/covers) · [命名示例](GITHUB_USAGE.md#上传文章封面) |
+| 改首页字幕和以太独白 | [场景顺序与独白](_data/ether.yml) · [原文摘录](_data/fragments.yml) |
 | 换首页封面、明信片、唱片图或阅读背景 | [上传图片](https://github.com/WasteLeser/WasteLeser.github.io/upload/main/assets/images/fields)，再改 [appearance.yml](_data/appearance.yml) |
 | 改开场文字，或关闭解码动画 | [appearance.yml](_data/appearance.yml) 的 `lines`、`intro`（开场）与 `decode`（逐段解码） |
 | 发文章 | 从 [模板](_drafts/) 复制，按 `年-月-日-短名.md` [新建文章](https://github.com/WasteLeser/WasteLeser.github.io/new/main/_posts) |

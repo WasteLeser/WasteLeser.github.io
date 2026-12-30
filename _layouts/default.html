@@ -3,12 +3,13 @@
 {% include site/head.html %}
 <body>
   <script>
-    const readerEffects = {cover:true,intro:true,decode:true,glitch:true,glow:2};
+    const readerEffects = {cinema:true,film:true,rain:false,hour:"auto",cover:true,intro:true,decode:true,glitch:true,glow:2};
     try {
       const saved = JSON.parse(localStorage.getItem('reader:effects'));
-      for (const key of ['cover','intro','decode','glitch']) {
+      for (const key of ['cinema','film','rain','cover','intro','decode','glitch']) {
         if (typeof saved?.[key] === 'boolean') readerEffects[key] = saved[key];
       }
+      if (['auto','day','sunset','blue','night'].includes(saved?.hour)) readerEffects.hour=saved.hour;
       if ([0,1,2].includes(saved?.glow)) readerEffects.glow = saved.glow;
     } catch {}
     document.documentElement.dataset.glow = readerEffects.glow;
@@ -61,9 +62,10 @@
   <script src="/assets/js/gallery.js?v=print1" defer></script>
   <script src="/assets/js/letters.js?v=letters2" defer></script>
   <script src="/assets/js/stereo.js?v=letters2" defer></script>
-  <script src="/assets/js/printroom.js?v=wind1" defer></script>
+  <script src="/assets/js/printroom.js?v=ether" defer></script>
+  <script src="/assets/js/ether.js" defer></script>
   <script src="/assets/js/breeze.js" defer></script>
   <script src="/assets/js/fields.js?v=letters2" defer></script>
-  {% if site.data.appearance.decode %}<script src="/assets/js/decode.js?v=wind1" defer></script>{% endif %}
+  {% if site.data.appearance.decode %}<script src="/assets/js/decode.js?v=ether" defer></script>{% endif %}
 </body>
 </html>

@@ -140,6 +140,13 @@ Journal.page(({on, cleanup, observe, interval}) => {
     frame = active.size ? requestAnimationFrame(draw) : 0;
   }
 
+  on(main,'revealphrase',event=>{
+    const block=event.target.closest('h1');
+    if(!block || stopped || motion.matches || !readerEffects.decode)return;
+    finish(block);
+    prepare(block,performance.now()+100);
+    if (active.size && !frame) draw(performance.now());
+  });
   const visible = new Set();
   const visited = new WeakSet();
   const observer = observe(entries => {
@@ -154,7 +161,7 @@ Journal.page(({on, cleanup, observe, interval}) => {
       if (target.matches('p')) visible.add(target);
       if (visited.has(target)) continue;
       visited.add(target);
-      if (!readerEffects.decode) continue;
+      if (!readerEffects.decode || document.body.classList.contains("immersed")) continue;
       prepare(target,performance.now()+delay);
       if (active.has(target)) delay = Math.min(460,delay+85);
 
@@ -189,13 +196,14 @@ Journal.page(({on, cleanup, observe, interval}) => {
     }
   });
   interval(()=>{
-    if (stopped || !readerEffects.glitch || active.size || document.hidden ||
+    if (document.body.classList.contains("immersed") || stopped || !readerEffects.glitch || active.size || document.hidden ||
         !getSelection()?.isCollapsed || document.querySelector('dialog[open],details[open],.search-overlay:not([hidden])')) return;
     const lines = [...visible].filter(p=>!p.matches(':hover,:focus-within') && p.isConnected);
     if (!lines.length) return;
     prepare(lines[Math.floor(Math.random()*lines.length)],performance.now()+70,true);
     if (active.size) draw(performance.now());
   }, 12000);
+  on(document,'immersestart',clear);
   cleanup(stop);
   on(motion,'change',stop);
   let width = innerWidth;

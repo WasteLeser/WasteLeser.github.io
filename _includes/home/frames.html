@@ -1,0 +1,4 @@
+<script type="application/json" class="reel-data">[
+{% for beat in site.data.ether %}{% assign idx = beat.excerpt | minus: 1 %}{% assign line = site.data.fragments[idx] %}{% assign source = site.posts | where: "art", line[0] | first %}
+{"thought":{{ beat.thought | jsonify | replace: '<', '\u003c' }},"text":{{ line[2] | jsonify | replace: '<', '\u003c' }},"title":{{ source.title | jsonify | replace: '<', '\u003c' }},"url":{{ source.url | jsonify }},"anchor":{{ line[1] | jsonify }}}{% unless forloop.last %},{% endunless %}
+{% endfor %}]</script>

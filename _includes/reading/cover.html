@@ -1,0 +1,18 @@
+{%- assign story = include.story -%}
+{%- assign basename = story.path | split: "/" | last -%}
+{%- assign suffix = basename | split: "." | last | prepend: "." -%}
+{%- assign stem = basename | remove: suffix -%}
+{%- assign uploads = site.static_files | where: "basename", stem -%}
+{%- assign photo = nil -%}
+{%- assign formats = ".webp .jpg .jpeg .png .avif" | split: " " -%}
+{%- for extension in formats -%}
+  {%- assign candidate = stem | prepend: "/assets/covers/" | append: extension -%}
+  {%- assign photo = uploads | where: "path", candidate | first -%}
+  {%- if photo -%}{% break %}{%- endif -%}
+{%- endfor -%}
+{%- if photo -%}{{ photo.path | relative_url | escape }}
+{%- elsif story.still -%}/assets/images/{{ story.still | escape }}
+{%- elsif story.art and site.data.sleeves[story.art] -%}/assets/covers/prints/{{ story.art }}.svg
+{%- elsif story.image -%}{{ story.image | escape }}
+{%- else -%}/assets/images/{{ site.data.appearance.postcard | escape }}
+{%- endif -%}

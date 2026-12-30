@@ -37,7 +37,7 @@
   <h2>卷二　文章封面</h2>
   <div class="filmstrip drawings">
     {% for item in site.posts %}{% if item.art %}
-      <figure><a href="{{ item.image }}"><img src="{{ item.image }}" alt="{{ item.title | escape }}" loading="lazy"></a>
+      <figure><a href="{% include reading/cover.html story=item %}"><img src="{% include reading/cover.html story=item %}" alt="{{ item.title | escape }}" loading="lazy"></a>
       <figcaption>{{ item.title | escape }}</figcaption></figure>
     {% endif %}{% endfor %}
   </div>

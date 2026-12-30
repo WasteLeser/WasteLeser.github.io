@@ -90,6 +90,15 @@ const Journal = (() => {
       document.body.classList.remove('deep-read');
       document.querySelector('.wallpaper').replaceWith(wallpaper);
       document.getElementById('main-content').replaceWith(main);
+      if (readerEffects.film && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const flare = document.createElement('div');
+        flare.className = 'film-change';
+        flare.setAttribute('aria-hidden','true');
+        document.body.append(flare);
+        scope.cleanup(()=>flare.remove());
+        flare.addEventListener('animationend',()=>flare.remove(),{once:true});
+        setTimeout(()=>flare.remove(),720);
+      }
       main.tabIndex = -1;
       main.focus({preventScroll:true});
       scrollTo({top:0,behavior:'instant'});

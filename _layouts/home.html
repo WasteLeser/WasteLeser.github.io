@@ -22,7 +22,11 @@ layout: default
       <span>来自河湾镇的明信片 <i aria-hidden="true">↗</i></span>
     </button>
     {% endif %}
-    <div class="credits"><span>{{ site.author }} 的个人日志</span><a href="/map/">去河湾镇 <span aria-hidden="true">↗</span></a></div>
+    {% include home/frames.html %}
+    <div class="cinema-line" data-no-decode hidden>
+      <a href="/archive/"></a><button type="button" data-hold aria-label="暂停字幕">Ⅱ</button>
+    </div>
+    <div class="credits"><a href="/ether/">以太　Ether ↗</a><a href="/map/">去河湾镇 <span aria-hidden="true">↗</span></a></div>
   </div>
 </section>
 <div class="container" id="returning" hidden>
@@ -39,7 +43,7 @@ layout: default
     <a href="{{ lead.url }}" class="ink-link">读下去 <span aria-hidden="true">↗</span></a>
   </div>
   <figure>
-    <img loading="lazy" src="/assets/images/{{ look.postcard | escape }}" width="1536" height="1024" alt="{{ look.postcard_alt | escape }}">
+    <img loading="lazy" src="{% include reading/cover.html story=lead %}" width="1536" height="1024" alt="{{ lead.title | escape }}">
     <figcaption>{{ look.caption | escape }}</figcaption>
     {% include home/recent.html %}
   </figure>

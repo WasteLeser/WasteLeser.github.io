@@ -1,0 +1,34 @@
+---
+layout: default
+title: 深夜电台
+permalink: /radio/
+---
+<section class="harbor panorama stereo late" id="midnight">
+  <header class="quay">
+    <h1>深夜电台</h1>
+    <a href="/player/">随身听</a><a href="/records/">唱片店</a><a href="/map/">回到镇上</a>
+  </header>
+  <div class="broadcast">
+    <div class="frequency">
+      <div class="night-view">{% include bay.html %}</div>
+      <div class="dial"><span data-onair></span><time></time></div>
+      <h2>河湾夜话</h2>
+      <small>北京时间每晚 23:00 至次日 05:00</small>
+    </div>
+    <div class="setlist">
+      {% include equalizer.html %}
+      <h3 data-current></h3>
+      <div class="play-status"><span role="status"></span><button hidden data-replay>重试</button></div>
+      <div class="tuning">
+        <button data-command="prev" aria-label="上一首">❙◀</button>
+        <button data-command="play">收听</button>
+        <button data-command="next" aria-label="下一首">▶❙</button>
+        <label><select aria-label="定时停止" data-timer><option value="0">定时关闭</option><option value="15">15 分钟</option><option value="30">30 分钟</option><option value="60">60 分钟</option></select></label>
+      </div>
+      <output aria-live="polite"></output>
+      <blockquote></blockquote>
+      <a class="source"></a>
+    </div>
+  </div>
+  {% include fragments.html %}
+</section>

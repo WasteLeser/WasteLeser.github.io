@@ -7,9 +7,9 @@
     <div class="fireflies"></div>
   </div>
   <dialog id="meadow-view" aria-label="背景全景"><form method="dialog"><button>返回阅读</button></form></dialog>
-  <script src="{{ '/assets/js/scenes.js' | relative_url }}" defer></script>
-  <script src="{{ '/assets/js/wired.js' | relative_url }}" defer></script>
-  <script src="{{ '/assets/js/meadow.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/scenes.js?v=rb93a' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/wired.js?v=rb93a' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/meadow.js?v=rb93a' | relative_url }}" defer></script>
   <a class="skip-link" href="#main-content">跳到正文</a>
   {% include header.html %}
   <main id="main-content" class="site-main">
@@ -26,7 +26,7 @@
           <circle cx="11" cy="11" r="7"></circle>
           <path d="m20 20-3.5-3.5"></path>
         </svg>
-        <input type="search" id="search-input" class="search-input" placeholder="搜索标题、标签或正文…" autocomplete="off" spellcheck="false">
+        <input type="search" id="search-input" aria-label="搜索文章" class="search-input" placeholder="搜索标题、标签或正文…" autocomplete="off" spellcheck="false">
         <button type="button" aria-label="关闭搜索" class="search-kbd">Esc</button>
       </div>
       <div class="search-results" id="search-results" aria-live="polite"></div>
@@ -39,13 +39,15 @@
     </svg>
   </button>
 
-  <script src="{{ '/assets/js/music.js' | relative_url }}" defer></script>
-  <script src="{{ '/assets/js/wallpaper.js' | relative_url }}" defer></script>
-  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
-  <script src="/assets/js/shelf.js" defer></script>
-  <script src="{{ '/assets/js/reading.js' | relative_url }}" defer></script>
-  {% if page.layout == 'post' or page.layout == 'memory' or page.url == '/notebook/' %}
-  <script src="/assets/js/notebook.js" defer></script>
-  {% endif %}
+  <script src="{{ '/assets/js/music.js?v=rb93a' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/wallpaper.js?v=rb93a' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/main.js?v=rb93a' | relative_url }}" defer></script>
+  <script src="/assets/js/shelf.js?v=rb93a" defer></script>
+  <script src="{{ '/assets/js/reading.js?v=rb93a' | relative_url }}" defer></script>
+  <script src="/assets/js/notebook.js?v=rb93a" defer></script>
+  <script src="/assets/laughter/reader.js?v=rb93a" defer></script>
+  <script src="/assets/js/gallery.js?v=rb93a" defer></script>
+  <script src="/assets/js/letters.js?v=rb93a" defer></script>
+  <script src="/assets/js/stereo.js?v=rb93a" defer></script>
 </body>
 </html>

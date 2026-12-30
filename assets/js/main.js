@@ -10,6 +10,14 @@
     navToggle.addEventListener('click', function () {
       var open = siteNav.classList.toggle('open');
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(open) siteNav.querySelector('a')?.focus();
+    });
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape' && siteNav.classList.contains('open')){
+        siteNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.focus();
+      }
     });
     document.addEventListener('click', function (event) {
       if (!siteNav.classList.contains('open')) return;
@@ -81,17 +89,6 @@
   }
   syncThemeButton();
 
-  document.querySelectorAll('.header-actions details').forEach(function (panel) {
-    document.addEventListener('click', function (e) {
-      if (!panel.contains(e.target)) panel.open = false;
-    });
-    document.addEventListener('keydown', function (e) {
-      if (!panel.open) return;
-      if (e.key === 'Escape') panel.querySelector('summary').focus();
-      if (e.key === 'Escape' || e.key === '/') panel.open = false;
-    });
-  });
-
   /* ---------------- 搜索 ---------------- */
   var overlay = document.getElementById('search-overlay');
   var searchInput = document.getElementById('search-input');
@@ -111,6 +108,8 @@
     if (searchIndex) return Promise.resolve(searchIndex);
     if (!searchLoading) {
       var url = (overlay && overlay.dataset.searchUrl) || '/search.json';
+      searchResults.textContent='正在载入文章…';
+      searchResults.setAttribute('aria-busy','true');
       searchLoading = fetch(url)
         .then(function (response) {
           if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -122,8 +121,9 @@
         })
         .catch(function (error) {
           searchLoading = null;
+          searchResults.textContent='搜索数据没有载入。重新输入即可重试。';
           throw error;
-        });
+        }).finally(()=>searchResults.removeAttribute('aria-busy'));
     }
     return searchLoading;
   }
@@ -252,6 +252,31 @@
     }
   });
 
+  /* ---------------- 回到顶部 ---------------- */
+  var backToTop = document.getElementById('back-to-top');
+  if (backToTop) {
+    var updateBackToTop = function () {
+      backToTop.classList.toggle('show', window.scrollY > 480);
+    };
+    updateBackToTop();
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    backToTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+Journal.page(({on, observe}) => {
+  document.querySelectorAll('.header-actions details').forEach(function (panel) {
+    on(document,'click', function (e) {
+      if (!panel.contains(e.target)) panel.open = false;
+    });
+    on(document,'keydown', function (e) {
+      if (!panel.open) return;
+      if (e.key === 'Escape') panel.querySelector('summary').focus();
+      if (e.key === 'Escape' || e.key === '/') panel.open = false;
+    });
+  });
+
   /* ---------------- 文章目录 & 滚动高亮 ---------------- */
   var postContent = document.getElementById('post-content');
   if (postContent) {
@@ -272,7 +297,7 @@
       tocSidebar.hidden = false;
 
       if ('IntersectionObserver' in window) {
-        var observer = new IntersectionObserver(
+        var observer = observe(
           function (entries) {
             entries.forEach(function (entry) {
               if (!entry.isIntersecting) return;
@@ -302,21 +327,8 @@
       progress.style.width = Math.min(100, Math.max(0, percent)) + '%';
     };
     updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress);
-  }
-
-  /* ---------------- 回到顶部 ---------------- */
-  var backToTop = document.getElementById('back-to-top');
-  if (backToTop) {
-    var updateBackToTop = function () {
-      backToTop.classList.toggle('show', window.scrollY > 480);
-    };
-    updateBackToTop();
-    window.addEventListener('scroll', updateBackToTop, { passive: true });
-    backToTop.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    on(window,'scroll', updateProgress, { passive: true });
+    on(window,'resize', updateProgress);
   }
 
   /* ---------------- 标签页筛选 ---------------- */
@@ -343,4 +355,5 @@
       }
     }
   }
+});
 })();

@@ -1,0 +1,49 @@
+---
+layout: default
+title: 复古 MP3
+permalink: /player/
+---
+<section class="harbor stereo" id="portable">
+  <header class="quay">
+    <h1>随身听</h1>
+    <a href="/records/">唱片店</a><a href="/radio/">深夜电台</a><a href="/map/">回到镇上</a>
+  </header>
+  <div class="listening">
+    <div class="hardware">
+      <svg viewBox="0 0 530 655" aria-hidden="true" class="cord">
+        <path d="M338 64V26C338-28 509-12 477 197S455 657 232 658S-24 434 42 377" fill="none" stroke="#cbc2aa" stroke-width="9"/>
+        <path d="M338 64V26C338-28 509-12 477 197S455 657 232 658S-24 434 42 377" fill="none" stroke="#fffbec" stroke-width="5"/>
+      </svg>
+      <div class="machine">
+        <div class="lcd">
+          <div class="lcd-top"><span data-number></span><span data-wheel-volume></span><b>MP3</b><span data-battery aria-hidden="true"></span></div>
+          <strong data-current></strong>
+          {% include equalizer.html %}
+          <input class="slider" type="range" min="0" max="0" value="0" step=".1" aria-label="歌曲进度" data-scrub>
+          <div class="lcd-bottom"><span data-elapsed>0:00</span><span data-order></span><span data-duration>00:00</span></div>
+        </div>
+        <div class="serial">WasteLeser　RB 01</div>
+        <div class="wheel" role="group" aria-label="播放控制，拖动外圈或使用下方音量滑块调节音量">
+          <button data-command="loop" aria-label="切换播放方式">MODE</button>
+          <button data-command="prev" aria-label="上一首">❙◀◀</button>
+          <button data-command="next" aria-label="下一首">▶▶❙</button>
+          <button data-command="play" aria-label="播放">▶</button>
+          <button data-like aria-label="喜欢这首歌">♡</button>
+        </div>
+      </div>
+      <p>转动圆环调音量，按中键播放</p>
+    </div>
+    <div class="songs">
+      <div class="play-status"><span role="status"></span><button hidden data-replay>重试</button></div>
+      <div class="tabs"><button data-all>全部歌曲</button><button data-liked>我喜欢的</button></div>
+      <ol aria-label="播放列表"></ol>
+      <p class="empty-songs" hidden>还没有收藏。点歌曲旁的心形，就能把歌放进这里。</p>
+      <div class="amplifier">
+        <label>音量 <input type="range" aria-label="随身听音量" min="0" max="1" step=".01" data-level-knob></label>
+        <output></output>
+      </div>
+      {% assign story = site.posts | where: "art", "player" | first %}
+      <a class="liner" href="{{ story.url }}">读一读　{{ story.title }}</a>
+    </div>
+  </div>
+</section>

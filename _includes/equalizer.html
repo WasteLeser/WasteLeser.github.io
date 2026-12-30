@@ -1,0 +1,1 @@
+<div class="meters" aria-hidden="true">{% for i in (1..38) %}<i style="--level:{{ i | times: 37 | modulo: 81 | plus: 18 }}%;--rate:{{ i | times: 71 | modulo: 440 | plus: 260 }}ms"></i>{% endfor %}</div>

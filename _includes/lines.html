@@ -1,0 +1,4 @@
+[
+{% for line in site.data.fragments %}{% assign book = site.posts | where: 'art', line[0] | first %}
+{"text":{{ line[2] | jsonify | replace: '<', '\u003c' }},"url":{{ book.url | jsonify }},"title":{{ book.title | jsonify | replace: '<', '\u003c' }},"anchor":{{ line[1] | jsonify }}}{% unless forloop.last %},{% endunless %}
+{% endfor %}]

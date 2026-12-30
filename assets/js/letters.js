@@ -1,4 +1,5 @@
-(() => {
+Journal.page(({on, interval}) => {
+  if (!document.querySelector('#letter-form')) return;
   const box=document.querySelector('#postbox');
   const form=document.querySelector('#letter-form');
   const status=form.querySelector('[role=status]');
@@ -57,7 +58,7 @@
     }
   };
   render();
-  addEventListener('storage',e=>{if(e.key==='postbox:v1'||!e.key)render()});
-  addEventListener('pageshow',render);
-  setInterval(()=>{if(day()!==today)render()},30000);
-})();
+  on(window,'storage',e=>{if(e.key==='postbox:v1'||!e.key)render()});
+  on(window,'pageshow',render);
+  interval(()=>{if(day()!==today)render()},30000);
+});

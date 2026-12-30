@@ -1,3 +1,4 @@
+Journal.page(({on}) => {
 (() => {
   const notice = document.querySelector('.site-notice');
   let timer;
@@ -63,8 +64,8 @@
     });
   }
   syncEntries();
-  window.addEventListener('pageshow', syncEntries);
-  window.addEventListener('storage', syncEntries);
+  on(window,'pageshow', syncEntries);
+  on(window,'storage', syncEntries);
 
   if (!post || !text) return;
   Shelf.follow(post, text);
@@ -115,3 +116,4 @@ if (letter && letter.showModal) {
     if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) letter.close();
   });
 }
+});

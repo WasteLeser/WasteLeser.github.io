@@ -214,7 +214,6 @@
     lights.append(light);
   }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const status = document.querySelector('[data-motion-note]');
   const view = document.getElementById('meadow-view');
   view.onclose = () => document.querySelector('.wallpaper summary').focus({preventScroll:true});
   let engine, mode, frame, last, resizeTimer;
@@ -275,12 +274,13 @@
     frame = null;
     slow=stable=0;
     canvas.hidden = true;
+    const status = document.querySelector('[data-motion-note]');
     status.hidden = true;
     delete scene.dataset.optics;
     pane = null;
     const wired = scene.dataset.finish === 'wired' && !view.open;
     if (!wired || mode === 'plain' || failed) engine?.releaseGlass();
-    if (!mode || mode === 'plain' || document.hidden) return;
+    if (!mode || mode === 'plain' || document.hidden || (!view.open && document.querySelector('.harbor'))) return;
     const moving = (mode === 'wind' || shaderScene) && !reduced.matches;
     if (reduced.matches && (mode === 'wind' || shaderScene)) {
       status.textContent = '已跟随系统设置，减少动态效果。';

@@ -1,4 +1,5 @@
-(() => {
+Journal.page(({on}) => {
+  if (!document.querySelector('.quote-tools,#catalog')) return;
   const $=s=>document.querySelector(s);
   function tell(message){
     const status=$('.site-notice');
@@ -49,7 +50,7 @@
     const text=$('#prose,#post-content');
     const book={url:$('[data-entry]').dataset.entry,title:$('h1').textContent,art:$('.afterword').dataset.art};
     let selected;
-    document.addEventListener('selectionchange',()=>{
+    on(document,'selectionchange',()=>{
       const sel=getSelection();
       if(!sel.rangeCount || sel.isCollapsed || !text.contains(sel.anchorNode) || !text.contains(sel.focusNode)){
         tools.hidden=true;return;
@@ -102,7 +103,7 @@
     if(!list.children.length)list.textContent='还没有摘录。';
   }
   render();
-  addEventListener('storage',render);
+  on(window,'storage',render);
   $('#backup').onclick=()=>{
     const entries=catalog.map(({url})=>({url,saved:Shelf.get('saved:'+url)==='1',position:Shelf.position(url)}));
     const data={version:1,entries,clips:clips()};
@@ -138,4 +139,4 @@
       render();tell('已合并阅读备份。');
     }catch{tell('文件无效，或含本站没有的文章。请使用本站导出的备份。')}
   };
-})();
+});

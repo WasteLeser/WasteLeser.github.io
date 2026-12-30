@@ -1,4 +1,6 @@
-const Shelf = (() => {
+let Shelf;
+Journal.page(({on, cleanup, ready}) => {
+Shelf = (() => {
   const prefix='reader:';
   function get(name){
     try { return localStorage.getItem(prefix+name); } catch { return null; }
@@ -38,8 +40,8 @@ const Shelf = (() => {
       banner.querySelector('b').textContent='接着读 '+Math.round(item.ratio*100)+'% →';
     }
     latest();
-    addEventListener('pageshow',latest);
-    addEventListener('storage',latest);
+    on(window,'pageshow',latest);
+    on(window,'storage',latest);
   }
   let blocks=[],content;
   function focusLine(){return Math.max(164,innerHeight*.36)}
@@ -108,22 +110,24 @@ const Shelf = (() => {
       refresh();
     }
     resume.onclick=e=>{e.preventDefault();resumeHere()};
-    if(location.hash==='#resume')addEventListener('load',()=>{
+    if(location.hash==='#resume')ready(()=>{
       resumeHere();
-      history.replaceState(null,'',location.pathname+location.search);
-    },{once:true});
-    addEventListener('resize',()=>{
+      history.replaceState(history.state,'',location.pathname+location.search);
+    });
+    on(window,'resize',()=>{
       const mark=savedMark;
       cancelAnimationFrame(resized);
       resized=requestAnimationFrame(()=>{restore(mark);refresh()});
     });
-    addEventListener('scroll',()=>{
+    on(window,'scroll',()=>{
       if(!pending) pending=requestAnimationFrame(()=>{pending=0;refresh()});
     },{passive:true});
-    addEventListener('pagehide',remember);
-    document.addEventListener('visibilitychange',()=>{if(document.hidden) remember()});
-    header.addEventListener('focusin',()=>document.body.classList.remove('deep-read'));
+    cleanup(()=>{ remember(); cancelAnimationFrame(pending); cancelAnimationFrame(resized); });
+    on(window,'pagehide',remember);
+    on(document,'visibilitychange',()=>{if(document.hidden) remember()});
+    on(header,'focusin',()=>document.body.classList.remove('deep-read'));
     refresh();
   }
   return {get,put,follow,position,capture,restore};
 })();
+});

@@ -1,4 +1,4 @@
-(() => {
+Journal.page(({on, interval}) => {
   const calendar = new Intl.DateTimeFormat('sv-SE', {
     timeZone:'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit'
   });
@@ -64,12 +64,12 @@
     update();
   }
   selects.forEach(el=>el.addEventListener('change',()=>set(el.value)));
-  document.addEventListener('seasonreset',()=>set('auto'));
-  addEventListener('storage',e=>{if(!e.key||e.key===key){choice=preference();update()}});
-  addEventListener('pageshow',e=>{if(e.persisted){choice=preference();update()}});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
-  if(art.length||map||memory)setInterval(()=>{
+  on(document,'seasonreset',()=>set('auto'));
+  on(window,'storage',e=>{if(!e.key||e.key===key){choice=preference();update()}});
+  on(window,'pageshow',e=>{if(e.persisted){choice=preference();update()}});
+  on(document,'visibilitychange',()=>{if(!document.hidden)update()});
+  if(art.length||map||memory)interval(()=>{
     if(!document.hidden && date!==calendar.format(new Date()))update();
   },60000);
   update();
-})();
+});

@@ -1,4 +1,5 @@
-(() => {
+Journal.page(({on, observe, cleanup}) => {
+  if (!document.querySelector('[data-memory]')) return;
  const root = document.querySelector('[data-memory]');
  const $ = id => root.querySelector('#'+id);
  const titles = [...root.querySelectorAll('h2')];
@@ -74,7 +75,7 @@
  }
  const audio=document.querySelector('.music audio');
  $('listen').onclick=()=>audio.paused?audio.play().catch(()=>document.querySelector('.music').open=true):audio.pause();
- for(const event of ['play','pause','ended']) audio.addEventListener(event,()=>{$('listen').querySelector('b').textContent=audio.paused?'▷　播放':'Ⅱ　暂停'});
+ for(const event of ['play','pause','ended']) on(audio,event,()=>{$('listen').querySelector('b').textContent=audio.paused?'▷　播放':'Ⅱ　暂停'});
  let current=-1;
  function refresh() {
    root.classList.toggle('in-book', $('book').getBoundingClientRect().top <= 75);
@@ -92,8 +93,8 @@
    paint($('left'),a,c);
    paint($('right'),b,d);
  }
- window.addEventListener('scroll',refresh,{passive:true});
- window.addEventListener('resize',refresh);
+ on(window,'scroll',refresh,{passive:true});
+ on(window,'resize',refresh);
  refresh();
  $('look').onclick=()=>{
    const hidden=root.classList.toggle('quiet');
@@ -103,17 +104,17 @@
    $('chapters').hidden = !open;
    $('chapters-button').setAttribute('aria-expanded',String(open));
  }
- document.addEventListener('click',e => menu($('chapters-button').contains(e.target) && $('chapters').hidden));
+ on(document,'click',e => menu($('chapters-button').contains(e.target) && $('chapters').hidden));
  const panel=$('font-panel'), range=$('font-range');
  function fontPanel(open) {
    panel.hidden=!open;
    $('type').setAttribute('aria-expanded', String(open));
  }
  $('type').onclick=()=>fontPanel(panel.hidden);
- document.addEventListener('click',event=>{
+ on(document,'click',event=>{
    if(!panel.contains(event.target) && !$('type').contains(event.target)) fontPanel(false);
  });
- document.addEventListener('keydown',event=>{
+ on(document,'keydown',event=>{
    if(event.key==='Escape' && !panel.hidden) {
      fontPanel(false);
      $('type').focus();
@@ -141,7 +142,7 @@
  let savedSize;
  try { savedSize=Number(localStorage.getItem('reader:memory-size')); } catch {}
  setSize(savedSize,false);
- matchMedia('(max-width:560px)').addEventListener('change',()=>{
+ on(matchMedia('(max-width:560px)'),'change',()=>{
    if(!root.style.getPropertyValue('--size')) setSize(null,false);
  });
  range.oninput=()=>setSize(range.valueAsNumber);
@@ -155,18 +156,19 @@
    $('expand').setAttribute('aria-expanded',String(active));
  }
  $('expand').onclick=()=>expand(!$('card').classList.contains('expanded'));
- document.addEventListener('keydown',e=>{
+ on(document,'keydown',e=>{
    if(e.key==='Escape'){ menu(false);expand(false) }
  });
  const frame=$('christmas');
  let interrupted;
+ cleanup(()=>{if(interrupted===audio.src && audio.paused) audio.play().catch(()=>{});});
  function pauseCard() { frame.contentWindow?.postMessage('pause-card','*'); }
- audio.addEventListener('play',()=>{
+ on(audio,'play',()=>{
    interrupted=null;
    pauseCard();
  });
- window.addEventListener('pagehide',()=>{ interrupted=null; pauseCard(); });
- window.addEventListener('message',e=>{
+ on(window,'pagehide',()=>{ interrupted=null; pauseCard(); });
+ on(window,'message',e=>{
    if(e.source!==frame.contentWindow) return;
    if(e.data==='card-playing' && !audio.paused) {
      interrupted=audio.src;
@@ -177,13 +179,13 @@
      if(resume && audio.paused) audio.play().catch(()=>{});
    } else if(e.data==='close-card') expand(false);
  });
- new IntersectionObserver(([entry])=>{
+ observe(([entry])=>{
    if(!entry.isIntersecting) pauseCard();
  }).observe(frame);
- const watch=new IntersectionObserver(entries=>{
+ const watch=observe(entries=>{
    if (!entries[0].isIntersecting) return;
    watch.disconnect();
    frame.src=root.dataset.memory+'card.html';
  },{rootMargin:'700px'});
  watch.observe(frame);
-})();
+});

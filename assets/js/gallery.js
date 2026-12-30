@@ -1,4 +1,5 @@
-(() => {
+Journal.page(({on, cleanup}) => {
+  if (!document.querySelector('.lightbox')) return;
   const box = document.querySelector('.lightbox');
   const image = box.querySelector('img');
   const strip = document.querySelector('.filmstrip');
@@ -14,6 +15,7 @@
 
   const audio = document.querySelector('.music audio');
   const videos = strip.querySelectorAll('video');
+  cleanup(()=>{stopVideo(); if(resume) audio?.play().catch(()=>{});});
   let active;
   let resume = false;
   function stopVideo() {
@@ -21,8 +23,8 @@
     active = null;
     old?.pause();
   }
-  audio?.addEventListener('play', () => { resume = false; stopVideo(); });
-  window.addEventListener('pagehide', () => { resume = false; stopVideo(); });
+  on(audio,'play', () => { resume = false; stopVideo(); });
+  on(window,'pagehide', () => { resume = false; stopVideo(); });
   for (const video of videos) {
     video.onplay = () => {
       if (active && active !== video) stopVideo();
@@ -36,4 +38,4 @@
       resume = false;
     };
   }
-})();
+});

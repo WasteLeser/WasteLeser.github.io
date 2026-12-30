@@ -1,10 +1,11 @@
-(() => {
+Journal.page(({observe, cleanup}) => {
   const wallpaper = document.querySelector('.wallpaper');
   if (wallpaper) {
     const input = wallpaper.querySelector('input[type="file"]');
     const notice = wallpaper.querySelector('[role=status]');
     let currentURL;
     let revision = 0;
+    cleanup(()=>{revision++; if(currentURL) URL.revokeObjectURL(currentURL)});
     const fallback = wallpaper.dataset.default;
     const landscape = wallpaper.querySelector('[data-landscape]');
     const modes = [...wallpaper.querySelectorAll('[data-mode]')];
@@ -22,7 +23,9 @@
         }
       }
       syncSky();
-      new MutationObserver(syncSky).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+      const observer = new MutationObserver(syncSky);
+      cleanup(()=>observer.disconnect());
+      observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
     }
     const follow = wallpaper.querySelector('[data-follow]');
     const tags = JSON.parse(wallpaper.querySelector('.scene-grid').dataset.tags || 'null') || [];
@@ -132,7 +135,7 @@
       if (poster) pane.style.setProperty('--poster','url("' + poster + '")');
       else pane.style.removeProperty('--poster');
       landscape.hidden = scene === 'plain';
-      landscape.textContent = ['wind','still'].includes(scene) ? '展开草地 ↗' : '展开背景 ↗';
+      landscape.textContent = ['wind','still'].includes(scene) ? '展开草地' : '展开背景';
       wallpaper.querySelector('.materials').hidden = scene === 'plain';
       window.setMeadow?.(scene, url || poster, !!poster);
     }
@@ -218,4 +221,4 @@
       showImage(file, true);
     };
   }
-})();
+});

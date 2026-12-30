@@ -50,7 +50,7 @@
     <audio controls preload="none" aria-label="{{ first_title | default: '音乐' | escape }}"{% if first_track != '' %} src="{{ first_track.path | relative_url }}"{% endif %}></audio>
     <div class="deck" hidden>
       <input type="range" aria-label="播放进度" data-seek min="0" max="0" value="0" step=".1">
-      <div class="times"><span data-time>0:00</span><span data-play-mode aria-live="polite"></span><span data-total>–:––</span></div>
+      <div class="times"><span data-time>0:00</span><span data-play-mode aria-live="polite"></span><span data-total>00:00</span></div>
       <div class="transport">
         <button type="button" data-loop aria-label="切换播放方式">
           <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -93,6 +93,7 @@
         {% if first_track == '' %}<li class="playlist-empty">把音频文件放进 assets/music/ 就会出现在这里。</li>{% endif %}
       </ol>
     </div>
+    <nav class="music-links" aria-label="音乐空间"><a class="to-player" href="/player/">复古 MP3</a><a class="to-radio" href="/radio/">深夜电台</a></nav>
     <a href="{% if first_track != '' %}{{ first_track.path | relative_url }}{% endif %}" hidden>无法播放，打开音频文件</a>
   </div>
 </details>

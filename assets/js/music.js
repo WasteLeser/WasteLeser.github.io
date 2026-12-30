@@ -5,7 +5,7 @@
     const control = name => music.querySelector('[data-' + name + ']');
     const seek = control('seek');
     const key = 'music:playlist';
-    const fallback = music.querySelector('a');
+    const fallback = music.querySelector('a[hidden]');
     const titleLabel = music.querySelector('[data-track-title]');
     const countLabel = control('track-count');
     const tracks = Array.from(music.querySelectorAll('[data-track]')).map(button => ({
@@ -20,13 +20,34 @@
     function setMode(name) {
       mode = Object.hasOwn(modes, name) ? name : 'sequence';
       audio.loop = mode === 'single';
+      audio.dispatchEvent(new Event('modechange'));
       const button = control('loop');
       button.dataset.playback = mode;
       button.title = modes[mode] + ' · 点击切换播放方式';
       button.setAttribute('aria-label', button.title);
       control('play-mode').textContent = modes[mode];
     }
-    function nextTrack() {
+    let favoritesOnly = false;
+    const favoriteKey = 'music:favorites';
+    let favorites = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(favoriteKey));
+      if(Array.isArray(saved)) favorites = new Set(saved);
+    } catch {}
+    const liked = i=>favorites.has(tracks[i].src);
+    const order = ()=>tracks.map((_,i)=>i).filter(i=>!favoritesOnly || liked(i));
+    function nextTrack(step=1) {
+      if(favoritesOnly) {
+        const queue=order();
+        const at=queue.indexOf(index);
+        if(mode==='shuffle' && step>0 && queue.length>1) {
+          const rest=queue.filter(i=>i!==index);
+          return rest[Math.floor(Math.random()*rest.length)];
+        }
+        if(at<0) return step<0?queue.at(-1):queue[0];
+        return queue[(at+step+queue.length)%queue.length];
+      }
+      if(step<0) return index-1;
       if (mode !== 'shuffle' || tracks.length < 2) return index + 1;
       return index + 1 + Math.floor(Math.random() * (tracks.length - 1));
     }
@@ -45,6 +66,7 @@
     const findSrc = src => tracks.findIndex(track => track.src === src);
     function paintTrack() {
       const track = tracks[index];
+      audio.dispatchEvent(new Event('trackchange'));
       if (!track) return;
       if (titleLabel) titleLabel.textContent = track.title;
       audio.setAttribute('aria-label', track.title);
@@ -72,7 +94,15 @@
       const percent = Math.round(control('volume').value * 100) + '%';
       control('volume').style.setProperty('--played',percent);
       if (control('level').value !== percent) control('level').value = percent;
-      if (!Number.isFinite(audio.duration)) return;
+      if (!Number.isFinite(audio.duration)) {
+        seek.disabled=true;
+        seek.value=0;
+        seek.style.setProperty('--played','0%');
+        control('time').textContent='0:00';
+        control('total').textContent='00:00';
+        return;
+      }
+      seek.disabled=false;
       seek.max = audio.duration;
       seek.value = audio.currentTime;
       seek.style.setProperty('--played', (audio.currentTime / audio.duration * 100) + '%');
@@ -82,14 +112,18 @@
     }
     function selectTrack(next, shouldPlay) {
       index = (next + tracks.length) % tracks.length;
+      if(favoritesOnly && !liked(index)){
+        favoritesOnly=false;
+        audio.dispatchEvent(new Event('favorites'));
+      }
       const track = tracks[index];
       if (audio.getAttribute('src') !== track.src) {
         audio.src = track.src;
         audio.load();
       }
       paintTrack();
+      updatePlayer();
       if (shouldPlay) play();
-      else updatePlayer();
     }
     if (!tracks.length) {
       countLabel.textContent = '0 / 0';
@@ -108,7 +142,7 @@
         selectTrack(i, true);
       });
     });
-    if (control('prev')) control('prev').onclick = () => selectTrack(index - 1, true);
+    if (control('prev')) control('prev').onclick = () => selectTrack(nextTrack(-1), true);
     if (control('next')) control('next').onclick = () => selectTrack(nextTrack(), true);
     music.addEventListener('toggle', () => {
       if (music.open && !audio.readyState) audio.preload = 'metadata';
@@ -118,7 +152,7 @@
     audio.addEventListener('ended', () => {
       updatePlayer();
       if (audio.loop) return;
-      if (mode === 'shuffle' || index + 1 < tracks.length) selectTrack(nextTrack(), true);
+      if (favoritesOnly || mode === 'shuffle' || index + 1 < tracks.length) selectTrack(nextTrack(), true);
     });
     audio.addEventListener('error', () => {
       music.classList.remove('playing');
@@ -179,6 +213,32 @@
     }
     audio.hidden = true;
     music.querySelector('.deck').hidden = false;
+    window.RiverAudio = {
+      audio, tracks, control, selectTrack, format, liked,
+      get favoritesOnly(){ return favoritesOnly; },
+      toggleFavorite(i){
+        if(liked(i)) favorites.delete(tracks[i].src);
+        else favorites.add(tracks[i].src);
+        if(!tracks.some((_,i)=>liked(i))) favoritesOnly=false;
+        try { localStorage.setItem(favoriteKey,JSON.stringify([...favorites])); }
+        catch { audio.dispatchEvent(new Event('storagefailure')); }
+        audio.dispatchEvent(new Event('favorites'));
+      },
+      filter(enabled){
+        favoritesOnly = enabled && tracks.some((_,i)=>liked(i));
+        audio.dispatchEvent(new Event('favorites'));
+        if(favoritesOnly && !liked(index)) selectTrack(order()[0],!audio.paused);
+      },
+      get index(){ return index; },
+      get mode(){ return modes[mode]; },
+      enter({song,autoplay} = {}) {
+        const requested = tracks.findIndex(t => [t.button.dataset.file,t.src,t.title].includes(song));
+        if(audio.paused && !audio.currentTime && requested>=0 && !favoritesOnly) selectTrack(requested,allow.checked && autoplay==='true');
+        paintTrack();
+        const label=document.querySelector('#listen b');
+        if(label) label.textContent=audio.paused?'▷　播放':'Ⅱ　暂停';
+      }
+    };
     restore();
     window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
   }

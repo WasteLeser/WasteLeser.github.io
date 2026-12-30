@@ -15,15 +15,5 @@ permalink: /records/
     </article>
     {% endif %}{% endfor %}
   </div>
-  <button data-album="">打开随身听</button>　<a href="/map/">回到地图</a>
+  <a class="read-on" href="/player/">打开复古 MP3</a>　<a class="read-on" href="/radio/">深夜电台</a>　<a href="/map/">回到地图</a>
 </section>
-<script>
-  document.querySelectorAll('[data-album]').forEach(button=>button.onclick=event=>{
-    event.stopPropagation();
-    const player=document.querySelector('.music');
-    player.open=true;
-    const track=[...player.querySelectorAll('[data-track]')].find(t=>t.dataset.file===button.dataset.album);
-    if(track && !track.classList.contains('is-current')) track.click();
-    else if(track && player.querySelector('audio').paused) player.querySelector('[data-play]').click();
-  });
-</script>

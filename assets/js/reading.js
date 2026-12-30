@@ -21,11 +21,11 @@ Journal.page(({on}) => {
       const checked = saved(entry);
       if (checked) count++;
       const button = entry.querySelector('.bookmark');
-      const title = entry.querySelector('h1, h2, a').textContent;
+      const title = (entry.querySelector('h1, h2') || entry.querySelector('a')).textContent;
       const label = checked ? '取消收藏' : '收藏';
       button.hidden = false;
       button.setAttribute('aria-pressed', checked);
-      button.setAttribute('aria-label', label);
+      button.setAttribute('aria-label', label + ' ' + title);
       button.title = label + '《' + title + '》';
       const {ratio} = Shelf.position(entry.dataset.entry);
       const link = entry.querySelector('.continue');

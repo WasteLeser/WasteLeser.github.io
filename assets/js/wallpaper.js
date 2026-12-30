@@ -126,6 +126,7 @@ Journal.page(({observe, cleanup}) => {
       const scene = url ? 'image' : selection || match?.dataset.mode || 'wind';
       const active = modes.find(button => button.dataset.mode === scene);
       follow.setAttribute('aria-pressed',automatic);
+      pane.toggleAttribute('data-automatic',automatic);
       modes.forEach(button => {
         button.setAttribute('aria-pressed',!automatic && button === active);
         button.classList.toggle('by-tag',automatic && button === active);

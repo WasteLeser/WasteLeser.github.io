@@ -3,26 +3,45 @@ layout: default
 ---
 {% assign lead = site.posts | where: "featured", true | first %}
 {% unless paginator.previous_page %}
+<section class="overture" aria-label="河湾镇来信">
+  <img class="summer" fetchpriority="high" width="1672" height="941" src="/assets/images/fields/summer.webp" alt="夏日稻田里，戴耳机的人望向远处驶过的列车">
+  <div class="spread">
+    <div class="opening">
+      <p>河湾镇来信</p>
+      <h1 lang="en">Letters from<br>Riverbend.</h1>
+      <p class="first-line">听见一首歌的结尾，<br>就已经在等下一首的开头了。</p>
+      <nav aria-label="首页导览">
+        <a href="#journal">最近写的 <span aria-hidden="true">↘</span></a>
+        <a href="#listening">听一首歌 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    {% if lead %}
+    <button type="button" class="letter-open" aria-label="打开河湾镇的明信片" aria-haspopup="dialog" hidden>
+      <img src="/assets/images/fields/river.webp" alt="" width="1536" height="1024">
+      <span>来自河湾镇的明信片 <i aria-hidden="true">↗</i></span>
+    </button>
+    {% endif %}
+    <div class="credits"><span>{{ site.author }} 的个人日志</span><a href="/map/">去河湾镇 <span aria-hidden="true">↗</span></a></div>
+  </div>
+</section>
 <div class="container" id="returning" hidden>
   <a><span>上次读到</span><strong></strong><progress max="1" aria-label="阅读进度"></progress><b></b></a>
   <script type="application/json" id="library">[{% for item in site.posts %}{"date":"{{ item.date | date: "%Y-%m-%d" }}","url":{{ item.url | jsonify }},"title":{{ item.title | jsonify | replace: '<', '\u003c' }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
 </div>
 {% if lead %}
-<section class="river-lead container" aria-label="选读">
-  <div class="lead-copy">
-    <p class="lead-kicker">选读<span></span>{{ site.data.categories[lead.categories.first] | default: lead.tags.first | escape }}</p>
+<section class="spread feature-story" aria-label="选读">
+  <div>
+    <p>选读　{{ lead.date | date: '%Y.%m.%d' }}</p>
     {% assign parts = lead.title | split: '——' %}
-    <h1><a href="{{ lead.url | relative_url }}">{{ parts[0] | escape }}{% if parts.size > 1 %}<small>—— {{ parts[1] | escape }}</small>{% endif %}</a></h1>
-    <p class="lead-intro">{{ lead.description | escape }}</p>
-    <a class="read-on" href="{{ lead.url | relative_url }}">读下去 <span aria-hidden="true">⟶</span></a>
-    <a class="explore" href="/map/">逛逛河湾镇</a>
+    <h2><a href="{{ lead.url }}">{{ parts[0] | escape }}{% if parts.size > 1 %}<br><img src="/assets/images/fields/summer.webp" alt="" loading="lazy">{{ parts[1] | escape }}{% endif %}</a></h2>
+    <p class="intro">{{ lead.description | escape }}</p>
+    <a href="{{ lead.url }}" class="ink-link">读下去 <span aria-hidden="true">↗</span></a>
   </div>
-  <div class="river-picture">
-    {% include river-art.html %}
-    <button class="letter-open" aria-label="打开河湾镇的明信片" title="有一封从河湾镇寄来的信" hidden>
-      <svg viewBox="0 0 32 24" width="22" height="16" stroke="currentColor" fill="var(--surface)" stroke-width="1.7" aria-hidden="true"><rect x="1" y="2" width="30" height="20" rx="2"/><path d="m2 4 14 10L30 4M2 21l10-10m8 0 10 10"/></svg>
-    </button>
-  </div>
+  <figure>
+    <img loading="lazy" src="/assets/images/fields/river.webp" width="1536" height="1024" alt="河堤上的自行车，远处的桥和傍晚亮起的屋灯">
+    <figcaption>河湾镇，日落以后。</figcaption>
+    {% include recent.html %}
+  </figure>
   <dialog class="postcard" aria-label="河湾镇来信">
     <div class="postage">
       <span>河湾镇<br>{{ lead.date | date: '%Y.%m.%d' }}</span>
@@ -31,15 +50,15 @@ layout: default
     <p>给路过河湾镇的人</p>
     <p class="letter-lines">“那时镇上还没有‘云’这个词，人们说到山那边的机房，须抬起手指一指；说到‘未来’，也须指一指。”</p>
     <div class="letter-end">
-      <a href="{{ lead.url | relative_url }}">去河湾镇 →</a>
+      <a href="{{ lead.url | relative_url }}">去河湾镇</a>
       <form method="dialog"><button>收起明信片</button></form>
     </div>
   </dialog>
 </section>
 {% endif %}
 {% endunless %}
-<section class="section">
-  <div class="container">
+<section class="journal-shelf" id="journal" aria-labelledby="recent-writing">
+  <div class="spread">
     {% unless paginator.previous_page %}
     <aside id="anniversary" hidden aria-labelledby="anniversary-title">
       <div><h2 id="anniversary-title">那年今日</h2><span></span></div>
@@ -47,8 +66,8 @@ layout: default
     </aside>
     {% endunless %}
     <div class="section-head">
-      <h2 class="section-title">最近写的</h2>
-      <a class="section-more" href="{{ '/archive/' | relative_url }}">全部归档 →</a>
+      <h2 class="section-title" id="recent-writing">最近写的</h2>
+      <a class="section-more" href="{{ '/archive/' | relative_url }}">全部归档 <span aria-hidden="true">↗</span></a>
     </div>
 
     {% if paginator %}
@@ -57,9 +76,9 @@ layout: default
       {% assign posts = site.posts %}
     {% endif %}
     {% if posts.size > 0 %}
-      <div class="post-list">
+      <div class="negatives">
         {% for post in posts %}
-          {% include post-card.html post=post %}
+          {% include negative.html post=post position=forloop.index %}
         {% endfor %}
       </div>
       {% if paginator and paginator.total_pages > 1 %}
@@ -83,4 +102,24 @@ layout: default
   </div>
 </section>
 
-{% unless paginator.previous_page %}<div class="container">{% include recent.html %}</div>{% endunless %}
+{% unless paginator.previous_page %}
+<section id="listening" aria-label="听歌">
+  <div class="spread listening-grid">
+    <div>
+      <p>深夜电台</p>
+      <h2>戴上耳机，<br>听一首歌。</h2>
+      <p class="intro">我挺喜欢这样的独处。世界小到只有一张床，偏偏允许另一个人从耳机里进来。</p>
+      <a class="ink-link" href="/radio/">收听电台 <span aria-hidden="true">↗</span></a>
+      <a class="ink-link" href="/player/">复古 MP3 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="turntable">
+      <div class="track-screen"><span data-spin-status>随身听</span><b data-song-name></b></div>
+      <div class="field-record" aria-hidden="true"></div>
+      <div class="spin-buttons" hidden>
+        <button data-spin="prev">上一首</button><button data-spin="play">播放</button><button data-spin="next">下一首</button>
+      </div>
+      <p role="status" data-spin-error></p>
+    </div>
+  </div>
+</section>
+{% endunless %}

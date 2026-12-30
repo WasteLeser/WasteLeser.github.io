@@ -40,6 +40,8 @@
     var label = themeIsDark() ? '切换到浅色模式' : '切换到深色模式';
     themeToggle.setAttribute('aria-label', label);
     themeToggle.setAttribute('title', label);
+    const themeLabel=themeToggle.querySelector('.theme-label');
+    if(themeLabel) themeLabel.textContent=document.documentElement.dataset.theme==='dark'?'日间':'夜间';
   }
 
   if (themeToggle) {

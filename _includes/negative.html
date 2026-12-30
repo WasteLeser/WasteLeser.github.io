@@ -1,0 +1,21 @@
+{% assign entry = include.post %}
+{% case entry.art %}
+  {% when "player" %}{% assign still = "fields/song.webp" %}
+  {% when "tape" %}{% assign still = "fields/summer.webp" %}
+  {% when "riverbend" %}{% assign still = "fields/river.webp" %}
+  {% when "terminal" %}{% assign still = "scenes/moon.jpg" %}
+  {% else %}{% assign still = "scenes/pool.webp" %}
+{% endcase %}
+<article data-entry="{{ entry.url | escape }}" class="negative">
+  <img src="/assets/images/{{ still }}" alt="" loading="lazy">
+  <h2><button type="button" aria-controls="note-{{ include.position }}" aria-expanded="true" disabled>{{ entry.title | escape }}</button></h2>
+  <div id="note-{{ include.position }}" class="exposure">
+    <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: '%Y.%m.%d' }}</time>
+    <p>{{ entry.description | default: entry.excerpt | strip_html | normalize_whitespace | truncate: 66 | escape }}</p>
+    <div>
+      <a href="{{ entry.url }}" class="ink-link" aria-label="阅读{{ entry.title | escape }}">读全文 <span aria-hidden="true">↗</span></a>
+      <a class="continue" href="{{ entry.url }}#resume" hidden>接着读</a>
+      {% include bookmark.html %}
+    </div>
+  </div>
+</article>

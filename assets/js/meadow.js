@@ -280,7 +280,7 @@
     pane = null;
     const wired = scene.dataset.finish === 'wired' && !view.open;
     if (!wired || mode === 'plain' || failed) engine?.releaseGlass();
-    if (!mode || mode === 'plain' || document.hidden || (!view.open && document.querySelector('.harbor'))) return;
+    if (!mode || mode === 'plain' || document.hidden || (!view.open && document.querySelector('.harbor,.overture'))) return;
     const moving = (mode === 'wind' || shaderScene) && !reduced.matches;
     if (reduced.matches && (mode === 'wind' || shaderScene)) {
       status.textContent = '已跟随系统设置，减少动态效果。';

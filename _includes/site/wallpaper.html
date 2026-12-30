@@ -8,13 +8,14 @@
   </summary>
   <div class="music-panel">
     <details class="effects">
-      <summary>文字动效</summary>
+      <summary>封面与文字动效</summary>
+      <label>动态封面<input type="checkbox" data-effect="cover"></label>
       {% if site.data.appearance.intro %}<label>开场动画<input type="checkbox" data-effect="intro"></label>{% endif %}
       {% if site.data.appearance.decode %}
       <label>逐段解码<input type="checkbox" data-effect="decode"></label>
       <label>偶发文字失真<input type="checkbox" data-effect="glitch"></label>
       {% endif %}
-      <label>白色高光<select data-effect="glow"><option value="0">关闭</option><option value="1">柔和</option><option value="2">明亮</option></select></label>
+      <label>高光强度<select data-effect="glow"><option value="0">关闭</option><option value="1">柔和</option><option value="2">明亮</option></select></label>
       <p role="status">开场设置下次打开生效。偏好仅保存在本机。</p>
     </details>
     {% if page.url == "/" %}

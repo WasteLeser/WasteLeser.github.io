@@ -63,5 +63,10 @@
 .effects summary:hover,.effects label:hover { background:var(--accent-soft) }
 .effects select { color:inherit; background:var(--bg); min-height:44px; padding-inline:10px }
 html[data-glow="0"] .dispatch p .resolved { animation:none }
-html[data-glow="1"] .dispatch p :is(.spark,.resolved) { animation:none; text-shadow:0 0 5px #fff9 }
+html[data-glow="1"] .dispatch p .spark { text-shadow:0 0 5px #fff9 }
+html[data-glow="1"] .dispatch p .resolved { animation-name:soft-flash }
+@keyframes soft-flash { from { text-shadow:0 0 5px #fff9 } }
+.wallpaper .effects select { min-width:90px; border-radius:4px; font:inherit }
+.wallpaper .effects label { transition:background .18s }
+.wallpaper .effects input:focus-visible { outline:2px solid var(--accent-strong); outline-offset:3px }
 html[data-glow="1"] ::highlight(decode-flash) { color:#fff; text-shadow:0 0 3px #333,0 0 5px #fff9 }

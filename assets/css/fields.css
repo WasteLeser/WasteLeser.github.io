@@ -40,7 +40,7 @@ body:has(.post) .reading-progress { top:calc(var(--head-size) - 1px) }
 body:has(.overture) .site-main { padding-bottom:0 }
 .spread { width:var(--spread); margin-inline:auto }
 .overture { position:relative; isolation:isolate; color:var(--field-paper); background:var(--pine) }
-.overture .summer,.overture::before { position:absolute; inset:0; width:100%; height:100%; z-index:-2 }
+.overture .summer,.overture .field-air,.overture::before { position:absolute; inset:0; width:100%; height:100%; z-index:-2 }
 .cover-options { border-bottom:1px solid var(--border); margin-bottom:8px }
 .wallpaper .music-panel { max-height:calc(100dvh - var(--head-size) - 22px); overscroll-behavior:contain }
 .wallpaper .wall-heading [data-pick],.wallpaper .wall-heading [data-clear] { border-radius:5px; flex:1; padding-inline:4px }
@@ -50,8 +50,11 @@ body:has(.overture) .site-main { padding-bottom:0 }
 .wallpaper .cover-options button { flex:1; padding-inline:4px; border-radius:5px }
 .wallpaper [data-cover-pick] { color:var(--surface); background:var(--accent-strong) }
 .wallpaper .cover-options button:not(:disabled):hover { color:var(--accent-strong); background:var(--accent-soft) }
-.overture .summer { object-fit:cover; object-position:var(--focal,66% 25%) }
-html[data-theme=dark] .summer { filter:brightness(.65) saturate(.82) }
+.overture .field-air { pointer-events:none; opacity:0; transition:opacity .2s ease }
+.overture .field-air.moving { opacity:1 }
+@media (prefers-reduced-motion:reduce),print { .overture .field-air { display:none } }
+.overture :is(.summer,.field-air) { object-fit:cover; object-position:var(--focal,66% 25%) }
+html[data-theme=dark] :is(.summer,.field-air) { filter:brightness(.65) saturate(.82) }
 .overture::before { content:''; background:var(--scrim); z-index:-1; pointer-events:none }
 .overture>.spread { min-height:clamp(645px,100svh - var(--head-size),1030px); position:relative; display:flex; flex-direction:column; padding-block:clamp(55px,8vh,108px) 12px }
 .opening { margin-bottom:68px; text-shadow:var(--type-shadow) }
@@ -176,7 +179,7 @@ body .overture .letter-open {
   .opening nav { gap:20px }
   .opening a:first-child { gap:18px; padding-inline:15px }
   .overture::before { background:var(--mobile-scrim) }
-  .overture .summer { object-position:var(--mobile-focal,66% 50%) }
+  .overture :is(.summer,.field-air) { object-position:var(--mobile-focal,66% 50%) }
   .overture>.spread { min-height:max(650px,100svh - var(--head-size)); padding-block:58px 10px }
   body .overture .letter-open { position:relative; width:min(52%,205px); margin:36px 1% 55px auto; padding:6px 6px 2px; right:auto; bottom:auto }
   .letter-open span { font-size:12px }

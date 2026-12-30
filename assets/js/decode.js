@@ -68,7 +68,7 @@ Journal.page(({on, cleanup, observe, interval}) => {
     block.append(layer);
     for (const cell of cells) mask.add(cell.range);
     const duration = glitch ? 140 : Math.min(1750, Math.max(420,cells.length*28));
-    active.set(block,{cells,layer,ctx,start,duration,anchor});
+    active.set(block,{cells,layer,ctx,start,duration,anchor,glitch});
   }
 
   function finish(block) {
@@ -118,7 +118,8 @@ Journal.page(({on, cleanup, observe, interval}) => {
           cell.gray = Math.floor((cell.lightInk ? 144 : 52) + Math.random()*74);
           cell.jitter = Math.random()*1.6-.8;
         }
-        const {hot,symbol:glyph} = cell;
+        const hot = cell.hot && readerEffects.glow > 0;
+        const glyph = cell.symbol;
         const x = cell.x + cell.jitter;
         ctx.font = cell.font;
         ctx.fillStyle = hot ? '#fff' : 'rgb('+cell.gray+' '+cell.gray+' '+cell.gray+')';
@@ -180,7 +181,13 @@ Journal.page(({on, cleanup, observe, interval}) => {
     CSS.highlights.delete('decoding');
     CSS.highlights.delete('decode-flash');
   }
-  on(document,'effectschange',clear);
+  on(document,'effectschange',({detail})=>{
+    if (detail === 'glow' && !readerEffects.glow) flash.clear();
+    if (detail !== 'decode' && detail !== 'glitch') return;
+    for (const [block,item] of active) {
+      if (item.glitch === (detail === 'glitch')) finish(block);
+    }
+  });
   interval(()=>{
     if (stopped || !readerEffects.glitch || active.size || document.hidden ||
         !getSelection()?.isCollapsed || document.querySelector('dialog[open],details[open],.search-overlay:not([hidden])')) return;

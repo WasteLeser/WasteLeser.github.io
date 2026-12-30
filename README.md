@@ -12,6 +12,6 @@
 | 管理记忆暗房 | [影像目录](assets/gallery/) |
 | 改电台摘录 | [fragments.yml](_data/fragments.yml) |
 
-**改好后提交到 `main`**，等 GitHub Actions 的部署任务成功。网页图片菜单里的“更换封面”和“选择背景图”只改变当前浏览器。
+**改好后提交到 `main`**，等 GitHub Actions 的部署任务成功。图片菜单可分别调整动态封面、开场、逐段解码、失真和高光。“更换封面”和“选择背景图”只改变当前浏览器。
 
 日常内容放在 [`_posts`](_posts/) 和 [`_data`](_data/)。独立页面在 [`pages`](pages/)，模板在 [`_layouts`](_layouts/) 和 [`_includes`](_includes/)，样式和脚本在 [`assets`](assets/)。

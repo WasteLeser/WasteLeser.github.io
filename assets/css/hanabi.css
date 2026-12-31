@@ -1,0 +1,69 @@
+body:has(.hanabi) .site-main{padding:0!important;margin:0!important;background:#071535}
+body:has(.hanabi) .site-footer{display:none}
+.bay footer a.night-wharf{margin:0;background:#f8e6bd;color:#132855}
+@media(max-width:600px){.bay>footer:has(.night-wharf){padding:4px;gap:1px}.bay footer a.night-wharf{order:-1}}
+.hanabi{--ivory:#fff3d7;--navy:#091e44;--gold:#ffd583;--rule:#9fbdd04d;color:var(--ivory);background:#061533;font:15px/1.45 var(--font-serif);display:flex;flex-direction:column;min-height:570px;height:calc(100svh - var(--head-size,78px));isolation:isolate}
+.hanabi [hidden]{display:none!important}
+.han-scene{flex:1;min-height:0;position:relative;background:linear-gradient(#07143c,#0d369a)}
+.han-sky{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:crosshair}
+.han-scene header{position:absolute;inset:0 0 auto;padding:clamp(18px,3vw,52px) 4.2%;display:flex;justify-content:space-between;align-items:start;pointer-events:none;text-shadow:0 1px 12px #001042}
+.hanabi h1,.hanabi h2{font:500 clamp(30px,3.8vw,68px)/1.35 var(--font-serif);color:inherit;letter-spacing:.14em;margin:12px 0 4px}
+.han-scene header i{font:italic clamp(16px,1.55vw,25px) Georgia;color:var(--gold)}
+.hanabi :is(button,a,select,input){color:inherit;font:inherit;min-height:44px;min-width:44px;cursor:pointer;transition:color .18s,background .18s,border-color .18s,transform .18s;pointer-events:auto}
+.hanabi :is(button,a){display:inline-flex;justify-content:center;align-items:center;text-decoration:none;background:none;border:1px solid transparent;padding:0 13px;border-radius:3px;white-space:nowrap;gap:7px;letter-spacing:.05em}
+.han-scene header a:hover{color:#ffd583;text-decoration:underline}.han-scene header a{padding:0;font-size:14px;letter-spacing:.15em}
+.hanabi :focus-visible{outline:3px solid #f99742;outline-offset:2px}
+.hanabi .han-sky:focus-visible{outline-offset:-5px}
+.hanabi button:active{transform:scale(.96)}
+.hanabi button:disabled{opacity:.45;cursor:default}
+.han-tools,.han-actions,.han-shapes,.han-row,.han-pair,.han-paints,.han-quiet,.han-desk{display:flex;align-items:center}
+.han-tools{gap:8px}
+.han-tools button,.han-quiet button{background:#071b457d;border-color:#fffbdd65;border-radius:24px;font-size:14px}
+.hanabi :is(.han-tools,.han-actions,.han-quiet) button:is(:hover,[aria-pressed=true]),.hanabi .han-tools button[aria-pressed=true]{color:var(--navy);background:var(--ivory)}
+.han-message{position:absolute;bottom:4%;left:50%;translate:-50% 0;text-align:center;width:max-content;max-width:96%;font:14px/1.5 var(--font-serif);letter-spacing:.12em;pointer-events:none}
+.han-message span:not(:empty){display:block;background:#061639cd;border-radius:2px;padding:6px 13px}
+.han-message:has([role=status]:not(:empty)) #han-tip{display:none}
+.han-desk,.han-quiet{justify-content:space-between;padding:12px 4%;border-top:1px solid #d0b88682;gap:16px;background:linear-gradient(100deg,#0b2248,#071733)}
+.han-shapes{gap:clamp(2px,1vw,25px)}
+.han-shapes button{position:relative;border-bottom:2px solid transparent;flex-direction:column;border-radius:0;min-width:50px;padding:6px 7px;gap:4px;font-size:14px;color:#cbd9ee}
+.han-shapes svg{width:36px;height:36px;stroke:currentColor;fill:none;stroke-linecap:round;transition:transform .2s}
+.han-shapes button:hover svg{transform:scale(1.15)}
+.han-shapes button:is(:hover,[aria-pressed=true]){color:var(--gold);border-bottom:2px solid var(--gold)}
+.han-actions{gap:10px}
+.han-actions button{border:1px solid var(--rule);min-height:48px}
+.han-actions i{flex:none;width:19px;height:19px;border:1px solid #e6ead0;border-radius:50%;background:linear-gradient(120deg,var(--first) 50%,var(--second) 50%)}
+.han-actions small{color:inherit;font:13px monospace}
+.han-actions button:last-child{background:var(--gold);color:var(--navy);padding:0 25px;font-weight:700}
+.han-quiet{min-height:96px;justify-content:center;gap:4vw}
+.han-quiet label{display:flex;gap:14px;align-items:center}
+.han-quiet input{accent-color:var(--gold)}
+.han-window{overscroll-behavior:contain;background:linear-gradient(113deg,#fff8e4,#f2e6ce);color:#142748;width:min(390px,94vw);margin:auto 3vw auto auto;border:none;max-height:92svh;overflow:auto;padding:23px 26px;box-shadow:0 16px 80px #00143677}
+.han-window::backdrop{background:#03122b50}
+.han-window form{position:absolute;right:14px;top:12px}
+.han-window form button{font-size:26px}
+.han-window>small{font:12px var(--font-mono);letter-spacing:.17em;color:#97502c}
+.han-window h2{font-size:24px;margin:6px 0 14px;padding-bottom:12px;border-bottom:1px dashed #ae9670}
+.han-window :is(label,.han-pair,.han-row){display:flex;align-items:center;gap:10px;justify-content:space-between}
+.han-window label{font-size:14px;min-height:46px}
+.han-window :is(input,select){background:transparent;border:1px solid #aea287;padding:3px;border-radius:3px;accent-color:#a73523}
+.han-window input[type=range]{flex:1;padding:0}
+.han-window input[type=color]{width:70px;height:35px}
+.han-window input[type=text]{width:70%;padding:5px 10px;cursor:text}
+.han-window output{font:13px monospace;min-width:42px;text-align:right}
+.han-pair{margin:6px 0}
+.han-paints{justify-content:space-between}
+.han-paints button{padding:0;width:46px}
+.han-paints i{width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 1px #132d4244}
+.han-window button:is(:enabled:hover,[aria-pressed=true]){background:#b09d7429;border-color:#a74322}
+.han-window .han-row{margin-top:14px}
+.han-row button{flex:1;border:1px solid #b3a38a}
+.han-window .han-row button:last-child:enabled:hover{background:#235092}.han-row button:last-child{color:var(--ivory);background:#102c54}
+.han-window p{font-size:14px;line-height:1.75;margin:12px 0}
+.han-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.han-strip button{padding:3px 0;font-size:13px;display:grid;gap:3px;background:#11294e;color:white}
+.han-strip button:enabled:hover{background:#28507b}
+.han-strip i{height:4px;width:50px}
+@media(max-width:1020px){.han-desk{flex-direction:column;gap:10px;padding:6px 2% 12px}.han-shapes,.han-actions{justify-content:space-between;width:min(100%,560px)}.han-shapes button{font-size:13px;min-width:44px;padding:3px 0}.han-shapes svg{width:30px;height:30px}.han-actions button:last-child{padding:0 12px}.han-actions button{flex:1;font-size:14px;padding:0 9px}.han-actions{gap:5px}.han-actions button:first-child{flex:1.45}.han-actions button:nth-child(3){flex:.78}}
+@media(max-width:600px){.han-tools{gap:3px}.han-tools button{font-size:12px;padding:0 7px}.han-scene header{padding:10px 3%}.han-scene h1{font-size:24px;margin:7px 0 3px}.han-scene header i{font-size:14px}.han-scene header a{font-size:12px}.han-message{font-size:12px}.han-shapes{gap:0}.han-quiet{flex-wrap:wrap;gap:8px 20px;padding:12px}.han-quiet span{width:100%;text-align:center;font-size:14px}.han-quiet input{width:95px}.han-window{padding:18px;margin:auto}.han-actions button{font-size:13px;padding:0 6px;gap:4px}.han-desk{padding:6px max(4px,2%) 10px}.han-actions button:last-child{padding-inline:6px}}
+@media(max-width:355px){.han-desk{padding-inline:4px}.han-actions i{width:12px;height:12px}.han-actions button:first-child{flex:1.62}.han-actions button{padding-inline:2px}.han-window{padding:12px}.han-window label{gap:4px}.han-tools button{padding-inline:4px}.han-quiet{gap:4px}.han-paints button{width:44px}}
+@media(prefers-reduced-motion:reduce){.hanabi *{transition:none!important}}

@@ -1,0 +1,63 @@
+---
+layout: default
+title: 河湾花火
+permalink: /fireworks/
+image: /assets/images/series/winterbank.webp
+description: 在河湾镇的桥边放一场烟花，或等一夜雪。
+---
+<section class="hanabi" data-no-decode aria-label="河湾花火">
+  <div class="han-scene">
+    <canvas class="han-sky" tabindex="0" role="button" aria-label="燃放烟花。方向键瞄准，空格或回车发射" aria-describedby="han-tip"></canvas>
+    <header>
+      <div><a href="/map/">← 河湾镇</a><h1>河湾花火</h1><i lang="en">A night by the river.</i></div>
+      <div class="han-tools">
+        <button data-h="snow" aria-pressed="false">❅　雪夜</button>
+        <button data-h="sound" aria-pressed="false">音效关</button>
+        <button data-h="photo" title="保存此刻的画面">留影 ↓</button>
+      </div>
+    </header>
+    <div class="han-message"><span id="han-tip">点亮天空　·　按住拖动，连续燃放</span><span role="status"></span></div>
+  </div>
+  <div class="han-desk">
+    <div class="han-shapes" role="group" aria-label="烟花样式">
+    {% assign flowers = '千轮,垂柳,星环,山茶,心形,雪晶,写字' | split: ',' %}
+    {% for flower in flowers %}<button data-kind="{{ forloop.index0 }}" aria-pressed="false"><svg viewBox="-22 -22 44 44" aria-hidden="true"></svg>{{ flower }}</button>{% endfor %}
+    </div>
+    <div class="han-actions">
+      <button data-h="mix" aria-haspopup="dialog"><i></i>调色与花型</button>
+      <button data-h="score" aria-haspopup="dialog">编排 <small>0</small></button>
+      <button data-h="auto" aria-pressed="false">自动</button>
+      <button data-h="fire">燃放 ↗</button>
+    </div>
+  </div>
+  <div class="han-quiet" hidden>
+    <span>慢慢划过夜空，雪会跟着光走。</span>
+    <label>雪量 <input type="range" min="1" max="10" value="6" data-val="snow"></label>
+    <button data-h="back">回到花火 ↗</button>
+  </div>
+  <dialog class="han-window" aria-labelledby="han-recipe">
+    <form method="dialog"><button aria-label="关闭调色与花型">×</button></form>
+    <small>RIVERBEND　 /　01</small><h2 id="han-recipe">调色与花型</h2>
+    <div class="han-paints" role="group" aria-label="预设配色"></div>
+    <div class="han-pair"><label>花芯<input type="color" data-val="inner"></label><label>外焰<input type="color" data-val="outer"></label></div>
+    <label>大小<input type="range" data-val="size" min="45" max="155"><output></output></label>
+    <label>密度<input type="range" data-val="density" min="40" max="180" step="5"><output></output></label>
+    <label>余晖<input type="range" data-val="life" min="12" max="50"><output></output></label>
+    <label>风向<input type="range" data-val="wind" min="-10" max="10"><output></output></label>
+    <div class="han-pair"><label>质感<select data-val="ink"><option>套色</option><option>金粉</option><option>星芒</option></select></label>
+    <label>连发<select data-val="volley"><option value="1">单发</option><option value="3">三连</option><option value="5">五连</option></select></label></div>
+    <label class="han-type">文字烟花<input data-val="word" type="text" maxlength="8" placeholder="最多 8 个字"></label>
+    <div class="han-row"><button data-h="reset">恢复默认</button><button data-h="test">试放一发 ↗</button></div>
+  </dialog>
+  <dialog class="han-window han-score" aria-labelledby="han-cut">
+    <form method="dialog"><button aria-label="关闭编排">×</button></form>
+    <small>RIVERBEND　 /　02</small><h2 id="han-cut">我的花火大会</h2>
+    <p>点「开始编排」后在天空燃放。每一格都记住了落点、配色和花型，最多 12 格。</p>
+    <div class="han-strip"></div>
+    <p class="han-empty">还没有片段。先给第一朵烟花选个位置。</p>
+    <label>间隔<input type="range" data-val="gap" min="3" max="35"><output></output></label>
+    <div class="han-row"><button data-h="undo">撤回一格</button><button data-h="clear">清空</button></div>
+    <div class="han-row"><button data-h="record">开始编排</button><button data-h="play">播放全片</button></div>
+    <p role="status"></p>
+  </dialog>
+</section>

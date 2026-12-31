@@ -13,7 +13,7 @@ caption: 河湾镇，日落以后。
 # 唱片中心图
 record: series/player.webp
 
-# 阅读背景。留空时优先使用文章封面，再按标签选景，也可填 series/riverbend.webp
+# 阅读背景。留空时使用 assets/background.webp，文件不存在时回退到文章封面，也可填 series/riverbend.webp
 reading: ""
 
 # 段落进入视野时逐字解码。和开场分别控制。

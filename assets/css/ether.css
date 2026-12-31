@@ -40,6 +40,9 @@ html[data-light=night] { --tint:linear-gradient(#081837e0,#192748c4 38%,#4452849
 .overture::after,#meadow::after { content:""; position:absolute; inset:0; pointer-events:none; background:var(--tint); z-index:-1 }
 #meadow::after { z-index:2; opacity:.55 }
 body.with-wallpaper #meadow[data-automatic]::after { opacity:1 }
+@media (max-width:760px) {
+  body.with-wallpaper:has(.wallpaper[data-default="/assets/background.webp"]) #meadow[data-automatic][data-scene="image"] { background-position:88% center }
+}
 .overture>.spread { z-index:1 }
 .window-rain { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; background:linear-gradient(#415b7250,#1a3b4955) }
 #meadow .window-rain { z-index:3 }

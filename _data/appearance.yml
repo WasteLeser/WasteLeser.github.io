@@ -1,9 +1,9 @@
 # 公开外观。图片路径从 assets/images/ 开始，文件名区分大小写。
 # 首页大图。横纵位置从左上角起算，50% 50% 表示居中。
-cover: fields/summer.webp
-cover_alt: 夏日稻田里，戴耳机的人望向远处驶过的列车
-position: "66% 25%"
-mobile_position: "66% 50%"
+cover: fields/riverbend-ether.webp
+cover_alt: 蓝色拼贴画《以太穿过河湾镇》，白色列车驶过河桥，飞鸟掠过巨大的唱片
+position: "100% 50%"
+mobile_position: "68% 50%"
 
 # 明信片与选读配图
 postcard: fields/river.webp

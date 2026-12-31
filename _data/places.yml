@@ -1,6 +1,6 @@
-- {name: 邮局, note: 时间胶囊, url: /letters/, x: 18, y: 29}
-- {name: 图书馆, note: 小说与长文, url: /works/, x: 49, y: 22}
-- {name: 工作室, note: 编程笔记, url: /notes/, x: 82, y: 35}
-- {name: 河边, note: 随笔, url: /essays/, x: 17, y: 72}
-- {name: 唱片店, note: 音乐与故事, url: /records/, x: 51, y: 83}
-- {name: 照相馆, note: 影像与插画, url: /media/, x: 82, y: 77}
+- {name: 邮局, note: 时间胶囊, url: /letters/, x: 18, y: 29, letter: 有些话，想隔一段时间再读。挑一个未来的日子，把今天寄过去。, action: 写一封信}
+- {name: 图书馆, note: 小说与长文, url: /works/, x: 49, y: 22, letter: 河湾镇最早的那场雨，至今还夹在一本书里。, action: 翻开作品集}
+- {name: 工作室, note: 编程笔记, url: /notes/, x: 82, y: 35, letter: 半夜，窗户里还有一格光。桌上摊着试过又改掉的代码。, action: 翻看笔记}
+- {name: 河边, note: 随笔, url: /essays/, x: 17, y: 72, letter: 把车停在桥头，听一听那些没写成长篇的小事。, action: 读一篇随笔}
+- {name: 唱片店, note: 音乐与故事, url: /records/, x: 51, y: 83, letter: 把耳机分给你一边。上一首刚好放完了。, action: 挑一张唱片}
+- {name: 照相馆, note: 影像与插画, url: /media/, x: 82, y: 77, letter: 一卷还没有冲完的夏天。推开门之前，先把灯关上。, action: 走进暗房}

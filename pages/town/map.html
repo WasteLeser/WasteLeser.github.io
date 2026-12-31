@@ -3,14 +3,61 @@ layout: default
 title: 河湾镇记忆地图
 permalink: /map/
 ---
-<section class="container atlas">
-  <header class="section-head"><h1 class="section-title">河湾镇记忆地图</h1><a class="section-more" href="/stories/riverbend/">读镇上的故事 →</a></header>
-  <div class="town-caption">{% include site/season.html %}<span data-season-caption></span></div>
-  <nav class="town" aria-label="河湾镇六处地点">
+<section class="bay" data-no-decode aria-label="河湾镇记忆地图">
+  <header><h1>河湾镇 <i lang="en">Riverbend</i></h1>
+    <div class="bay-dials">
+      <button data-hour title="切换全站光线">跟随时间</button>
+      {% include site/season.html %}
+      <button data-weather aria-pressed="false">下雨</button>
+    </div>
+  </header>
+  <div class="bay-stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="bay-shower"></div>
+    <nav aria-label="河湾镇六处地点">
     {% for place in site.data.places %}
-    <a href="{{ place.url }}" style="--x:{{ place.x }}%;--y:{{ place.y }}%">
-      <span>{{ place.name }}</span><small>{{ place.note }}</small>
-    </a>
+      <a href="{{ place.url }}" class="bay-house" data-station="{{ forloop.index }}" data-letter="{{ place.letter | escape }}" data-action="{{ place.action | escape }}" style="--col:{{ forloop.index0 | modulo: 3 }};--row:{{ forloop.index0 | divided_by: 3 }}">
+        <span class="bay-model" aria-hidden="true"></span>
+        <strong><b>0{{ forloop.index }}</b>{{ place.name }}<small>{{ place.note }}</small></strong>
+      </a>
     {% endfor %}
-  </nav>
+    </nav>
+    <div class="bay-rail">
+      <button aria-label="拖动列车选站"><span aria-hidden="true"></span></button>
+      <output class="rail-note"></output>
+      <span class="rail-help">← 拖动列车选站 →</span>
+    </div>
+    <button class="bay-bottle" aria-haspopup="dialog">
+      <svg viewBox="0 0 64 44" width="56" height="40" aria-hidden="true"><path fill="#f6f3cb" d="M0 33q8-4 17 0t20 0 24 0l-9 3H6zM13 40h33v1H13z"/><g transform="translate(32 22) rotate(57)"><rect x="-5" y="-23" width="10" height="10" fill="#b45827"/><path d="M-6-16H6v8Q12-5 12 2V17H-12V2Q-12-5-6-8Z" fill="#5cf2ce" stroke="#133c45" stroke-width="2"/><rect x="-7" y="-2" width="14" height="16" fill="#fff4cf"/><path stroke="#b14527" stroke-width="3" d="M-7 5H7"/><path stroke="white" stroke-width="2" d="M-8 0V12"/></g></svg>
+      <span>捞起漂流瓶</span>
+    </button>
+    <div class="bay-stamp"><time></time>　/　<span data-season-caption></span></div>
+  </div>
+  <footer>
+    <button data-train>▷　搭下一班车</button>
+    <button data-pass aria-haspopup="dialog">我的车票</button>
+    <button data-kept aria-haspopup="dialog">收藏的瓶子</button>
+    <a href="/stories/riverbend/">读镇上的故事 ↗</a>
+  </footer>
+  <dialog class="passbook" aria-label="河湾镇车票">
+    <form method="dialog"><button aria-label="收起车票">×</button></form>
+    <div class="stubs"><small>RIVERBEND　/　河湾线</small><div></div></div>
+    <div class="ticket">
+      <div class="station-art" aria-hidden="true"></div>
+      <div class="station-note" aria-live="polite"><small></small><h2></h2><p></p></div>
+      <button class="punch" aria-pressed="false">盖章</button>
+      <a></a>
+    </div>
+    <div class="journey"><button data-stop-prev>← 上一站</button><span role="status"></span><button data-stop-next>下一站 →</button></div>
+  </dialog>
+  <p class="ether-status" role="status"></p>
+  {% include home/frames.html frame_class="bay-data" %}
+  <dialog class="bay-letter" aria-label="漂流瓶">
+    <form method="dialog"><button>关闭 ×</button></form>
+    <small>河湾镇　/　漂流瓶</small>
+    <blockquote></blockquote>
+    <a></a>
+    <div><button data-save>收藏</button><button data-another>再捞一个</button></div>
+    <p role="status"></p>
+  </dialog>
 </section>

@@ -11,7 +11,7 @@ Journal.page(({on, interval}) => {
   };
   const selects = [...document.querySelectorAll('[data-season-choice]')];
   const art = [...document.querySelectorAll('img[src*="/assets/images/riverbend.svg"]')];
-  const map = document.querySelector('.town');
+  const map = document.querySelector('.bay');
   const memory = document.getElementById('anniversary');
   const books = memory ? JSON.parse(document.getElementById('library').textContent) : [];
   const key = 'town:season';
@@ -23,7 +23,7 @@ Journal.page(({on, interval}) => {
     selects.forEach(el=>{el.value=choice});
     const month=Number(date.slice(5,7));
     const season=choice==='auto'?['winter','spring','summer','autumn'][Math.floor(month%12/3)]:choice;
-    if (map) map.style.setProperty('--map-art','url("/assets/images/town.svg'+(season==='off'?'':'#'+season)+'")');
+    if (map && map.dataset.season!==season) map.dataset.season=season;
     const caption=document.querySelector('[data-season-caption]');
     if(caption) caption.textContent=seasons[season];
     art.forEach(img=>{

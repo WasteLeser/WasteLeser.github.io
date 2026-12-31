@@ -1,0 +1,58 @@
+<section id="listening" aria-label="随身唱机">
+  <div class="spread listening-grid">
+    <div class="listening-copy">
+      <p class="headphones" lang="en">HEADPHONES RECOMMENDED</p>
+      {% if page.url == '/records/' %}<h1>{% else %}<h2>{% endif %}
+        Stay here<br>for a song.
+      {% if page.url == '/records/' %}</h1>{% else %}</h2>{% endif %}
+      <p class="invitation">戴上耳机，选一首歌。<br>等这班列车开过去。</p>
+      <p class="sleeve-note">我挺喜欢这样的独处。世界小到只有一张床，偏偏允许另一个人从耳机里进来。</p>
+      <a class="liner-source" href="/posts/2026/12/27/noise-cancellation/#line-298">——《降噪》</a>
+      <p class="lamp">站内翻页，音乐会继续。</p>
+      <nav aria-label="继续听"><a class="ink-link" href="/radio/">深夜电台 ↗</a><a class="ink-link" href="/player/">复古 MP3 ↗</a></nav>
+    </div>
+
+    <section class="turntable" aria-label="河湾镇 CD 播放器" data-no-decode>
+      <header class="deck-top">
+        <span>RIVERBEND　/　PORTABLE CD</span>
+        <button type="button" data-lid aria-pressed="false" aria-label="打开唱机盖">▴ OPEN LID</button>
+      </header>
+      <div class="track-screen">
+        <span class="lamp" role="status" data-spin-status>READY</span>
+        <time data-counter-time>00:00 / --:--</time>
+      </div>
+      <div class="disc-views" role="group" aria-label="切换唱机画面">
+        <button data-view="disc" aria-label="唱片 THE DISC" aria-pressed="true">THE DISC</button>
+        <button data-view="field" aria-label="田野 THE FIELD" aria-pressed="false">THE FIELD</button>
+        <button data-view="waves" aria-label="波形 THE WAVES" aria-pressed="false">THE WAVES</button>
+      </div>
+      <div class="disc-stage" aria-hidden="true">
+        <div class="disc-well" data-face="disc">
+          <div class="laser-disc">
+            <b>R</b><small>河 湾 镇</small><i>RB　/　01</i>
+          </div>
+          <div class="disc-lid"></div>
+        </div>
+        <div class="sound-field" data-face="field" hidden>
+          <img src="/assets/images/{{ site.data.appearance.cover | escape }}" alt="" loading="lazy">
+        </div>
+        <canvas data-face="waves" width="960" height="386" hidden></canvas>
+      </div>
+      <h3 data-song-name>随身唱机</h3>
+      <div class="disc-identity"><span data-disc-number>RIVERBEND</span><button data-disc-like aria-label="收藏当前歌曲" aria-pressed="false">♡</button></div>
+      <div class="disc-meter" aria-hidden="true">{% for bar in (1..14) %}<i style="--n:{{ bar }}"></i>{% endfor %}</div>
+      <div class="spin-buttons" role="group" aria-label="播放控制">
+        <button data-spin="prev" aria-label="上一首">◀◀ PREV</button>
+        <button data-spin="play" aria-label="播放" aria-pressed="false">▶ PLAY</button>
+        <button data-spin="stop" aria-label="停止并回到曲首">■ STOP</button>
+        <button data-spin="next" aria-label="下一首">NEXT ▶▶</button>
+      </div>
+      <p role="status" data-spin-error></p>
+      <input type="range" aria-label="唱机播放进度" data-disc-seek min="0" max="0" value="0" step=".1" disabled>
+      <label class="disc-level">OUTPUT VOL. <input type="range" aria-label="唱机音量" data-disc-volume min="0" max="1" step=".01" value=".5"><output>50%</output></label>
+      <div class="catalog-title"><span>RIVERBEND　/　曲目</span><button type="button" data-disc-filter aria-pressed="false">只看收藏</button></div>
+      <ol class="disc-catalog" aria-label="唱片曲目"></ol>
+      <p class="disc-empty" hidden>还没有收藏。点曲名旁的心形来收藏歌曲。</p>
+    </section>
+  </div>
+</section>

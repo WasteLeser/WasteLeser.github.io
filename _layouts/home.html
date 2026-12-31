@@ -108,23 +108,5 @@ layout: default
 </section>
 
 {% unless paginator.previous_page %}
-<section id="listening" aria-label="听歌">
-  <div class="spread listening-grid">
-    <div>
-      <p>深夜电台</p>
-      <h2>戴上耳机，<br>听一首歌。</h2>
-      <p class="intro">我挺喜欢这样的独处。世界小到只有一张床，偏偏允许另一个人从耳机里进来。</p>
-      <a class="ink-link" href="/radio/">收听电台 <span aria-hidden="true">↗</span></a>
-      <a class="ink-link" href="/player/">复古 MP3 <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="turntable">
-      <div class="track-screen"><span data-spin-status>随身听</span><b data-song-name></b></div>
-      <div class="field-record" aria-hidden="true"><img src="/assets/images/{{ look.record | escape }}" alt="" loading="lazy"></div>
-      <div class="spin-buttons" hidden>
-        <button data-spin="prev">上一首</button><button data-spin="play">播放</button><button data-spin="next">下一首</button>
-      </div>
-      <p role="status" data-spin-error></p>
-    </div>
-  </div>
-</section>
+{% include music/listening.html %}
 {% endunless %}

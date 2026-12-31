@@ -12,6 +12,7 @@
 | 改近况、菜单或地图 | [近况](_data/now.yml)　[导航](_data/navigation.yml)　[地点](_data/places.yml) |
 | 加音乐或影像 | [曲库](assets/music/)　[曲名](_data/music.yml)　[照片和视频](assets/gallery/) |
 | 管理记忆暗房 | [影像目录](assets/gallery/) |
+| 改随身唱机的文字和排版 | [音乐区](_includes/music/listening.html)　[样式](assets/css/disc.css) |
 | 改电台摘录 | [fragments.yml](_data/fragments.yml) |
 
 **改好后提交到 `main`**，等 GitHub Actions 的部署任务成功。图片菜单可分别调整动态封面、开场、逐段解码、失真和高光。“更换封面”和“选择背景图”只改变当前浏览器。

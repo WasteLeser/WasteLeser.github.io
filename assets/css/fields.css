@@ -78,7 +78,7 @@ body .overture .letter-open {
 .letter-open i { font-style:normal }
 .overture .letter-open:is(:hover,:focus-visible) { translate:0 -6px; rotate:0deg; box-shadow:var(--print) }
 .overture .letter-open:active { scale:.97 }
-.opening a:first-child:hover,.spin-buttons button:hover { color:var(--pine); background:var(--sprout) }
+.opening a:first-child:hover { color:var(--pine); background:var(--sprout) }
 .credits a:hover,.opening a:last-child:hover,.ink-link:hover,.journal-shelf .section-more:hover { translate:0 -3px; box-shadow:inset 0 -2px currentColor }
 .feature-story,.listening-grid { display:grid; grid-template-columns:minmax(0, .84fr) minmax(0,1.16fr); gap:8%; padding-block:clamp(80px,10vw,170px); font:15px/1.8 var(--font-serif) }
 .feature-story h2,.journal-shelf .section-title,.listening-grid h2 { font:400 clamp(36px,4.2vw,75px)/1.28 var(--font-serif); margin:24px 0 32px; letter-spacing:-.045em; overflow-wrap:break-word; min-width:0 }
@@ -101,7 +101,7 @@ body .overture .letter-open {
 .negative>img,.negative:before { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; transition:filter .2s }
 .negative:before { content:''; background:var(--caption); z-index:-1 }
 .negative h2 { font:400 clamp(20px,1.9vw,32px)/1.45 var(--font-serif); min-width:0; overflow-wrap:anywhere }
-.negative h2 button,.spin-buttons button { font:inherit; color:inherit; background:none; cursor:pointer; border:none }
+.negative h2 button { font:inherit; color:inherit; background:none; cursor:pointer; border:none }
 .negative h2 button { width:100%; padding:26px; display:flex; align-items:center; justify-content:space-between; text-align:left; gap:14px; text-shadow:var(--type-shadow) }
 .negative button:disabled { opacity:1 }
 .negatives.interactive { flex-wrap:nowrap }
@@ -119,26 +119,6 @@ body .overture .letter-open {
 .exposure p { margin:6px 0 14px; max-width:24em }
 .exposure .bookmark { margin-left:auto; color:var(--field-paper) }
 .exposure .continue { color:var(--field-paper); display:inline-flex; align-items:center; min-height:44px }
-#listening { background:var(--pine); color:var(--field-paper) }
-.listening-grid { padding-block:0; align-items:center }
-.listening-grid .intro { color:var(--fog) }
-.turntable { background:var(--forest); border:1px solid var(--record-edge); padding:clamp(19px,2.8vw,54px); border-radius:12px; box-shadow:var(--print) }
-.track-screen,.spin-buttons { display:flex; align-items:center; gap:12px }
-.track-screen { justify-content:space-between; background:var(--screen); padding:12px 18px; border:1px solid var(--record-edge); font:14px/1.6 var(--font-mono); color:var(--sprout) }
-.track-screen span { flex-shrink:0 }
-.track-screen b { font-weight:400; text-align:right; overflow-wrap:anywhere }
-.field-record { width:min(68%,308px); margin:30px auto; border-radius:50%; aspect-ratio:1; box-shadow:var(--print); border:4px solid var(--darkroom); display:grid; place-items:center; background:var(--gloss),var(--grooves) }
-.field-record img { grid-area:1/1; width:43%; aspect-ratio:1; object-fit:cover; border-radius:50% }
-.field-record:after { content:""; grid-area:1/1; width:4%; aspect-ratio:1; border-radius:50%; background:var(--pine); border:2px solid var(--silver) }
-@media(prefers-reduced-motion:no-preference) {
-  .spinning .field-record img { animation:spin-label 6s linear infinite }
-  @keyframes spin-label { to { rotate:1turn } }
-}
-.spin-buttons { justify-content:center; gap:8px }
-.spin-buttons button { border:1px solid var(--record-edge); padding:8px 18px; min-height:44px }
-.spin-buttons [data-spin=play] { background:var(--sprout); color:var(--pine) }
-.spin-buttons [data-spin=play]:hover { background:var(--field-paper) }
-[data-spin-error]:not(:empty) { margin-top:14px; text-align:center }
 .page-title,.post-title { font-family:var(--font-serif); font-weight:400; letter-spacing:-.035em; line-height:1.35 }
 .post-header .post-title { font-size:clamp(34px,4.3vw,59px) }
 .page-header .page-title { font-size:clamp(36px,4.3vw,59px) }
@@ -187,7 +167,6 @@ body .overture .letter-open {
   .feature-story,.listening-grid { gap:28px }
   .opening .first-line { text-wrap:pretty }
   .feature-story .recent a { font-size:16px }
-  .spin-buttons button { padding-inline:11px; font-size:14px }
   .journal-shelf .section-title { font-size:32px }
   .negative .exposure { font-size:16px }
 }
@@ -196,7 +175,6 @@ body .overture .letter-open {
   .brand-title small { font-size:10px }
   .site-header .site-header-inner { width:98% }
   .ink-link { margin-right:15px; gap:14px }
-  .spin-buttons button { padding-inline:7px }
 }
 
 body:not(:has(#meadow-view[open])) #meadow[data-automatic]:not([data-scene=image]) { opacity:.13 }

@@ -98,6 +98,8 @@ description: "天快黑时，桥上来了一辆慢车。"
 
 ## 管理音乐与影像
 
+首页听歌区和 [唱片店](pages/music/records.html) 共用 [随身唱机模板](_includes/music/listening.html)。这里可以改左栏文字、标题和链接。唱片外观见 [disc.css](assets/css/disc.css)，曲目和音量跟随顶栏播放器。波形是跟随播放时间与音量的动画。
+
 - 把有权发布的音频放进 [`assets/music/`](assets/music/)。[曲名表](_data/music.yml) 用不带扩展名的文件名作键。电台、MP3、首页唱片和顶部播放器共用同一份曲库。
 - [电台摘录](_data/fragments.yml) 每条依次填写文章的 `art`、段落 ID 和原文。正文增删段落后，点“读原文”核对位置。
 - 上传照片和视频到 [`assets/gallery/`](assets/gallery/) 后，影像页会自动收录。公开前检查定位信息、姓名和聊天记录。

@@ -3,8 +3,9 @@ layout: default
 title: 唱片店
 permalink: /records/
 ---
-<section class="container station">
-  <header class="page-header"><h1 class="page-title">唱片店</h1><p class="page-desc">听歌，也读一读歌里的故事。</p></header>
+{% include music/listening.html %}
+<section class="container station" id="liner-notes">
+  <header class="page-header"><h2 class="page-title">唱片背面</h2><p class="page-desc">听歌，也读一读歌里的故事。</p></header>
   <div class="record-stories">
     {% for item in site.posts %}{% if item.art == 'player' or item.art == 'tape' %}
     <article>

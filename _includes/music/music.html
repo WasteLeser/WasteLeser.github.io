@@ -27,25 +27,8 @@
   </summary>
   <div class="music-panel">
     <div class="record-info">
-      <div class="sleeve" aria-hidden="true">
-        <div class="vinyl"></div>
-        <svg viewBox="0 0 100 100" width="84" height="84">
-          <defs>
-            <linearGradient id="sky" x2="0" y2="1">
-              <stop stop-color="#804254"/><stop offset=".72" stop-color="#ffac71"/><stop offset="1" stop-color="#fee7a9"/>
-            </linearGradient>
-          </defs>
-          <rect width="100" height="100" fill="url(#sky)"/>
-          <circle cx="63" cy="49" r="16" fill="#fff1c4"/>
-          <path fill="#974949" d="M0 40 20 46 41 56 58 60 100 52V70H0"/>
-          <path fill="#552e40" d="M0 53 29 57 45 63 72 57 100 48V68H0"/>
-          <path fill="#db7954" d="M0 64H100V100H0z"/>
-          <path stroke="#ffd48c" d="M40 66h39m-28 3h19m-24 3h29m-17 4h22m-36 3h21m-6 4h9"/>
-          <path fill="#251f30" d="M0 59 18 68 23 74 41 76 63 94 100 71V100H0"/>
-          <path d="M20 27q4 0 6 3 1-4 6-5m-2-5q3 0 4 2 2-3 5-3" fill="none" stroke="#392938" stroke-width="1.4"/>
-        </svg>
-      </div>
-      <div><small>随身听</small><strong data-track-title>{{ first_title | default: '音乐' | escape }}</strong></div>
+      <div class="mini-well" aria-hidden="true"><div class="laser-disc"><b>R</b></div></div>
+      <div><small>RIVERBEND　/　CD</small><strong data-track-title>{{ first_title | default: '音乐' | escape }}</strong></div>
     </div>
     <audio controls preload="none" aria-label="{{ first_title | default: '音乐' | escape }}"{% if first_track != '' %} src="{{ first_track.path | relative_url }}"{% endif %}></audio>
     <div class="deck" hidden>
@@ -93,7 +76,7 @@
         {% if first_track == '' %}<li class="playlist-empty">把音频文件放进 assets/music/ 就会出现在这里。</li>{% endif %}
       </ol>
     </div>
-    <nav class="music-links" aria-label="音乐空间"><a class="to-player" href="/player/">复古 MP3</a><a class="to-radio" href="/radio/">深夜电台</a></nav>
+    <nav class="music-links" aria-label="音乐空间"><a href="/records/" class="to-records">随身唱机</a><a class="to-player" href="/player/">复古 MP3</a><a class="to-radio" href="/radio/">深夜电台</a></nav>
     <a href="{% if first_track != '' %}{{ first_track.path | relative_url }}{% endif %}" hidden>无法播放，打开音频文件</a>
   </div>
 </details>

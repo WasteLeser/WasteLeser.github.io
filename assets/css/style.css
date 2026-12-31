@@ -214,18 +214,6 @@ input {
 .record-info { display:flex; align-items:center; gap:17px; margin-bottom:16px }
 .record-info small { display:block; letter-spacing:.28em; color:var(--accent-strong); margin-bottom:4px }
 .record-info strong { font:600 clamp(16px,5vw,20px)/1.5 "Songti SC","SimSun",serif; letter-spacing:.05em }
-.sleeve { width:114px; position:relative; flex-shrink:0 }
-.sleeve svg { position:relative; border-radius:5px; box-shadow:1px 4px 10px #240d013d }
-.vinyl {
-  position:absolute; right:0; top:2px; width:80px; height:80px; border-radius:50%;
-  background:radial-gradient(circle,#fff 3%,#da7c54 4% 28%,transparent 29%),
-    repeating-radial-gradient(#19182066 0 1px,transparent 1px 3px),
-    conic-gradient(#111015,#555059,#17151a 22%,#131215 50%,#655d62,#121115 74%);
-  box-shadow:1px 3px 6px #0003;
-}
-@media (prefers-reduced-motion:no-preference) {
-  .playing[open] .vinyl { animation:spin-record 6s linear infinite }
-}
 @keyframes spin-record { to { transform:rotate(360deg) } }
 .music-panel audio { width:100% }
 .deck input {

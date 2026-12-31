@@ -16,7 +16,7 @@ Journal.page(({on}) => {
   }
   async function picture({title,art},quote){
     const image=new Image();
-    image.src=art==='riverbend'?'/assets/images/riverbend.svg':'/assets/editions/'+art+'.svg';
+    image.src='/assets/images/series/'+(art||'paper')+'.webp';
     try{await image.decode()}catch{tell('插画未能加载，请稍后再试。');return}
     const canvas=document.createElement('canvas');
     const ctx=canvas.getContext('2d');
@@ -33,7 +33,7 @@ Journal.page(({on}) => {
     canvas.height=610+lines.length*82;
     ctx.fillStyle=art==='tape'?'#e1e9de':'#fbf2df';
     ctx.fillRect(0,0,1080,canvas.height);
-    ctx.drawImage(image,390,48,300,art==='riverbend'?172:250);
+    ctx.drawImage(image,390,48,300,169);
     ctx.fillStyle='#bd4c33';ctx.font='128px Georgia';ctx.fillText('“',96,342);
     ctx.fillStyle='#193741';ctx.font=font;
     lines.forEach((s,i)=>ctx.fillText(s,120,400+i*82));

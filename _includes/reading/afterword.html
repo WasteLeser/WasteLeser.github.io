@@ -1,5 +1,5 @@
 <section class="afterword" data-art="{{ page.art | default: 'paper' }}">
-  <img alt="" loading="lazy" src="{% if page.art == 'riverbend' %}/assets/images/riverbend.svg{% else %}/assets/editions/{{ page.art | default: 'paper' }}.svg{% endif %}">
+  <img alt="" loading="lazy" src="{% include reading/cover.html story=page %}">
   <p>{% case page.art %}
     {% when 'tape' %}后来忙着笑了。
     {% when 'player' %}你还记得那时的下一首歌吗？

@@ -18,7 +18,7 @@ layout: default
     </div>
     {% if lead %}
     <button type="button" class="letter-open" aria-label="打开河湾镇的明信片" aria-haspopup="dialog" hidden>
-      <img src="/assets/images/{{ look.postcard | escape }}" alt="" width="1536" height="1024">
+      <img src="/assets/images/{{ look.postcard | escape }}" alt="" width="1672" height="941">
       <span>来自河湾镇的明信片 <i aria-hidden="true">↗</i></span>
     </button>
     {% endif %}
@@ -43,14 +43,14 @@ layout: default
     <a href="{{ lead.url }}" class="ink-link">读下去 <span aria-hidden="true">↗</span></a>
   </div>
   <figure>
-    <img loading="lazy" src="{% include reading/cover.html story=lead %}" width="1536" height="1024" alt="{{ lead.title | escape }}">
+    <img loading="lazy" src="{% include reading/cover.html story=lead %}" width="1672" height="941" alt="{{ lead.title | escape }}">
     <figcaption>{{ look.caption | escape }}</figcaption>
     {% include home/recent.html %}
   </figure>
   <dialog class="postcard" aria-label="河湾镇来信">
     <div class="postage">
       <span>河湾镇<br>{{ lead.date | date: '%Y.%m.%d' }}</span>
-      <img src="{{ '/assets/images/riverbend.svg' | relative_url }}" alt="">
+      <img src="{{ '/assets/images/series/paper.webp' | relative_url }}" alt="">
     </div>
     <p>给路过河湾镇的人</p>
     <p class="letter-lines">“那时镇上还没有‘云’这个词，人们说到山那边的机房，须抬起手指一指；说到‘未来’，也须指一指。”</p>

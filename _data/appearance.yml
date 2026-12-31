@@ -6,14 +6,14 @@ position: "100% 50%"
 mobile_position: "68% 50%"
 
 # 明信片与选读配图
-postcard: fields/river.webp
-postcard_alt: 河堤上的自行车，远处的桥和傍晚亮起的屋灯
+postcard: series/riverbend.webp
+postcard_alt: 落日下的河桥和自行车，蓝绿色河面上飞过白鸟
 caption: 河湾镇，日落以后。
 
 # 唱片中心图
-record: fields/song.webp
+record: series/player.webp
 
-# 阅读背景。留空时按文章标签选景，也可填 fields/river.webp
+# 阅读背景。留空时优先使用文章封面，再按标签选景，也可填 series/riverbend.webp
 reading: ""
 
 # 段落进入视野时逐字解码。和开场分别控制。

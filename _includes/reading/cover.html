@@ -12,7 +12,7 @@
 {%- endfor -%}
 {%- if photo -%}{{ photo.path | relative_url | escape }}
 {%- elsif story.still -%}/assets/images/{{ story.still | escape }}
-{%- elsif story.art and site.data.sleeves[story.art] -%}/assets/covers/prints/{{ story.art }}.svg
+{%- elsif story.art and site.data.sleeves[story.art] -%}/assets/images/series/{{ story.art }}.webp
 {%- elsif story.image -%}{{ story.image | escape }}
 {%- else -%}/assets/images/{{ site.data.appearance.postcard | escape }}
 {%- endif -%}

@@ -48,7 +48,7 @@ mobile_position: "70% 50%"
 | `record` | 首页唱片中心 |
 | `reading` | 文章及普通页面的默认背景。填 `fields/evening.jpg` 或留空 `""` |
 
-读者手动选的背景优先，其次是文章头的 `background`，然后是 `reading` 或旧的 `assets/background.webp`，最后才按 [标签配置](_data/backgrounds.yml) 选景。没有匹配时用草地。点“跟随文章”会清除读者固定的阅读背景。
+读者手动选的背景优先，其次是文章头的 `background`，然后是 `reading` 或旧的 `assets/background.webp`，再用文章封面或音乐页配图，最后按 [标签配置](_data/backgrounds.yml) 选景。没有匹配时用草地。点“跟随文章”会清除读者固定的阅读背景。
 
 ## 调整黑白解码
 

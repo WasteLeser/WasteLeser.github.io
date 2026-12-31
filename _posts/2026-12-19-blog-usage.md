@@ -1,6 +1,6 @@
 ---
 art: paper
-image: /assets/editions/paper.png
+image: /assets/images/series/paper.webp
 title: "博客使用说明：如何上传日志和随笔"
 date: 2026-12-19 12:00:00 +0800
 categories: [notes]

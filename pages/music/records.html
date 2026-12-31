@@ -9,7 +9,7 @@ permalink: /records/
   <div class="record-stories">
     {% for item in site.posts %}{% if item.art == 'player' or item.art == 'tape' %}
     <article>
-      <img src="/assets/editions/{{ item.art }}.svg" width="125" alt="">
+      <img src="{% include reading/cover.html story=item %}" width="125" alt="">
       <h2><a href="{{ item.url }}">{{ item.title | escape }}</a></h2>
       <p>{{ item.description | escape }}</p>
       {% if item.music %}<button data-album="{{ item.music | escape }}">播放配乐 · {{ site.data.music.titles.youth }}</button>{% endif %}

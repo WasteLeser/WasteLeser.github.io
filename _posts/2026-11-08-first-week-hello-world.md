@@ -1,6 +1,6 @@
 ---
 art: terminal
-image: /assets/editions/terminal.png
+image: /assets/images/series/terminal.webp
 title: "第一周学习记录：Hello World"
 date: 2026-11-08 06:18:00 +0800
 categories: [notes]

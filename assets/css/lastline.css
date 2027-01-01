@@ -1,0 +1,122 @@
+body:has(.lastline) .site-main{margin:0!important;padding:0!important}
+body:has(.lastline) .site-footer{display:none}
+.bay>footer a.last-line{margin:0;background:#ffdd9d;color:#141e40}
+@media(max-width:740px){.bay>footer:has(a.last-line){display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:linear-gradient(transparent,#01153d 52%)}.bay>footer .night-wharf{order:0!important}.bay>footer>a.last-line{order:-2}.bay>footer:has(a.last-line)>:is(button,a){font-size:12px;padding-inline:1px;min-height:44px;min-width:0;margin:0;border-radius:4px;white-space:nowrap}}
+.lastline{--gold:#ffda93;--paper:#ffefd0;--ink:#111b32;--rust:#ae3624;height:calc(100svh - var(--head-size,78px));min-height:555px;display:flex;flex-direction:column;background:var(--ink);color:var(--paper);font:16px/1.45 var(--font-serif);isolation:isolate}
+.lastline [hidden]{display:none!important}
+.lastline :is(button,a,select,input){pointer-events:auto;font:inherit;color:inherit;cursor:pointer;min-width:44px;min-height:44px;transition:background-color .18s,color .18s,box-shadow .18s,transform .18s}
+.lastline :is(a,button){display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;padding:0 17px;border:1px solid #fff2d485;border-radius:40px;background:#07153188;backdrop-filter:blur(8px);letter-spacing:.05em;white-space:nowrap}
+.lastline :is(button,a):is(:hover,:focus-visible,[aria-pressed=true]){color:var(--ink);background:var(--paper)}
+.lastline :focus-visible{outline:3px solid #f59946;outline-offset:2px}
+.lastline :disabled{opacity:.65;cursor:wait}
+.lastline :is(button,a):active{transform:translateY(2px) scale(.97)}
+.ll-stage{position:relative;flex:1;min-height:0;overflow:hidden;isolation:isolate;background:#081632;container-type:size}
+.ll-stage canvas,.ll-grain,.ll-stage:before,.ll-stage:after{position:absolute;inset:0;width:100%;height:100%}
+.ll-stage canvas{touch-action:none;cursor:crosshair}
+.ll-stage canvas:focus-visible{outline-offset:-10px}
+.lastline[data-scene=ride] canvas{touch-action:pan-y;cursor:pointer}
+.ll-stage>:not(canvas),.ll-stage:before,.ll-stage:after{pointer-events:none}
+.ll-stage:before{content:"";background:linear-gradient(180deg,#00092369,transparent 34%,transparent 66%,#020a23da),linear-gradient(115deg,#07163442,transparent 54%);z-index:1}
+.ll-stage:after{content:"";box-shadow:inset 0 0 65px #00091799;z-index:2}
+.lastline[data-scene=ride] .ll-stage:after{border-radius:32px;box-shadow:inset 0 0 0 6px #1c2132,inset 0 0 0 8px #7a6961,inset 0 0 0 13px #121628,0 0 0 40px #111b32,inset 0 0 70px #000917c4}
+.ll-grain{opacity:.21;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 164 164' xmlns='http://www.w3.org/2000/svg' width='164' height='164'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.8' d='M0 0H164V164H0z'/%3E%3C/svg%3E");mix-blend-mode:screen}
+.ll-stage header,.ll-panel{position:absolute;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:3;font-size:15px}
+.ll-stage header{top:5%}
+.ll-tools,.ll-deck>div,.ll-deck label{display:flex;align-items:center;gap:9px}
+.ll-stage header>a{border-color:transparent;background:none;text-shadow:0 1px 7px #061331;padding:0 8px;backdrop-filter:none}
+.ll-stage header>a:is(:hover,:focus-visible){text-shadow:none}
+.ll-name{position:absolute;z-index:2;top:21%;left:6%;text-shadow:0 1px 22px #0014459e;transition:opacity .25s}
+.ll-name h1{font:500 clamp(35px,min(5.3vw,10cqh),90px)/1.3 var(--font-serif);color:#fff6da;letter-spacing:.11em;margin:6px 0 3px}
+.ll-name i{font:italic clamp(18px,2vw,31px) Georgia,serif;color:#ffdf9e}
+.ll-name small,.ll-info small,.lastline nav small{display:block;font:12px/1.5 var(--font-mono,monospace);letter-spacing:.16em;color:var(--gold)}
+.ll-rings{position:absolute;inset:-10px 0 auto;z-index:2}
+.ll-rings svg{position:absolute;right:37%;height:clamp(88px,24cqh,192px);transform-origin:center 0;animation:ll-sway 4.3s ease-in-out infinite alternate}
+.ll-rings svg+svg{right:28%;height:clamp(70px,20cqh,160px);animation-delay:-2s}
+@keyframes ll-sway{from{transform:rotate(-4deg)}to{transform:rotate(6deg)}}
+.lastline:not([data-scene=ride]) .ll-rings{display:none}
+.lastline:not([data-scene=ride]) .ll-name{top:17%;left:4.6%}
+.lastline:not([data-scene=ride]) h1{font-size:clamp(24px,3.1vw,54px)}
+.lastline:not([data-scene=ride]) .ll-name i{font-size:18px}
+.lastline[data-still] .ll-rings svg{animation-play-state:paused}
+.ll-panel{bottom:6%;align-items:flex-end;text-shadow:0 1px 6px #031430}
+.ll-info strong{font-size:clamp(16px,1.7vw,25px);font-weight:400;display:block;letter-spacing:.06em;margin-top:4px}
+.ll-panel button.ll-gold{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.ll-panel button.ll-gold:hover{background:white}
+.ll-deck label{padding:0 14px;border-radius:28px;background:#091732c7;white-space:nowrap}
+.ll-deck input{width:clamp(64px,10vw,155px);accent-color:var(--gold)}
+.ll-deck select{background:none;border:none}
+.ll-deck select option{color:#151d3b}
+.ll-caption,.ll-toast,.ll-loading{position:absolute;z-index:4;top:52%;left:50%;translate:-50% -50%;width:min(78%,710px);text-align:center}
+.ll-caption a{display:inline-block;white-space:normal;border:none;border-radius:3px;letter-spacing:.12em;padding:15px 22px;font-size:clamp(16px,1.8vw,27px);line-height:1.9}
+.ll-caption a:after{content:" ↗";opacity:.68}
+.lastline[data-scene=sea] .ll-caption{top:62%}
+.lastline[data-scene=sea] .ll-caption a{font-size:clamp(14px,1.4vw,19px)}
+.ll-toast,.ll-loading{top:72%;background:#0b1633db;width:fit-content;max-width:85%;font-size:14px;letter-spacing:.08em;padding:7px 15px;color:white}
+.ll-toast:empty{display:none}
+.ll-loading{top:48%}
+.ll-loading:before{content:"";display:inline-block;vertical-align:middle;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:8px;animation:ll-load .8s linear infinite}
+@keyframes ll-load{to{rotate:1turn}}
+.ll-progress{z-index:4;position:absolute;inset:auto 32px 6px;height:3px}
+.ll-progress span{display:block;height:100%;background:var(--gold);transform-origin:0 50%}
+.lastline nav{display:flex;flex:0 0 clamp(86px,11svh,118px);background:#faf0d9;color:var(--ink);isolation:isolate}
+.lastline nav button{border-radius:0;min-height:clamp(86px,12svh,124px);font-size:clamp(15px,1.45vw,22px);color:inherit;flex:1;gap:clamp(8px,1.35vw,28px);border:0;border-right:1px dashed #17233b55;background:transparent;text-align:left;padding:6px 0}
+.lastline nav button:is(:hover,:focus-visible){background:#efd9b4}
+.lastline nav button[aria-pressed=true]{background:var(--rust);color:#fff5d9}
+.lastline nav button:focus-visible{outline-offset:-5px}
+.lastline nav small{font-size:11px;color:inherit;letter-spacing:.1em;margin-bottom:3px}
+.lastline nav svg{width:clamp(30px,3.3vw,54px);stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;transition:transform .2s}
+.lastline nav button:hover svg{transform:rotate(-8deg) scale(1.09)}
+@media(max-width:900px){
+ .ll-rings svg+svg{display:none}.ll-rings svg{right:44%}
+ .ll-panel{align-items:center;flex-direction:column;text-align:center;bottom:5%;gap:10px}
+ .ll-info strong{font-size:16px}
+ .lastline nav button{flex-direction:column;text-align:center;font-size:14px;gap:5px}
+ .lastline nav small{display:none}
+ .ll-toast{top:70%}
+ .ll-name{top:20%}
+}
+@media(max-width:630px){
+ .lastline{min-height:590px}
+ .ll-rings svg{display:none}
+ .ll-stage header{top:18px}.ll-stage header,.ll-panel{font-size:13px}
+ .ll-stage :is(a,button),.ll-deck label{padding-inline:10px}
+ .ll-tools,.ll-deck>div,.ll-deck label{gap:4px}
+ .ll-name,.lastline:not([data-scene=ride]) .ll-name{top:16%;left:7%}
+ .ll-name small,.ll-info small{font-size:10px}
+ .lastline[data-scene=lab] .ll-name i{display:none}
+ .ll-name i,.lastline:not([data-scene=ride]) .ll-name i{font-size:16px}
+ .ll-stage:after{border-radius:18px!important}
+ .ll-caption,.lastline[data-scene=sea] .ll-caption{width:90%;top:52%}
+ .ll-caption a{line-height:1.72;padding:10px}
+ .lastline nav{flex-basis:75px}
+ .lastline nav button{font-size:clamp(11px,3.15vw,15px);min-height:78px;letter-spacing:0}
+ .ll-info strong{font-size:14px}
+ .ll-deck input{width:59px}
+ .ll-toast{top:67%;font-size:12px}
+}
+@media(max-width:370px){.ll-stage :is(a,button),.ll-deck label{padding-inline:6px}.ll-deck input{width:46px}.ll-info strong{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.ll-rings svg{animation:none}.lastline *{transition:none!important}}
+.ll-tide{display:none}
+.lastline[data-scene=sea] .ll-tide{display:block;position:absolute;inset:0;z-index:3}
+.lastline .ll-tide a{border:0;position:absolute;top:33%;left:25%;font-size:14px;letter-spacing:.2em;animation:ll-float 6s ease-in-out infinite alternate;color:#dbfbff;background:transparent;text-shadow:0 1px 5px #001437;backdrop-filter:none}
+.lastline .ll-tide a+a{top:69%;left:66%;animation-delay:-4s}
+.lastline .ll-tide a:is(:hover,:focus-visible){color:#fff3a9;background:#092148ad;text-decoration:underline;animation-play-state:paused}
+@keyframes ll-float{to{translate:14px 11px}}
+.lastline[data-still] .ll-tide a{animation-play-state:paused}
+.lastline[data-scene=lab] .ll-caption{top:auto;bottom:5.5%;width:min(38%,490px);translate:-50% 0}
+.lastline[data-scene=lab] .ll-caption a{font-size:14px;line-height:1.5;padding:8px 12px;border:1px dashed #f9d5a96e}
+.lastline[data-scene=lab] .ll-caption:not([hidden])~.ll-toast{display:none}
+@media(max-width:1100px){
+ .lastline[data-scene=lab] .ll-caption{width:80%;bottom:auto;top:15%;left:auto;right:4%;translate:0;max-width:44%}
+ .lastline[data-scene=lab] .ll-caption a{font-size:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-height:68px}
+}
+@media(max-width:740px){
+ .lastline .ll-tide a{left:6%;font-size:12px;top:32%;padding-inline:4px}
+ .lastline .ll-tide a+a{left:auto;right:10%;top:65%}
+ .lastline[data-scene=lab] .ll-caption{width:86%;max-width:none;right:7%;top:24%}
+ .lastline[data-scene=lab]:has(.ll-caption:not([hidden])) .ll-name{top:12%}
+ .lastline[data-scene=lab]:has(.ll-caption:not([hidden])) .ll-name i{display:none}
+ .lastline[data-scene=lab] .ll-caption a{max-height:46px;-webkit-line-clamp:2;padding:5px}
+ .lastline[data-scene=lab]:has(.ll-caption:not([hidden])) .ll-info{visibility:hidden}
+}
+@media(prefers-reduced-motion:reduce){.lastline .ll-tide a{animation:none}}

@@ -1,0 +1,73 @@
+---
+layout: default
+title: 末班电车
+permalink: /train/
+image: /assets/images/series/lastcoast.webp
+description: 一条绕着河湾镇行驶的环线。吹风、潜水、转动万花筒，或者去暗房里洗一张相片。
+---
+<section class="lastline" data-no-decode aria-label="河湾镇末班电车" data-scene="ride">
+ <div class="ll-stage">
+  <canvas tabindex="0" role="button" aria-label="车窗"></canvas>
+  <div class="ll-grain"></div>
+  <div class="ll-rings" aria-hidden="true">
+   {% for ring in (1..2) %}<svg viewBox="0 0 66 160">
+    <path stroke="#131a2c" stroke-width="14" d="M32 -10V98"/>
+    <path stroke="#746156" stroke-width="4" d="M28 -10V95"/>
+    <path fill="none" stroke="#171931" stroke-width="13" d="M23 97h19l16 37q5 13-10 13H17q-14 0-9-13Z"/>
+    <path fill="none" stroke="#bd986d" stroke-width="3" d="M21 95h21l16 37q5 13-10 13H17q-14 0-9-13Z"/>
+    <path fill="#202039" stroke="#846858" d="M19 82h28v21H19z"/>
+    <circle cx="32" cy="91" r="3" fill="#d3a775"/>
+   </svg>{% endfor %}
+  </div>
+  <header>
+   <a href="/map/">←　河湾镇</a>
+   <div class="ll-tools">
+    <button data-line="rain" aria-pressed="false">听雨</button>
+    <button data-line="pause" aria-pressed="false">暂停</button>
+    <button data-line="save">留影 ↓</button>
+   </div>
+  </header>
+  <div class="ll-name"><small lang="en"></small><h1>末班电车</h1><i></i></div>
+  <div class="ll-loading" role="status">装载沿途风景</div>
+  <div class="ll-tide"><a></a><a></a></div>
+  <div class="ll-caption" hidden><a></a></div>
+  <div class="ll-toast" role="status"></div>
+  <div class="ll-panel">
+   <div class="ll-info">
+    <small></small>
+    <strong></strong>
+   </div>
+   <div class="ll-deck">
+    <div data-deck="ride">
+     <button data-line="next">下一段风景 →</button>
+     <button data-line="exit" class="ll-gold"></button>
+    </div>
+    <div data-deck="wind" hidden>
+     <label>风力<input type="range" min="0" max="100" value="55" data-tune="wind"></label>
+     <button data-line="reverse">风向 →</button><button data-line="gust" class="ll-gold">惊起飞鸟</button>
+    </div>
+    <div data-deck="sea" hidden>
+     <label>深度<input type="range" min="0" max="100" value="30" data-tune="depth"></label>
+     <button data-line="dive" class="ll-gold">捞起一段话</button>
+    </div>
+    <div data-deck="lens" hidden>
+     <label>棱镜<select data-tune="prism"><option>4</option><option selected>6</option><option>8</option><option>12</option></select></label>
+     <button data-line="cover">换底片</button><button data-line="spin" class="ll-gold">转动 30°</button>
+    </div>
+    <div data-deck="lab" hidden>
+     <button data-line="film">下一张</button><button data-line="tone" aria-pressed="false">黑白</button><button data-line="develop" class="ll-gold">放入显影液</button>
+    </div>
+   </div>
+  </div>
+  <div class="ll-progress"><span></span></div>
+ </div>
+ <nav aria-label="末班车线路">
+  <button data-place="ride" aria-pressed="true"><svg viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="31" rx="7"/><path d="M11 23H37M24 23V12M10 12H38M16 36L10 44M32 36L38 44M13 41H35M21 9H27"/><circle cx="17" cy="29" r="2"/><circle cx="31" cy="29" r="2"/></svg><span><small>00　RIDE</small>乘电车</span></button>
+  <button data-place="wind"><svg viewBox="0 0 48 48"><path d="M3 19Q14 17 21 20T38 19C53 9 28 -2 30 12M3 25Q14 23 21 26T43 24M6 32Q14 29 22 32C37 39 24 49 19 40M9 12Q15 5 22 9"/></svg><span><small>01　WIND</small>风的形状</span></button>
+  <button data-place="sea"><svg viewBox="0 0 48 48"><path d="M5 24a19 19 0 0 1 38 0Q34 17 24 24Q14 17 5 24M13 26c-6 7 6 8 0 14M20 25c-7 8 6 11 0 20M28 26c-6 7 6 8 0 14M35 25c-7 8 6 10 0 17M12 16Q14 11 20 10"/></svg><span><small>02　BLUE</small>蓝色海洋</span></button>
+  <button data-place="lens"><svg viewBox="0 0 48 48"><path d="M24 2L43 13V35L24 46L5 35V13ZM24 2V46M5 13L43 35M43 13L5 35M13 6L35 6L45 24L35 42H13L3 24Z"/><circle cx="24" cy="24" r="12"/></svg><span><small>03　PRISM</small>记忆万花筒</span></button>
+  <button data-place="lab"><svg viewBox="0 0 48 48"><path d="M6 15H14L18 9H30L34 15H42V39H6ZM10 12H14M34 20H39"/><circle cx="24" cy="27" r="9"/><circle cx="24" cy="27" r="5"/></svg><span><small>04　FILM</small>数字暗房</span></button>
+ </nav>
+ {% include home/frames.html frame_class="ll-data" %}
+ <script type="application/json" class="ll-covers">[{% assign artposts = site.posts | where_exp: "item","item.image" %}{% for item in artposts limit: 20 %}{"title":{{ item.title | jsonify | replace: '<','\u003c' }},"image":{{ item.image | jsonify | replace: '<','\u003c' }},"url":{{ item.url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+</section>
